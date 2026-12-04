@@ -6,6 +6,7 @@
 #       全趣味の個別ページ・一覧・おすすめ・飽きた・季節・sitemap.xml を
 #       生成して自動コミットする。
 #
+# ★ 2026-12 追加：変更したページを IndexNow で Bing 等に通知（indexnow.js）。
 # ★ 2026-12 追加：英語版 Hobbinator（en/）を git add と監視対象に追加。
 # ★ 2026-09 追加：next/ bored/ と季節ページを git add に含めた。
 #    ここに入れ忘れると、生成されてもコミットされず404になる
@@ -51,4 +52,5 @@ jobs:
             git commit -m "趣味図鑑ページ自動生成"
             git pull --rebase origin main
             git push || (git pull --rebase origin main && git push)
+            node indexnow.js || echo "IndexNow はスキップ"
           fi
