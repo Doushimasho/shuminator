@@ -4,6 +4,7 @@
   <url><loc>https://doushimasho.github.io/shuminator/zukan.html</loc><priority>0.9</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/about.html</loc><priority>0.9</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/random.html</loc><priority>0.9</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/sagasu.html</loc><priority>0.9</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/active-hobbies.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/food-hobbies.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/nature-hobbies.html</loc><priority>0.8</priority></url>
@@ -126,6 +127,7 @@
   <url><loc>https://doushimasho.github.io/shuminator/next/353.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/356.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/359.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/362.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/363.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/374.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/378.html</loc><priority>0.7</priority></url>
@@ -153,6 +155,16 @@
   <url><loc>https://doushimasho.github.io/shuminator/next/1034.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/1038.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/next/1039.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1041.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1042.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1044.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1045.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1046.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1047.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1052.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1054.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1056.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/next/1057.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/bored/3.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/bored/6.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/bored/11.html</loc><priority>0.7</priority></url>
@@ -231,10 +243,17 @@
   <url><loc>https://doushimasho.github.io/shuminator/bored/1031.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/bored/1033.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/bored/1034.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/bored/1045.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/bored/1046.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/bored/1047.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/bored/1052.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/bored/1056.html</loc><priority>0.7</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/bored/1057.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/spring-hobbies.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/summer-hobbies.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/autumn-hobbies.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/winter-hobbies.html</loc><priority>0.8</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/trend-hobbies.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/hobby-finder.html</loc><priority>0.8</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/solo-hobbies.html</loc><priority>0.7</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/indoor-hobbies.html</loc><priority>0.7</priority></url>
@@ -1282,4 +1301,85 @@
   <url><loc>https://doushimasho.github.io/shuminator/hobby/1038.html</loc><priority>0.6</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/hobby/1039.html</loc><priority>0.6</priority></url>
   <url><loc>https://doushimasho.github.io/shuminator/hobby/1040.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1041.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1042.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1043.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1044.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1045.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1046.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1047.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1048.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1049.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1050.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1051.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1052.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1053.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1054.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1055.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1056.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1057.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1058.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1059.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/hobby/1060.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/japanese-hobbies.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/1.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/2.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/26.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/28.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/39.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/47.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/51.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/56.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/62.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/67.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/68.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/69.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/71.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/73.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/89.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/152.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/178.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/188.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/208.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/213.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/216.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/221.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/223.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/228.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/258.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/259.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/275.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/277.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/286.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/295.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/324.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/345.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/348.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/355.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/440.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/453.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/486.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/517.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/530.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/546.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/562.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/594.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/600.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/681.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/711.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/724.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/725.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/726.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/730.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/736.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/737.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/793.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/828.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/944.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/951.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/997.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/1000.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/1041.html</loc><priority>0.6</priority></url>
+  <url><loc>https://doushimasho.github.io/shuminator/en/hobby/1042.html</loc><priority>0.6</priority></url>
 </urlset>
