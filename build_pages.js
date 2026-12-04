@@ -13,6 +13,15 @@ const path = require('path');
 const SITE = 'https://doushimasho.github.io/shuminator';
 const AMAZON_TAG = 'doushimasho44-22';
 
+// ---------- ショッピング連携の設定 ----------
+// もしもアフィリエイトの「かんたんリンク」などで作ったリンクを、そのまま1本ずつ貼ってください。
+// 貼ったリンクから会員IDを読み取り、行き先だけを各趣味の検索結果に差しかえて使います。
+// 空欄のままなら、そのお店のボタンは表示されません(アップロードしても壊れません)。
+const SHOP_LINKS = {
+  rakuten: '',   // 例: https://af.moshimo.com/af/c/click?a_id=…&p_id=54&pc_id=54&pl_id=…&url=…
+  yahoo:   '',   // 例: https://af.moshimo.com/af/c/click?a_id=…&p_id=1225&pc_id=…&pl_id=…&url=…
+};
+
 // ---------- データ読み込み ----------
 function loadHobbies() {
   const src = fs.readFileSync('hobbies.js', 'utf8');
@@ -126,6 +135,22 @@ function mates(ri) {
 // ---------- HTML部品 ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const amazon = kw => `https://www.amazon.co.jp/s?k=${encodeURIComponent(kw)}&tag=${AMAZON_TAG}`;
+// アフィリエイトリンクの「行き先」パラメータだけを差しかえる(もしも=url / バリューコマース=vc_url / A8=a8ejpredirect)
+function deeplink(template, target) {
+  if (!template) return '';
+  try {
+    const u = new URL(template);
+    const key = ['url', 'vc_url', 'a8ejpredirect'].find(k => u.searchParams.has(k));
+    if (!key) return '';
+    u.searchParams.set(key, target);
+    return u.toString();
+  } catch (e) { return ''; }
+}
+const SHOPS = [
+  { id: 'amazon',  name: 'Amazon',   link: kw => amazon(kw) },
+  { id: 'rakuten', name: '楽天',     link: kw => deeplink(SHOP_LINKS.rakuten, `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(kw)}/`) },
+  { id: 'yahoo',   name: 'Yahoo!',   link: kw => deeplink(SHOP_LINKS.yahoo, `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`) },
+].filter(x => x.link('test'));
 
 const STYLE = `
 :root{--gold:#f7be46;--ink:#ece9f4;--sakura:#ffb7c5;--washi:#faf4e6;--sumi:#37302a;--dim:#b7a6d6}
@@ -155,6 +180,12 @@ h2{font-size:14px;color:#7a4a86;letter-spacing:.06em;margin:24px 0 10px;padding-
 .tool{display:block;background:#f2ebda;border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--sumi);border:1px solid #e5d9bd}
 .tool b{color:#b9557d;font-size:14.5px}
 .tool span{display:block;font-size:12.5px;color:#7d726a;margin-top:2px}
+.tool .shops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shop{flex:1;text-align:center;display:inline-block;font-size:12.5px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e5d9bd;color:#5b4a3d}
+.shop-amazon{border-color:#f0b35a}.shop-rakuten{border-color:#d9534f}.shop-yahoo{border-color:#b04ad1}
+.adnote{font-size:11.5px;color:#9a8f86;margin:6px 2px 0}
+.exp{font-size:13.5px;color:#7d726a;margin:0 0 8px}
+.expbtn{display:block;text-align:center;background:#fff;border:2px solid #b9557d;color:#b9557d;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;font-size:14.5px}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .vid{display:block;text-decoration:none;color:var(--sumi)}
 .vid img{width:100%;border-radius:10px;display:block;background:#ded3bd}
@@ -321,7 +352,7 @@ function hobbyPage(h, i) {
 
   let s = head(`${h[0]}とは｜趣味図鑑｜シュミネーター`, desc, url, jsonld + faqJson);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(h[1])} › ${esc(h[2])}</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=303">▶ あなたに眠る趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全1000種から</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=303">▶ あなたに眠る趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
   s += `\n<div class="card">`;
   s += `\n<p class="tagline">No.${id} ／ ${esc(h[1])}</p>`;
   s += `\n<h1>${esc(h[0])}</h1>`;
@@ -343,10 +374,19 @@ function hobbyPage(h, i) {
   if (h[6] && h[6].length) {
     s += `\n<h2>はじめるための道具</h2>\n<div class="tools">`;
     h[6].forEach(t => {
-      s += `<a class="tool" href="${amazon(t[0])}" target="_blank" rel="noopener nofollow"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`;
+      if (SHOPS.length <= 1) {
+        s += `<a class="tool" href="${amazon(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="shop-amazon" data-goatcounter-title="${esc(h[0])}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`;
+      } else {
+        s += `<div class="tool"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><span class="shops">`
+          + SHOPS.map(x => `<a class="shop shop-${x.id}" href="${esc(x.link(t[0]))}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="shop-${x.id}" data-goatcounter-title="${esc(h[0])}">${x.name}</a>`).join('')
+          + `</span></div>`;
+      }
     });
-    s += `</div>`;
+    s += `</div><p class="adnote">※道具のリンクには広告(アフィリエイトリンク)を含みます。Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。</p>`;
   }
+
+  s += `\n<h2>まず体験してみる</h2>\n<p class="exp">道具をそろえる前に、教室や体験会で一度さわってみるのも手です。</p>`
+    + `<div class="exps"><a class="expbtn" href="https://www.google.com/search?q=${encodeURIComponent(h[0] + ' 体験 教室 初心者')}" target="_blank" rel="noopener nofollow" data-goatcounter-click="exp-search" data-goatcounter-title="${esc(h[0])}">「${esc(h[0])}」の体験・教室をさがす</a></div>`;
 
   if (vids.length) {
     s += `\n<h2>まず観てみる</h2>\n<div class="vids">`;
@@ -421,7 +461,7 @@ function hobbyPage(h, i) {
 <dt>${esc(h[0])}は初心者でも始められますか?</dt><dd>${esc(q3a)}</dd>
 </dl>`;
 
-  s += `\n<a class="cta" href="${SITE}/">あなたに眠る趣味を診断する<small>質問に答えるだけ・3分・全1000種から神様が見抜きます</small></a>`;
+  s += `\n<a class="cta" href="${SITE}/">あなたに眠る趣味を診断する<small>質問に答えるだけ・3分・全${HOBBIES.length}種から神様が見抜きます</small></a>`;
   s += `\n</div>`;
 
   const prev = i > 0 ? HOBBIES[i - 1][0] : null;
@@ -430,7 +470,7 @@ function hobbyPage(h, i) {
   s += prev ? `<a href="${SITE}/hobby/${i}.html">← ${esc(prev)}</a>` : `<a href="${SITE}/zukan.html">← 図鑑へ</a>`;
   s += next ? `<a class="next" href="${SITE}/hobby/${i + 2}.html">${esc(next)} →</a>` : `<a class="next" href="${SITE}/zukan.html">図鑑へ →</a>`;
   s += `</div>`;
-  s += `\n<footer><a href="${SITE}/zukan.html">趣味図鑑トップ</a> ・ <a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/hobby-finder.html">趣味の見つけ方</a><br>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/">シュミネーター</a>は、全1000種からあなたに眠る趣味を見抜く無料の診断ゲームです。</footer>`;
+  s += `\n<footer><a href="${SITE}/zukan.html">趣味図鑑トップ</a> ・ <a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/hobby-finder.html">趣味の見つけ方</a><br>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/">シュミネーター</a>は、全${HOBBIES.length}種からあなたに眠る趣味を見抜く無料の診断ゲームです。</footer>`;
   s += `\n</div><a class="fab" href="${SITE}/?p=304">🔮 趣味を診断する</a></body></html>`;
   return s;
 }
@@ -474,9 +514,13 @@ function zukanPage() {
        ["senior-hobbies","定年後に"],["lifelong-hobbies","一生続けられる"],["japanese-hobbies","和のもの"]]
       .map(x=>`<a href="${SITE}/${x[0]}.html">${x[1]}</a>`).join("")
     + `</div>`
-    + `<h2>季節から</h2><div class="picks">`
+    + `<h2>条件をならべて探す</h2><div class="picks">`
+    + `<a href="${SITE}/sagasu.html?p=385">こんな趣味ない？</a>`
+    + `<a href="${SITE}/random.html?p=386">ランダムに1つ引く</a>`
+    + `</div>`
+    + `<h2>季節・流行から</h2><div class="picks">`
     + [["spring-hobbies","春に始める"],["summer-hobbies","夏にやりたい"],
-       ["autumn-hobbies","秋に始める"],["winter-hobbies","冬にやりたい"]]
+       ["autumn-hobbies","秋に始める"],["winter-hobbies","冬にやりたい"],["trend-hobbies","いま流行っている"]]
       .map(x=>`<a href="${SITE}/${x[0]}.html">${x[1]}</a>`).join("")
     + `</div></div>`;
   s += `\n<a class="cta-top" href="${SITE}/?p=305">▶ あなたに眠る趣味を診断してもらう<small>どれが自分に合うか、神様に見抜いてもらえます(無料・3分)</small></a>`;
@@ -1063,7 +1107,7 @@ function listPage(cfg, items) {
   const faq = [
     [`${cfg.kw}にはどんなものがありますか?`, `${items.length}種類を紹介しています。全${HOBBIES.length}種の趣味データベースから、${cfg.kw}に該当するものを選びました。それぞれに始め方と「どう深くなっていくか」も掲載しています。`],
     ["初心者でも始められますか?", "はい。それぞれの趣味ページに、必要な道具・だいたいの費用・始め方の動画を載せています。初日から楽しめるものも多く含まれています。"],
-    ["自分に合うものが分かりません", "質問に答えるだけの趣味診断があります。全1000種の中から、あなたに合う一つを3分ほどで見抜きます。無料・登録不要です。"]
+    ["自分に合うものが分かりません", `質問に答えるだけの趣味診断があります。全${HOBBIES.length}種の中から、あなたに合う一つを3分ほどで見抜きます。無料・登録不要です。`]
   ];
   const faqld = `<script type="application/ld+json">${JSON.stringify({
     "@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))})}</script>`;
@@ -1106,7 +1150,7 @@ function listPage(cfg, items) {
   s += `</dl>`;
   s += `\n</div>`;
   s += `\n<a class="cta" href="${SITE}/?p=332">▶ あなたに眠っている趣味を診断する<small>全${HOBBIES.length}種から、神様が見抜きます(無料・3分)</small></a>`;
-  s += `\n<p style="text-align:center;margin:10px 0 0"><a href="${SITE}/random.html?p=333" style="color:var(--sakura);font-size:14px">🎲 ランダムに1つ引いてみる</a> ・ <a href="${SITE}/zukan.html" style="color:var(--sakura);font-size:14px">趣味図鑑(全${HOBBIES.length}種)</a></p>`;
+  s += `\n<p style="text-align:center;margin:10px 0 0"><a href="${SITE}/sagasu.html?p=387" style="color:var(--sakura);font-size:14px">🔎 条件をならべて探す</a> ・ <a href="${SITE}/random.html?p=333" style="color:var(--sakura);font-size:14px">🎲 ランダムに1つ引いてみる</a> ・ <a href="${SITE}/zukan.html" style="color:var(--sakura);font-size:14px">趣味図鑑(全${HOBBIES.length}種)</a></p>`;
   s += `\n<footer>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/zukan.html">趣味図鑑</a><br><a href="${SITE}/">シュミネーター</a>は、全${HOBBIES.length}種からあなたに眠る趣味を見抜く無料の診断ゲームです。</footer>`;
   s += `\n</div><a class="fab" href="${SITE}/?p=334">🔮 趣味を診断する</a></body></html>`;
   return s;
@@ -1531,6 +1575,30 @@ const SEASONS = [
         items:['かぎ針編み','刺し子','ジグソーパズル','大人のピアノ','編みぐるみ','和綴じ製本','デジタルイラスト','ペン習字'] }
     ] }
 ];
+// いま流行っている趣味（年1回見直す。出典は各ブロックの説明に記載）
+const TREND = { slug:'trend-hobbies', name:'流行', months:'2026年',
+  p:[374,375,376,377],
+  title:'いま流行っている趣味{N}選【2026年版】', h1:'いま流行っている趣味{N}選【2026年版】｜日本と世界で伸びている「やること」',
+  lead:'2026年に日本と世界で伸びた趣味を、調査レポートと検索データから集めました。流行の理由と、どう深くなっていくかもあわせて紹介します。',
+  meta:'2026年に流行っている趣味を、日経トレンディのヒット商品、Pinterestの趣味トレンドレポート、Eventbriteの調査などから集めました。シール交換、平成プリ、かぎ針編み、刺繍、麻雀、ランニングクラブなど。',
+  intro:'2026年の趣味の流行には、はっきりした共通点があります。<b>画面から離れて、手を動かすこと</b>と、<b>人と同じ場所で過ごすこと</b>です。<br><br>日本ではシール交換やガチャ、平成のプリが「大人の遊び」として戻ってきました。海外では編み物や刺繍のような、いわゆる「おばあちゃんの趣味」が若い世代で伸びています(Pinterestの2026年趣味トレンドでは、刺し子の検索が前年比で約16倍)。<br><br>流行は入口にすぎません。ここでは、それぞれの趣味が<b>続けるとどう深くなっていくか</b>まで載せています。',
+  related:[['spring-hobbies','春の趣味'],['summer-hobbies','夏の趣味'],['autumn-hobbies','秋の趣味'],['winter-hobbies','冬の趣味'],['sagasu.html?p=387','条件をならべて探す']],
+  faq:total => [
+    ['2026年に流行っている趣味は?', `日本ではシール交換、ガチャ、平成プリ、バッグチャームづくり、ピックルボールなど。海外ではかぎ針編みや刺繍などの手芸、麻雀、ランニングクラブが伸びています。このページでは${total}種を紹介しています。`],
+    ['流行の趣味を始めても、すぐ飽きませんか?', '流行は始めるきっかけとしては優秀です。飽きるかどうかは、趣味そのものより「どこまで深まったか」で決まることが多いです。各趣味に、続けるとどう深まるかを3段階で載せています。'],
+    ['自分に合う趣味が分かりません', `質問に答えるだけの趣味診断があります。全${HOBBIES.length}種の中から、あなたに眠っている趣味を見抜きます。無料・登録不要・3分ほどです。`]
+  ],
+  blocks:[
+    { h:'日本でいま流行っていること', t:'日経トレンディの2026年ヒット商品や、Z世代のトレンド調査で上位に入ったものです。平成の遊びが大人の趣味として戻ってきています。',
+      items:['シール交換','ガチャガチャ巡り','スクイーズ集め','プリ(プリクラ)を撮る','シル活(シルバニアファミリー)','バッグチャームづくり','ピックルボール','長距離ウォーク(山手線一周など)','オールドコンデジ','Vlogを撮る'] },
+    { h:'世界で伸びている「手を動かす」趣味', t:'Pinterestの2026年趣味トレンドレポートでは、刺繍・刺し子・陶芸などの検索が大きく伸びました。海外では「おばあちゃんの趣味」と呼ばれ、若い世代に広がっています。',
+      items:['かぎ針編み','フランス刺繍','刺し子','ポーセラーツ','手びねり陶芸','鍛冶(ブラックスミス)','スクラップブッキング','シーリングスタンプ(封蝋)','文通','タフティング'] },
+    { h:'画面から離れて、人と会う', t:'イベント予約サービスEventbriteの2026年調査では、ランニングと交流を組み合わせたイベントや、自然の中で過ごす催しが伸びています。',
+      items:['ランニングクラブ','麻雀','パデル','ラフティング','野鳥観察','森林浴'] },
+    { h:'家で深める、ととのえる', t:'家の中で、手作りや記録の時間を楽しむ趣味も伸びています。',
+      items:['おうちカフェ(ホームバリスタ)','キッチンハーブ栽培','コンブチャづくり','押し花づくり','タロットカード','西洋占星術を学ぶ','読書記録ノート','スケールモデル(車・飛行機)'] }
+  ] };
+
 function seasonPage(cfg) {
   const url = `${SITE}/${cfg.slug}.html`;
   const byName = {}; HOBBIES.forEach((h, i) => { byName[h[0]] = i; });
@@ -1543,7 +1611,8 @@ function seasonPage(cfg) {
   const missing = cfg.blocks.flatMap(b => b.items).filter(n => byName[n] === undefined);
   if (missing.length) console.warn(`  ${cfg.name}: データにない趣味名 ${missing.length}件 →`, missing.join('、'));
 
-  const faq = [
+  const P = cfg.p || [370, 371, 372, 373];
+  const faq = cfg.faq ? cfg.faq(total) : [
     [`${cfg.name}に始めるのにおすすめの趣味は?`, `${cfg.months}に向いている趣味を${total}種類、「${cfg.blocks.map(b=>b.h).join('」「')}」に分けて紹介しています。全${HOBBIES.length}種の趣味データベースから選びました。`],
     [`季節で趣味を選ぶ意味はありますか?`, `あります。同じ趣味でも、始める季節によって最初の体験がまったく変わります。屋外の趣味は気候がそのまま楽しさに直結しますし、育てる・仕込む系の趣味は始める時期を外すと一年待つことになります。`],
     [`自分に合うものが分かりません`, `質問に答えるだけの趣味診断があります。全${HOBBIES.length}種の中から、あなたに眠っている趣味を1つ見抜きます。無料・登録不要・3分ほどです。`]
@@ -1556,9 +1625,9 @@ function seasonPage(cfg) {
     "publisher":{"@type":"Organization","name":"シュミネーター"},
     "description":cfg.lead,"inLanguage":"ja","mainEntityOfPage":url})}</script>`;
 
-  let s = head(`${cfg.title}｜シュミネーター`, `${cfg.lead} 全${HOBBIES.length}種の趣味データベースから、${cfg.name}(${cfg.months})に向いているものを選びました。`, url, artld + faqld);
+  let s = head(`${cfg.title}｜シュミネーター`, cfg.meta || `${cfg.lead} 全${HOBBIES.length}種の趣味データベースから、${cfg.name}(${cfg.months})に向いているものを選びました。`, url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=370">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=${P[0]}">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
   s += `\n<div class="card"><h1>${esc(cfg.h1)}</h1><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(cfg.lead)}</p>`;
   s += `\n<p style="font-size:14.5px">${cfg.intro}</p>`;
@@ -1567,7 +1636,7 @@ function seasonPage(cfg) {
     b.items.forEach(o => {
       const h = o.h, cores = Object.entries(h[3]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
       const vd = (VIDEOS[h[0]] && VIDEOS[h[0]].v && VIDEOS[h[0]].v[0]) ? VIDEOS[h[0]].v[0] : null;
-      s += `<a class="litem" href="${SITE}/hobby/${o.j+1}.html?p=371"><div class="lrow">`
+      s += `<a class="litem" href="${SITE}/hobby/${o.j+1}.html?p=${P[1]}"><div class="lrow">`
         + (vd ? `<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(vd.id)}/mqdefault.jpg" alt="${esc(h[0])}の動画">` : `<div class="lthumb lnoimg">🔮</div>`)
         + `<div class="lbody"><b>${esc(h[0])}</b><span class="lchips">${cores.map(c=>`<i>${esc(c)}</i>`).join("")}</span>`
         + `<span class="ldesc">${esc(h[5])}</span></div></div>`
@@ -1575,25 +1644,475 @@ function seasonPage(cfg) {
     });
     s += `</div></div>`;
   });
-  s += `\n<h2>ほかの季節から探す</h2><div class="rmore">`
-    + SEASONS.filter(x => x.slug !== cfg.slug).map(x => `<a href="${SITE}/${x.slug}.html">${esc(x.name)}の趣味</a>`).join('') + `</div>`;
+  if (cfg.related) s += `\n<h2>ほかの切り口から探す</h2><div class="rmore">`
+    + cfg.related.map(x => `<a href="${SITE}/${x[0].includes('.') ? x[0] : x[0] + '.html'}">${esc(x[1])}</a>`).join('') + `</div>`;
+  else s += `\n<h2>ほかの季節から探す</h2><div class="rmore">`
+    + SEASONS.filter(x => x.slug !== cfg.slug).map(x => `<a href="${SITE}/${x.slug}.html">${esc(x.name)}の趣味</a>`).join('')
+    + `<a href="${SITE}/trend-hobbies.html">いま流行っている趣味</a></div>`;
   s += `\n<h2>よくある質問</h2>\n<dl class="faq2">`;
   faq.forEach(q => { s += `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`; });
   s += `</dl>\n</div>`;
-  s += `\n<a class="cta" href="${SITE}/?p=372">▶ あなたに眠っている趣味を診断する<small>全${HOBBIES.length}種から、神様が見抜きます(無料・3分)</small></a>`;
+  s += `\n<a class="cta" href="${SITE}/?p=${P[2]}">▶ あなたに眠っている趣味を診断する<small>全${HOBBIES.length}種から、神様が見抜きます(無料・3分)</small></a>`;
   s += `\n<footer>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/zukan.html">趣味図鑑</a><br><a href="${SITE}/">シュミネーター</a>は、全${HOBBIES.length}種からあなたに眠る趣味を見抜く無料の診断ゲームです。</footer>`;
-  s += `\n</div><a class="fab" href="${SITE}/?p=373">🔮 趣味を診断する</a></body></html>`;
+  s += `\n</div><a class="fab" href="${SITE}/?p=${P[3]}">🔮 趣味を診断する</a></body></html>`;
   return s.replace('<style>' + STYLE + '</style>', '<style>' + STYLE + REC_CSS + '</style>');
 }
 
 
+
+// ============================================================
+//  「こんな趣味ない？」条件検索ページ（sagasu.html）
+//  ------------------------------------------------------------
+//  本人の実際の問い（「運動不足なんだけど、飽きずに1人でも続けられて、
+//  お金のかからない趣味ってない？」）をそのまま入力できる検索。
+//  ・サーバーを持たないので、解析はブラウザ内の辞書で照合する
+//  ・**絞り込まない**。当てはまる条件の数でランク付けして段階で見せるので、
+//    条件をいくつ足してもゼロ件にならず、
+//    「どれを諦めれば選択肢が広がるか」も同時に分かる
+//  ・気質6軸[9]はバッチごとに基準がブレていて使えないので、
+//    「ひとりで」の判定は魅力の核「繋がる」で行う（検証済み）
+// ============================================================
+const COND_DEFS = [
+  // [id, ラベル, 種別, 拾う語（文字列＝部分一致／配列＝両方そろったら成立）, 打ち消す語]
+  // --- したいこと（入口） ---
+  ['g1','運動不足',      'want', ['運動不足','体を動か','体にいい','体にもいい','運動し','運動が足り','体力','鈍っ','なまっ','痩せ','ダイエット','太っ','筋肉'],
+                                 ['運動は無理','運動が無理','運動は苦手','運動したくな','体を動かすのは無理','体を動かしたくな']],
+  ['g2','疲れをとりたい', 'want', ['疲れ','癒','リラックス','ストレス','落ち着','ゆっくり','安ら','気分転換','リフレッシュ','メンタル'], []],
+  ['g3','頭を使いたい',   'want', ['頭を使','頭使','考える','退屈','刺激がほ','知的','学び','賢く','ボケ防止','脳'],
+                                 ['頭は使いたくな','頭を使わ']],
+  ['g4','何か作りたい',   'want', ['作りたい','つくりたい','ものづくり','手を動か','制作','自作','創作','DIY','手作り'], []],
+  ['g5','人と知り合いたい','want',['人と関わ','人と会','人と話','仲間','友達','ともだち','出会','交流','つながり','寂し','さびし','孤独','ぼっち','コミュニティ'],
+                                 ['人と関わりたくな','人と会いたくな','人と話すのは苦手']],
+  ['g6','達成感がほしい', 'want', ['達成','やりきり','やり切','充実','手応え','成し遂','やり遂げ'], []],
+  ['g7','自信をつけたい', 'want', ['自信','上達','うまくなり','上手くなり','成長','スキル','特技','身につけ','手に職','資格','人に言える'], []],
+  ['g8','集めたい',       'want', ['集め','コレク','収集','揃え'], []],
+  ['g9','推したい',       'want', ['推し','推せ','応援','夢中になれ','熱中でき'], []],
+  ['ga','景色が見たい',   'want', ['景色','自然の','外の空気','旅に','旅行','出かけ','遠くへ','絶景'], []],
+  // --- 条件（制約） ---
+  ['c1','ひとりでできる', 'cond', ['一人で','1人で','ひとりで','独りで','ソロ','人見知り','人と関わらな','気を使わ'],
+                                 ['一人は寂し','ひとりは寂し','一人だと寂し','寂しい','さびしい','孤独']],
+  ['c2','人と一緒にやる', 'cond', ['みんなで','複数人','チーム','誰かと','夫婦','家族で','友人と','仲間と'], []],
+  ['c3','お金がかからない','cond',['お金がかから','お金のかから','お金かから','金がかから','お金をかけず','お金がな','お金のな','安い','安く','無料','0円','ゼロ円','費用','予算','節約','タダ','出費','金欠','コスパ'],
+                                 ['お金はかけ','お金をかけても','予算はある']],
+  ['c4','道具がいらない', 'cond', [['道具','いら'],['道具','要ら'],['道具','なし'],['道具','不要'],'手ぶら','買わなくて','買う必要','身ひとつ','何も持た'], []],
+  ['c5','家でできる',     'cond', ['家で','室内','部屋で','家から出','インドア','在宅','引きこも','おうち',['外','出たくな'],['外','出られ'],['外','出てな']], []],
+  ['c6','外でやる',       'cond', ['外で','屋外','アウトドア','外に出たい','外の空気','外を歩','野外'],
+                                 ['外は無理','外に出たくな','外に出られ','外に出てな','外に出る気']],
+  ['c7','すきま時間でできる','cond',['すきま','スキマ','短時間','10分','15分','30分','忙し','時間がな','時間が取れ','ちょっとした','細切れ'], []],
+  ['c8','休日にじっくり', 'cond', ['じっくり','休日','週末','半日','丸一日','どっぷり','腰を据え'], []],
+  ['c9','すぐ始められる', 'cond', ['すぐ始','すぐでき','簡単','初心者','はじめて','初めて','ハードル','手軽','気軽','難しいのは'], []],
+  ['ca','飽きずに続けられる','cond',['飽き','続けら','続か','継続','長く','一生','ずっと','長続き','やめちゃ','三日坊主'], []],
+  ['cb','静かにできる',   'cond', ['静か','音が出','音を出','うるさ','近所','マンション','アパート'], []],
+  ['cg','夜にできる',     'cond', ['夜','深夜','寝る前','仕事のあと','帰宅後'], ['夜景']],
+  ['cc','珍しいものがいい','cond',['珍し','変わった','人と違','人と被ら','かぶらな','マイナー','ニッチ','誰も知ら','マニアック','個性的'], []],
+  ['cd','定番のものがいい','cond',['定番','王道','メジャー','みんながやって','無難'], []],
+  ['ce','形に残る',       'cond', ['形に残','残る','作品','成果物','記録に'], []],
+  ['cf','和のものがいい', 'cond', ['和風','日本の伝統','日本文化','和の','伝統','古典'], []]
+];
+
+/* 判定の中身。h は [名前,大領域,細領域,核,…] の生データ */
+const COND_TEST = {
+  g1: h => h[1] === '体を動かす' || (h[3]['躍動']||0) >= 2,
+  g2: h => (h[3]['静穏']||0) >= 3,
+  g3: h => (h[3]['攻略']||0) >= 3 || (h[3]['深掘']||0) >= 3,
+  g4: h => (h[3]['組む']||0) >= 3 || (h[3]['表現']||0) >= 3,
+  g5: h => (h[3]['繋がる']||0) >= 3,
+  g6: h => (h[3]['達成']||0) >= 3,
+  g7: h => (h[3]['上達']||0) >= 3,
+  g8: h => (h[3]['収集']||0) >= 3,
+  g9: h => (h[3]['推す']||0) >= 3,
+  ga: h => (h[7]|0) >= 3 && (h[3]['発見']||0) >= 2,
+  c1: h => (h[3]['繋がる']||0) <= 1,
+  c2: h => (h[3]['繋がる']||0) >= 3,
+  c3: h => (h[8]|0) <= 1,
+  c4: h => (h[8]|0) === 0,
+  c5: h => (h[7]|0) <= 1,
+  c6: h => (h[7]|0) >= 3,
+  c7: h => (h[12]|0) <= 1,
+  c8: h => (h[12]|0) >= 2,
+  c9: h => (h[13]|0) <= 1,
+  ca: h => (h[12]|0) >= 3 || (h[13]|0) >= 3,
+  cb: h => (h[7]|0) <= 1 && (h[3]['静穏']||0) >= 2,
+  cg: h => (h[7]|0) <= 1 && (h[12]|0) <= 2,
+  cc: h => (h[10]|0) <= 1,
+  cd: h => (h[10]|0) >= 3,
+  ce: h => (h[11]|0) >= 3,
+  cf: h => (h[14]|0) === 0
+};
+function sagasuPage() {
+  const url = `${SITE}/sagasu.html`;
+  /* 条件ごとに、当てはまる趣味の番号を先に計算して埋め込む（ブラウザ側は照合するだけ） */
+  const bits = {};
+  COND_DEFS.forEach(([id]) => { bits[id] = []; });
+  HOBBIES.forEach((h, i) => {
+    COND_DEFS.forEach(([id]) => { if (COND_TEST[id](h)) bits[id].push(i); });
+  });
+  const data = HOBBIES.map((h, i) => [
+    h[0], h[1], h[5],
+    Object.entries(h[3]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]),
+    (h[15] ? h[15][2] : ''),
+    ((VIDEOS[h[0]] && VIDEOS[h[0]].v && VIDEOS[h[0]].v[0]) ? VIDEOS[h[0]].v[0].id : ''),
+    (h[10]|0)
+  ]);
+  const defs = COND_DEFS.map(([id,label,kind,kw,ng]) => [id,label,kind,kw,ng||[]]);
+
+  const appld = `<script type="application/ld+json">${JSON.stringify({
+    "@context":"https://schema.org","@type":"WebApplication",
+    "name":"こんな趣味ない？ 条件から趣味をさがす",
+    "applicationCategory":"LifestyleApplication","operatingSystem":"Web",
+    "description":`「運動不足で、ひとりでできて、お金のかからない趣味」のように条件を並べて、全${HOBBIES.length}種から探せる無料ツール。`,
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},
+    "inLanguage":"ja","url":url})}</script>`;
+  const faq = [
+    ['条件をいくつも指定すると0件になりませんか?','なりません。このツールは条件で絞り込むのではなく、当てはまった条件の数で並べ替えています。「4つすべて当てはまる」「3つ当てはまる」と段階で表示されるので、どの条件を諦めれば選択肢が広がるかも同時に分かります。'],
+    ['どんな書き方をすればいいですか?','普段の言葉で大丈夫です。「運動不足なんだけど、飽きずに1人でも続けられて、お金のかからない趣味ってない?」のように、そのまま書いてください。読み取った条件はチップとして表示されるので、違っていたら消せます。'],
+    ['条件が読み取られませんでした','下に並んでいる条件チップから直接選べます。文章の解析はブラウザの中の辞書で行っているため、表現によっては拾えないことがあります。'],
+    [`全部で何種類の趣味から探せますか?`,`全${HOBBIES.length}種類です。一般的な趣味から、日本ではあまり知られていないものまで収録しています。`]
+  ];
+  const faqld = `<script type="application/ld+json">${JSON.stringify({
+    "@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))})}</script>`;
+
+  const CSS = `
+.sa-box{background:var(--washi);color:var(--sumi);border-radius:20px;padding:22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.42)}
+.sa-ta{width:100%;min-height:92px;font:500 16px/1.7 "Zen Maru Gothic",sans-serif;color:var(--sumi);background:#fffdf6;border:2px solid #e0d2b0;border-radius:14px;padding:13px 14px;resize:vertical}
+.sa-ta:focus{outline:none;border-color:#c79a4a}
+.sa-go{display:block;width:100%;margin-top:12px;background:linear-gradient(180deg,#f7be46,#e79a2b);color:#4a2f08;border:none;border-radius:999px;padding:15px;font:800 17px "RocknRoll One",sans-serif;cursor:pointer;box-shadow:0 5px 0 #b9761d}
+.sa-go:active{transform:translateY(3px);box-shadow:0 2px 0 #b9761d}
+.sa-read{margin:16px 0 0;font-size:13px;color:#7d726a}
+.sa-note{margin:12px 0 0;font-size:13.5px;color:#8a6a2f;background:#f6eed8;border-radius:10px;padding:10px 13px;line-height:1.7}
+.sa-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sa-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;border:1.5px solid transparent;cursor:pointer;background:#efe6cf;color:#6b4a86}
+.sa-chip.on{background:#7a4a86;color:#fff}
+.sa-chip.want.on{background:#b9557d}
+.sa-chip b{font-weight:700}
+.sa-chip i{font-style:normal;opacity:.7;font-size:12px}
+.sa-palette h4{margin:16px 0 6px;font-size:12.5px;color:#8a7d72;letter-spacing:.06em}
+.sa-res{margin-top:22px}
+.sa-grp{margin-top:18px}
+.sa-grp>h3{font-size:15px;color:#453058;margin:0 0 4px;display:flex;align-items:baseline;gap:8px}
+.sa-grp>h3 span{font-size:12.5px;color:#8a7d72;font-weight:400}
+.sa-miss{font-size:12.5px;color:#8a6a2f;background:#f6eed8;border-radius:8px;padding:5px 9px;margin:0 0 8px}
+.sa-empty{font-size:14px;color:#7d726a;padding:10px 0}`;
+
+  let s = head(`こんな趣味ない？｜条件から趣味をさがす（全${HOBBIES.length}種）｜シュミネーター`,
+    `「運動不足で、ひとりでできて、お金のかからない趣味ってない?」——普段の言葉のまま書くと、全${HOBBIES.length}種の中から条件に合うものを探します。無料・登録不要。`,
+    url, appld + faqld);
+  s = s.replace('<style>' + STYLE + '</style>', '<style>' + STYLE + CSS + '</style>');
+  s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › こんな趣味ない？</p>`;
+  s += `\n<div class="card" style="padding-bottom:18px">`;
+  s += `\n<h1>こんな趣味ない？</h1>`;
+  s += `\n<p class="tagline">条件をならべて、全${HOBBIES.length}種からさがす</p>`;
+  s += `\n<div class="rule"></div>`;
+  s += `\n<p class="desc" style="margin-bottom:14px">思っていることを、そのまま書いてください。<b>条件をいくつ足しても0件にはなりません。</b>当てはまった数の多い順に並びます。</p>`;
+  s += `\n<textarea class="sa-ta" id="saq" placeholder="例）運動不足なんだけど、飽きずに1人でも続けられて、お金のかからない趣味ってない？"></textarea>`;
+  s += `\n<button class="sa-go" id="sago">この条件でさがす</button>`;
+  s += `\n<p id="sanote" class="sa-note" hidden></p>`;
+  s += `\n<div id="saread" class="sa-read" hidden>こう受け取りました（押すと外せます）</div>`;
+  s += `\n<div class="sa-chips" id="saon"></div>`;
+  s += `\n<div class="sa-palette">`;
+  s += `\n<h4>したいこと</h4><div class="sa-chips" id="sapw"></div>`;
+  s += `\n<h4>条件</h4><div class="sa-chips" id="sapc"></div>`;
+  s += `\n</div></div>`;
+  s += `\n<div class="sa-res" id="sares"></div>`;
+  s += `\n<a class="cta" href="${SITE}/?p=380">▶ 迷ったら、神様に見抜いてもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  s += `\n<p style="text-align:center;margin:10px 0 0"><a href="${SITE}/random.html?p=381" style="color:var(--sakura);font-size:14px">🎲 ランダムに1つ引く</a> ・ <a href="${SITE}/zukan.html?p=382" style="color:var(--sakura);font-size:14px">趣味図鑑(全${HOBBIES.length}種)</a></p>`;
+  s += `\n<div class="card" style="margin-top:18px"><h2>よくある質問</h2><dl class="faq2">`;
+  faq.forEach(q => { s += `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`; });
+  s += `</dl></div>`;
+  s += `\n<footer>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/zukan.html">趣味図鑑</a><br><a href="${SITE}/">シュミネーター</a>は、全${HOBBIES.length}種からあなたに眠る趣味を見抜く無料の診断ゲームです。</footer>`;
+  s += `\n</div>`;
+  s += `\n<script>
+var D=${JSON.stringify(data)};
+var DEF=${JSON.stringify(defs)};
+var BITS=${JSON.stringify(bits)};
+var SITE=${JSON.stringify(SITE)};
+var LAB={},KIND={};DEF.forEach(function(d){LAB[d[0]]=d[1];KIND[d[0]]=d[2];});
+var on=[];
+function parse(t){
+  var hit=[];
+  DEF.forEach(function(d){
+    for(var j=0;j<(d[4]||[]).length;j++){ if(t.indexOf(d[4][j])>=0) return; }   /* 打ち消し語があれば採用しない */
+    for(var i=0;i<d[3].length;i++){
+      var k=d[3][i];
+      if(typeof k==='string'){ if(t.indexOf(k)>=0){hit.push(d[0]);return;} }
+      else { var all=true; for(var m=0;m<k.length;m++){ if(t.indexOf(k[m])<0){all=false;break;} } if(all){hit.push(d[0]);return;} }
+    }
+  });
+  return hit;
+}
+function chip(id,active){
+  return '<button class="sa-chip '+KIND[id]+(active?' on':'')+'" data-id="'+id+'">'+(active?'✓ ':'＋ ')+LAB[id]+'</button>';
+}
+function paint(){
+  document.getElementById('saread').hidden = on.length===0;
+  document.getElementById('saon').innerHTML = on.map(function(id){return chip(id,true);}).join('');
+  ['want','cond'].forEach(function(k){
+    var el=document.getElementById(k==='want'?'sapw':'sapc');
+    el.innerHTML = DEF.filter(function(d){return d[2]===k && on.indexOf(d[0])<0;}).map(function(d){return chip(d[0],false);}).join('');
+  });
+  render();
+  try{ history.replaceState(null,'', on.length? '?c='+on.join(',') : location.pathname); }catch(e){}
+}
+function render(){
+  var box=document.getElementById('sares');
+  if(!on.length){ box.innerHTML=''; return; }
+  var score=new Array(D.length).fill(0), miss={};
+  on.forEach(function(id){ var b=BITS[id]||[]; for(var i=0;i<b.length;i++) score[b[i]]++; });
+  var groups={};
+  for(var i=0;i<D.length;i++){ if(score[i]>0){ (groups[score[i]]=groups[score[i]]||[]).push(i); } }
+  var out='';
+  /* 条件が1〜2個だと数百件出て役に立たない。
+     足すと「20〜80件くらい」に落ち着くチップを3つ選んで勧める。 */
+  if(true){
+    var base={}; for(var i=0;i<D.length;i++) if(score[i]===on.length) base[i]=1;
+    var baseN=Object.keys(base).length;
+    var cand=[];
+    DEF.forEach(function(d){
+      if(on.indexOf(d[0])>=0) return;
+      var b2=BITS[d[0]]||[], k=0;
+      for(var j=0;j<b2.length;j++) if(base[b2[j]]) k++;
+      if(k>=8) cand.push([d[0],k]);
+    });
+    cand.sort(function(a,b){ return Math.abs(a[1]-40)-Math.abs(b[1]-40); });
+    if(baseN>60 && cand.length){
+      out += '<div class="card sa-grp"><h3>もう少し絞りませんか <span>いま'+baseN+'件</span></h3>'
+        + '<p class="sa-miss">条件を1つ足すだけで、ぐっと選びやすくなります。</p><div class="sa-chips">'
+        + cand.slice(0,4).map(function(c){ return '<button class="sa-chip '+KIND[c[0]]+'" data-id="'+c[0]+'">＋ '+LAB[c[0]]+' <i>'+c[1]+'件</i></button>'; }).join('')
+        + '</div></div>';
+    }
+  }
+  for(var n=on.length;n>=Math.max(1,on.length-2);n--){
+    var g=groups[n]; if(!g||!g.length) continue;
+    g.sort(function(a,b){ return (D[b][6]-D[a][6]) || (a-b); });
+    var head2;
+    if(n===on.length){
+      head2 = (on.length===1)
+        ? '<h3>「'+LAB[on[0]]+'」に当てはまる <span>'+g.length+'件</span></h3>'
+        : '<h3>'+n+'つすべてに当てはまる <span>'+g.length+'件</span></h3>';
+    } else {
+      head2 = '<h3>'+n+'つ当てはまる <span>'+g.length+'件・条件を1つゆるめると増えます</span></h3>';
+    }
+    out += '<div class="card sa-grp">'+head2;
+    if(n===on.length-1){
+      var lacking={};
+      g.slice(0,40).forEach(function(i){ on.forEach(function(id){ if((BITS[id]||[]).indexOf(i)<0) lacking[id]=(lacking[id]||0)+1; }); });
+      var top=Object.keys(lacking).sort(function(a,b){return lacking[b]-lacking[a];})[0];
+      if(top) out += '<p class="sa-miss">この中の多くは「'+LAB[top]+'」だけ外れています。</p>';
+    }
+    out += '<div class="llist">';
+    g.slice(0,24).forEach(function(i){
+      var d=D[i];
+      out += '<a class="litem" href="'+SITE+'/hobby/'+(i+1)+'.html?p=383"><div class="lrow">'
+        + (d[5] ? '<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/'+d[5]+'/mqdefault.jpg" alt="">' : '<div class="lthumb lnoimg">🔮</div>')
+        + '<div class="lbody"><b>'+d[0]+'</b><span class="lchips">'+d[3].map(function(c){return '<i>'+c+'</i>';}).join('')+'</span>'
+        + '<span class="ldesc">'+d[2]+'</span></div></div>'
+        + (d[4] ? '<span class="ldeep">▸ '+d[4]+'</span>' : '') + '</a>';
+    });
+    out += '</div>';
+    if(g.length>24) out += '<p class="sa-empty">ほかに'+(g.length-24)+'件あります。条件を足すと絞れます。</p>';
+    out += '</div>';
+  }
+  box.innerHTML = out || '<div class="card"><p class="sa-empty">当てはまるものが見つかりませんでした。条件を減らしてみてください。</p></div>';
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest ? e.target.closest('.sa-chip') : null;
+  if(!b) return;
+  var id=b.getAttribute('data-id');
+  var k=on.indexOf(id);
+  if(k>=0) on.splice(k,1); else on.push(id);
+  paint();
+});
+document.getElementById('sago').addEventListener('click',function(){
+  var t=document.getElementById('saq').value||'';
+  var hit=parse(t);
+  var added=0;
+  hit.forEach(function(id){ if(on.indexOf(id)<0){ on.push(id); added++; } });
+  var note=document.getElementById('sanote');
+  if(!t.trim()){
+    note.hidden=false; note.innerHTML='まず、いま思っていることを書いてみてください。うまく書けないときは、下のチップから選んでも大丈夫です。';
+  }else if(!hit.length){
+    note.hidden=false; note.innerHTML='その言い方からは条件を読み取れませんでした。<b>下のチップから選んでください。</b>（言葉の辞書は少しずつ増やしています）';
+  }else if(!added){
+    note.hidden=false; note.innerHTML='読み取った条件は、すでに選ばれています。';
+  }else{ note.hidden=true; }
+  paint();
+  if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'sagasu-search',event:true});
+  var r=document.getElementById('sares'); if(r&&on.length) r.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('saq').addEventListener('keydown',function(e){ if((e.metaKey||e.ctrlKey)&&e.key==='Enter') document.getElementById('sago').click(); });
+(function(){
+  var m=(location.search.match(/[?&]c=([^&]+)/)||[])[1];
+  if(m) on=decodeURIComponent(m).split(',').filter(function(x){return LAB[x];});
+  paint();
+})();
+</script>`;
+  s += `\n<a class="fab" href="${SITE}/?p=384">🔮 趣味を診断する</a></body></html>`;
+  return s;
+}
+
+
 // ---------- 出力 ----------`;
+// ============================================================
+//  英語版 Hobbinator（en/ 以下）
+//  ------------------------------------------------------------
+//  hobbies_en.js に訳がある趣味だけ en/hobby/N.html を作る（N は日本語版と同じ番号）。
+//  日本語版の個別ページとは hreflang で相互に結ぶ。
+// ============================================================
+const AMAZON_US_TAG = '';   // Amazon.com アソシエイト（米国）に登録したら、トラッキングIDをここに入れる
+function loadHobbiesEn() {
+  try {
+    const t = fs.readFileSync('hobbies_en.js', 'utf8');
+    return eval('(' + t.slice(t.indexOf('{', t.indexOf('HOBBIES_EN')), t.lastIndexOf('}') + 1) + ')');
+  } catch (e) { console.warn('hobbies_en.js がないので英語版は作りません'); return {}; }
+}
+const EN = loadHobbiesEn();
+const EN_IDS = Object.keys(EN).map(Number).filter(id => id >= 1 && id <= HOBBIES.length).sort((a, b) => a - b);
+const EN_SITE = SITE + '/en';
+const CORE_EN = {'上達':'Getting better','攻略':'Strategy','達成':'Achievement','競う':'Competition','組む':'Building','表現':'Self-expression',
+  '模倣':'Recreating','発見':'Discovery','深掘':'Deep diving','繋がる':'Connection','披露':'Sharing','育てる':'Nurturing','推す':'Fandom',
+  '収集':'Collecting','愛でる':'Adoring','記録':'Keeping records','高揚':'Thrill','静穏':'Calm','躍動':'Movement','物語':'Story'};
+const GAIN_EN  = ['An experience','A changed body','A skill','A growing collection or record','Something you made'];
+const SPAN_EN  = ['5-minute gaps','1–2 hours','Half a day or more','Several days','Years of slow growth'];
+const CURVE_EN = ['Fun from day one','Fun quite soon','Some practice','Steady practice','Endlessly deep'];
+const OUT_EN   = ['Fully indoors','Mostly indoors','Indoors or outdoors','Mostly outdoors','Fully outdoors'];
+const COST_EN  = ['Almost free','Low cost','Moderate','Considerable','A real investment'];
+const RARE_EN  = ['Very rare','Rare','Fairly known','Well known','A classic'];
+const EN_GROUPS = [
+  ['craft',   'Crafts and making',          'Repairing, stitching, folding and lacquering: Japanese handcraft you can do at a kitchen table.'],
+  ['brush',   'Brush, ink and words',        'Calligraphy, ink painting, haiku and old scripts: slow, focused time with a brush or pen.'],
+  ['kitchen', 'Kitchen and fermentation',    'Miso, pickles, soba and sweets: Japanese food you make with your own hands.'],
+  ['plants',  'Tiny gardens',               'Bonsai, moss and kokedama: nature small enough for a windowsill.'],
+  ['still',   'Tea, Zen and stillness',      'Tea ceremony, zazen and bathhouses: hobbies that are mostly about slowing down.'],
+  ['games',   'Games and martial arts',      'Go, shogi, karuta, kendama and the way of the bow and sword.'],
+  ['music',   'Japanese instruments',        'Bamboo flute, shamisen and taiko drums.'],
+  ['stage',   'Watching: stage and sport',   'Sumo, kabuki and rakugo storytelling. Easier for beginners than you might think.'],
+  ['collect', 'Collecting and wandering',    'Temple seals, kokeshi dolls, capsule toys and station bento: reasons to explore.'],
+  ['pop',     'Japanese pop culture now',    'What young people in Japan are actually doing in 2026.']
+];
+const amazonUS = kw => `https://www.amazon.com/s?k=${encodeURIComponent(kw)}` + (AMAZON_US_TAG ? `&tag=${AMAZON_US_TAG}` : '');
+const EN_CSS = `.janame{font-size:13px;color:#9a8f86;margin-top:-6px;text-align:center}
+.jpbadge{display:inline-block;font-size:11.5px;background:#fbe3ec;color:#b9557d;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.engrid{display:grid;gap:8px}.encard{display:block;background:#f2ebda;border:1px solid #e5d9bd;border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--sumi)}
+.encard b{color:#b9557d}.encard span{display:block;font-size:13px;color:#7d726a;margin-top:2px}
+.soon{background:#2a1f3d;color:#f3e9ff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;margin:16px 0}
+.soon b{color:#ffd77a}`;
+
+function headEn(title, desc, canonical, jaUrl, extra) {
+  return head(title, desc, canonical, extra)
+    .replace('<html lang="ja">', '<html lang="en">')
+    .replace('<meta property="og:site_name" content="シュミネーター">', '<meta property="og:site_name" content="Hobbinator">')
+    .replace('<link rel="canonical"', (jaUrl ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">\n<link rel="alternate" hreflang="en" href="${canonical}">\n` : '') + '<link rel="canonical"')
+    .replace(`<a class="brand" href="${SITE}/">シュミネーター</a>`, `<a class="brand" href="${EN_SITE}/">Hobbinator</a>`)
+    .replace('<style>' + STYLE + '</style>', '<style>' + STYLE + REC_CSS + EN_CSS + '</style>');
+}
+const enFooter = () => `\n<footer><a href="${EN_SITE}/">Hobbinator home</a> ・ <a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a> ・ <a href="${SITE}/">日本語版</a><br>Hobbinator is the English edition of <a href="${SITE}/">Shuminator</a>, a Japanese hobby finder with ${HOBBIES.length.toLocaleString('en-US')} hobbies, supervised by a nationally certified career consultant in Japan.</footer>`;
+const enSoon = () => `<div class="soon"><b>The quiz is coming.</b> In Japan, Shuminator asks you yes/no questions and finds your hobby among ${HOBBIES.length.toLocaleString('en-US')} candidates. We are translating it into English now. Until then, explore the encyclopedia.</div>`;
+
+function enHobbyPage(id) {
+  const i = id - 1, h = HOBBIES[i], e = EN[id];
+  const url = `${EN_SITE}/hobby/${id}.html`, ja = `${SITE}/hobby/${id}.html`;
+  const cores = Object.entries(h[3]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => CORE_EN[x[0]]);
+  const grp = EN_GROUPS.find(g => g[0] === e.g);
+  const desc = `What is ${e.n}? ${e.d} How to start, what you need, and how the hobby deepens over time.`;
+  const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":`${e.n}: what it is and how to start`,"inLanguage":"en","description":e.d,"mainEntityOfPage":url,"publisher":{"@type":"Organization","name":"Hobbinator"}})}</script>`;
+  let s = headEn(`${e.n}: what it is and how to start｜Hobbinator`, desc, url, ja, ld);
+  s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › <a href="${EN_SITE}/japanese-hobbies.html#${e.g}">${esc(grp ? grp[1] : 'Japanese hobbies')}</a></p>`;
+  s += `\n<div class="card"><h1>${esc(e.n)}${e.jp ? '<span class="jpbadge">best in Japan</span>' : ''}</h1><p class="janame">${esc(h[0])}</p><div class="rule"></div>`;
+  s += `\n<p class="desc">${esc(e.d)}</p>`;
+  s += `\n<h2>Made for people who love</h2><div class="chips">${cores.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>`;
+  s += `\n<h2>At a glance</h2><dl class="spec">`
+    + `<dt>What you get</dt><dd>${GAIN_EN[h[11]]}</dd><dt>Time per session</dt><dd>${SPAN_EN[h[12]]}</dd>`
+    + `<dt>Learning curve</dt><dd>${CURVE_EN[h[13]]}</dd><dt>Indoors / outdoors</dt><dd>${meter(h[7], 5)} ${OUT_EN[h[7]]}</dd>`
+    + `<dt>Cost to start</dt><dd>${meter(h[8], 5)} ${COST_EN[h[8]]}</dd><dt>Rarity</dt><dd>${meter(4 - h[10], 5)} ${RARE_EN[h[10]]}</dd></dl>`;
+  s += `\n<h2>How it deepens</h2>\n<ol class="deep">` + e.k.map((d, k) => `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`).join('') + `</ol>`;
+  s += `\n<h2>What you need to start</h2>\n<div class="tools">`
+    + e.t.map(t => `<a class="tool" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`).join('')
+    + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
+  s += `\n<h2>See it first</h2><div class="exps"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
+  // related: compatible hobbies that have English pages, then same group
+  const rel = [];
+  mates(i).forEach(j => { if (EN[j + 1] && rel.length < 4) rel.push(j + 1); });
+  EN_IDS.forEach(k => { if (rel.length < 4 && k !== id && EN[k].g === e.g && !rel.includes(k)) rel.push(k); });
+  if (rel.length) s += `\n<h2>You might also like</h2><div class="mates">` + rel.map(k => `<a class="mate" href="${EN_SITE}/hobby/${k}.html">${esc(EN[k].n)}</a>`).join('') + `</div>`;
+  s += enSoon();
+  s += `\n</div>`;
+  const pos = EN_IDS.indexOf(id), pv = EN_IDS[pos - 1], nx = EN_IDS[pos + 1];
+  s += `\n<div class="nav">` + (pv ? `<a href="${EN_SITE}/hobby/${pv}.html">← ${esc(EN[pv].n)}</a>` : `<a href="${EN_SITE}/">← Home</a>`)
+    + (nx ? `<a class="next" href="${EN_SITE}/hobby/${nx}.html">${esc(EN[nx].n)} →</a>` : `<a class="next" href="${EN_SITE}/">Home →</a>`) + `</div>`;
+  s += enFooter() + `\n</div></body></html>`;
+  return s;
+}
+
+function enListBody(withDeep) {
+  let s = '';
+  EN_GROUPS.forEach(([g, name, lead]) => {
+    const ids = EN_IDS.filter(id => EN[id].g === g);
+    if (!ids.length) return;
+    s += `\n<div class="rsec" id="${g}"><h2>${esc(name)}</h2><p class="rlead">${esc(lead)}</p><div class="${withDeep ? 'llist' : 'engrid'}">`;
+    ids.forEach(id => {
+      const e = EN[id];
+      s += withDeep
+        ? `<a class="litem" href="${EN_SITE}/hobby/${id}.html"><div class="lrow"><div class="lbody"><b>${esc(e.n)}</b>${e.jp ? '<span class="jpbadge">best in Japan</span>' : ''}<span class="ldesc">${esc(e.d)}</span></div></div><span class="ldeep">▸ ${esc(e.k[2])}</span></a>`
+        : `<a class="encard" href="${EN_SITE}/hobby/${id}.html"><b>${esc(e.n)}</b><span>${esc(e.d.split('. ')[0].replace(/\.$/, ''))}.</span></a>`;
+    });
+    s += `</div></div>`;
+  });
+  return s;
+}
+
+function enHomePage() {
+  const url = `${EN_SITE}/`;
+  let s = headEn(`Hobbinator｜Find a hobby you didn't know existed`, `An encyclopedia of hobbies from Japan, with ${HOBBIES.length.toLocaleString('en-US')} hobbies in the Japanese edition. Starting with ${EN_IDS.length} Japanese hobbies in English: what they are, how to start, and how they deepen.`, url, `${SITE}/`, '');
+  s += `\n<div class="card"><h1>Find a hobby you didn't know existed</h1><div class="rule"></div>`;
+  s += `\n<p class="desc">Most people can name twenty or thirty hobbies. There are well over a thousand. Hobbinator is a hobby encyclopedia from Japan that helps you find the ones you have never considered, and shows how each one deepens if you keep going.</p>`;
+  s += enSoon();
+  s += `\n<p style="font-size:14.5px">We are starting the English edition with <b>${EN_IDS.length} Japanese hobbies</b>: traditional crafts like kintsugi and sashiko, quiet practices like tea and zazen, and what young people in Japan are doing right now. <a href="${EN_SITE}/japanese-hobbies.html">Read the full guide →</a></p>`;
+  s += enListBody(false);
+  s += `\n</div>` + enFooter() + `\n</div></body></html>`;
+  return s;
+}
+
+function enJapanesePage() {
+  const url = `${EN_SITE}/japanese-hobbies.html`;
+  const n = EN_IDS.length;
+  const faq = [
+    ['What are traditional Japanese hobbies?', `Popular ones include tea ceremony (chado), calligraphy (shodo), bonsai, ikebana, kintsugi pottery repair, sashiko stitching, origami, haiku and go. This guide covers ${n} hobbies, grouped by what you actually do.`],
+    ['Can I try Japanese hobbies outside Japan?', 'Most of them, yes. Crafts, cooking, calligraphy, games and instruments only need tools you can buy online. A few, marked "best in Japan", such as temple seals, bathhouses or watching sumo live, are best enjoyed on a trip.'],
+    ['Which Japanese hobby is easiest to start?', 'Moss terrariums, kokedama, sashiko and brewing Japanese tea are fun from day one and cost little. Go, shogi and kendama are cheap to start but reward years of practice.']
+  ];
+  const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))})}</script>`;
+  let s = headEn(`${n} Japanese hobbies to try: traditional crafts, tea, games and more｜Hobbinator`, `${n} Japanese hobbies, from kintsugi and sashiko to tea ceremony, shogi and sticker trading. What each one is, how to start, and how it deepens over time.`, url, `${SITE}/japanese-hobbies.html`, ld);
+  s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › Japanese hobbies</p>`;
+  s += `\n<div class="card"><h1>${n} Japanese hobbies to try, and how each one deepens</h1><div class="rule"></div>`;
+  s += `\n<p class="desc">Japanese hobbies are having a moment. On Pinterest, searches for sashiko grew about sixteenfold in 2026, and quiet, hands-on crafts are spreading among younger people worldwide.</p>`;
+  s += `\n<p style="font-size:14.5px">This guide comes from a Japanese database of over a thousand hobbies. For each one we show not just what it is, but <b>what it becomes if you keep going</b>, because whether a hobby sticks usually depends on how deep it gets, not on how it starts.</p>`;
+  s += enListBody(true);
+  s += `\n<h2>Frequently asked questions</h2>\n<dl class="faq2">` + faq.map(q => `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join('') + `</dl>`;
+  s += enSoon();
+  s += `\n</div>` + enFooter() + `\n</div></body></html>`;
+  return s;
+}
+
+const enUrls = [];
+if (EN_IDS.length) {
+  fs.mkdirSync(path.join('en', 'hobby'), { recursive: true });
+  EN_IDS.forEach(id => { fs.writeFileSync(path.join('en', 'hobby', id + '.html'), enHobbyPage(id)); enUrls.push(`${EN_SITE}/hobby/${id}.html`); });
+  fs.writeFileSync(path.join('en', 'index.html'), enHomePage());
+  fs.writeFileSync(path.join('en', 'japanese-hobbies.html'), enJapanesePage());
+  enUrls.unshift(`${EN_SITE}/`, `${EN_SITE}/japanese-hobbies.html`);
+  console.log('英語版:', EN_IDS.length, '種 + トップ・一覧');
+}
+
 fs.mkdirSync('hobby', { recursive: true });
 HOBBIES.forEach((h, i) => {
-  fs.writeFileSync(path.join('hobby', (i + 1) + '.html'), hobbyPage(h, i));
+  let html = hobbyPage(h, i);
+  if (EN[i + 1]) html = html.replace('<link rel="canonical"',
+    `<link rel="alternate" hreflang="ja" href="${SITE}/hobby/${i + 1}.html">\n<link rel="alternate" hreflang="en" href="${EN_SITE}/hobby/${i + 1}.html">\n<link rel="canonical"`);
+  fs.writeFileSync(path.join('hobby', (i + 1) + '.html'), html);
 });
 fs.writeFileSync('zukan.html', zukanPage());
 fs.writeFileSync('random.html', randomPage());
+fs.writeFileSync('sagasu.html', sagasuPage());
 fs.writeFileSync('about.html', aboutPage());
 fs.writeFileSync('llms.txt', llmsTxt());
 
@@ -1640,13 +2159,16 @@ SEASONS.forEach(cfg => {
   fs.writeFileSync(cfg.slug + '.html', seasonPage(cfg));
   seasonUrls.push(cfg.slug + '.html');
 });
-console.log('季節ページ:', seasonUrls.length, '枚');
+fs.writeFileSync(TREND.slug + '.html', seasonPage(TREND));
+seasonUrls.push(TREND.slug + '.html');
+console.log('季節・流行ページ:', seasonUrls.length, '枚');
 
 const urls = [
   [`${SITE}/`, '1.0'],
   [`${SITE}/zukan.html`, '0.9'],
   [`${SITE}/about.html`, '0.9'],
   [`${SITE}/random.html`, '0.9'],
+  [`${SITE}/sagasu.html`, '0.9'],
   ...listUrls.map(u => [`${SITE}/${u}`, '0.8']),
   ...recUrls.map(u => [`${SITE}/${u}`, '0.7']),
   ...boredUrls.map(u => [`${SITE}/${u}`, '0.7']),
@@ -1660,6 +2182,7 @@ const urls = [
   [`${SITE}/japanese-hobbies.html`, '0.7'],
   ...HOBBIES.map((h, i) => [`${SITE}/hobby/${i + 1}.html`, '0.6'])
 ];
+enUrls.forEach(u => urls.push([u, '0.6']));
 fs.writeFileSync('sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, p]) => `  <url><loc>${u}</loc><priority>${p}</priority></url>`).join('\n') +
