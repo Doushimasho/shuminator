@@ -308,7 +308,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:26px;line-he
 .fab{position:fixed;right:16px;bottom:16px;z-index:50;background:linear-gradient(180deg,#ff7db0,#e0568a);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.28)}
 .fab:hover{filter:brightness(1.06)}
 @media(max-width:480px){.fab{right:10px;bottom:10px;font-size:12.5px;padding:9px 14px}}
-${LINKS.KIT_CSS || ''}
+${LINKS.KIT_CSS || ''}${LINKS.RK_CSS || ''}
 .lkit{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#e8641c}
 .kitgrid{display:grid;grid-template-columns:1fr;gap:4px}@media(min-width:700px){.kitgrid{grid-template-columns:1fr 1fr;gap:10px}}
 `;
@@ -402,14 +402,16 @@ function hobbyPage(h, i) {
       + (steps.length ? `<p class="adnote">※紹介リンク（広告）を含みます。紹介の有無によって、診断の結果や趣味の並び順が変わることはありません。</p>` : '');
   }
 
-  const kitHtml = LINKS.kitCardHtml ? LINKS.kitCardHtml(id, h[0]) : '';
+  const kitHtml = LINKS.kitCardHtml ? LINKS.kitCardHtml(id, h[0], h[6]) : '';
+  const hasKit = !!(LINKS.STARTER_KITS && LINKS.STARTER_KITS[id]);
   if (kitHtml || (h[6] && h[6].length)) {
     s += `\n<h2>はじめるための道具</h2>`;
-    if (kitHtml) s += `\n<p class="exp">何を買えばいいか迷ったら、まずはこの一式から。届いた日に始められます。</p>` + kitHtml;
+    if (kitHtml) s += (hasKit ? `\n<p class="exp">何を買えばいいか迷ったら、まずはこの一式から。届いた日に始められます。</p>` : `\n<p class="exp">何から買えばいいか迷ったら、まずはこの1つから。</p>`) + kitHtml;
+    if (LINKS.rakutenReady && LINKS.rakutenReady() && h[6] && h[6].length) s += rkStripHtml(h);
     if (!(h[6] && h[6].length)) s += `<p class="adnote">Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。</p>`;
   }
   if (h[6] && h[6].length) {
-    s += (kitHtml ? `\n<p class="exp" style="margin-top:14px">ひとつずつ選ぶなら</p>` : '') + `\n<div class="tools">`;
+    s += (kitHtml ? `\n<p class="exp" style="margin-top:14px">${hasKit ? 'ひとつずつ選ぶなら' : 'そのほかに使うもの'}</p>` : '') + `\n<div class="tools">`;
     h[6].forEach(t => {
       if (SHOPS.length <= 1) {
         s += `<a class="tool" href="${amazon(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="shop-amazon" data-goatcounter-title="${esc(h[0])}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`;
@@ -1159,6 +1161,13 @@ function themeStepsHtml(idxList, label) {
   return `\n<h2>${esc(label)}</h2>\n<p class="exp">このページの趣味のうち、無料体験やオンライン講座から始められるものです。</p><div class="exps">`
     + out.map(st => `<a class="expbtn step" href="${esc(st.url)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="theme-${st.key}" data-goatcounter-title="${esc(st.hobby)}">${esc(st.what)}<small>${esc(st.hobby)}・${esc(st.name)}・${esc(st.area)}</small></a>`).join('')
     + `</div><p class="adnote">※紹介リンク（広告）を含みます。紹介の有無によって、載せる趣味や並び順が変わることはありません。</p>`;
+}
+
+// 楽天の写真つき枠（楽天ウェブサービスの設定が入っているときだけ。ページを開いたときに読み込む）
+function rkStripHtml(h) {
+  const base = h[0].split(/[・(（【]/)[0];
+  const q = h[6][0][0].includes(base) ? h[6][0][0] : base + ' ' + h[6][0][0];
+  return `<div class="rkstrip" data-q="${esc(q)}" data-h="${esc(h[0])}"></div><script>(function(){var RAKUTEN_APP_ID=${JSON.stringify(LINKS.RAKUTEN_APP_ID)},RAKUTEN_ACCESS_KEY=${JSON.stringify(LINKS.RAKUTEN_ACCESS_KEY)},RAKUTEN_AFFILIATE_ID=${JSON.stringify(LINKS.RAKUTEN_AFFILIATE_ID)};${LINKS.rakutenFill.toString()};document.querySelectorAll('.rkstrip').forEach(rakutenFill);})();</script>`;
 }
 
 function themeKitsHtml(idxList, label, max) {

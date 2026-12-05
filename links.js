@@ -306,6 +306,25 @@ var STARTER_KITS = {
   261: { t: "初心者向けのコンパクトミシン", why: "操作がかんたんな、子育てにちょうどいいミシン", q: "ミシン 初心者", items: [["B0H6M48NBW", "アックスヤマザキ 子育てにちょうどいいミシン"]] },
   1020: { t: "ダーニングの道具一式", why: "マッシュルーム型の台と、専用の糸のセット", q: "ダーニング セット", items: [["B07BXPZWWQ", "クロバー ダーニングマッシュルーム"], ["B09D7HH4XJ", "クロバー ダーニング糸セット"]] },
   1047: { t: "刺繍 はじめてキット", why: "日本語の説明書とステッチの解説つき。図案どおりに刺せば1枚できる", q: "刺繍 キット 初心者", items: [["B0CHPH9Q7Y", "ママゆるり 刺繍キット（日本語説明書・ステッチ解説付）"]] },
+  14: { t: "30cmキューブ水槽セット", why: "フィルターつきのガラス水槽。水草を植えて、小さな景色づくりから", q: "水草水槽 30cm セット", items: [["B0FMPR3PZC", "GEX グラステリア300キューブ スリムフィルターセット"]] },
+  22: { t: "金魚 飼育セット", why: "水槽・フィルターがそろう定番。金魚を迎える準備がこれで整う", q: "金魚 飼育セット", items: [["B01CTJLA4Y", "GEX 金魚元気 水きれいセット L"]] },
+  54: { t: "ハーバリウム はじめてキット", why: "瓶・オイル・花材・ピンセットつき。作り方ガイドを見ながら2本作れる", q: "ハーバリウム キット", items: [["B07WYG2KPK", "ハーバリウムキット 2本セット（ピンセット・作り方ガイド付き）"]] },
+  55: { t: "ソイキャンドル 手作りキット", why: "ワックスを溶かす道具ごとそろう。香りつきのキャンドルが作れる", q: "キャンドル 手作りキット", items: [["B0BPBCRK3J", "BCWW キャンドルメイキングキット 初心者用"]] },
+  56: { t: "超絶のおりがみ", why: "1枚の紙から立体的な作品へ。折り図を追うだけで世界が変わる", q: "複雑系 折り紙 本", items: [["4791631307", "超絶のおりがみ（山口真）"]] },
+  60: { t: "Nゲージ スターターセット", why: "車両・線路・パワーユニットが一式。箱を開けたその日に走らせられる", q: "Nゲージ スターターセット", items: [["B008AQFCZ4", "KATO Nゲージ スターターセットスペシャル E5系はやぶさ"]] },
+  61: { t: "ドールハウス 組み立てキット", why: "小さなカフェのカウンター。パーツと説明書が全部入っている", q: "ドールハウス キット", items: [["B005436F66", "ビリー 手作りドールハウスキット ミニカウンター カフェ"]] },
+  67: { t: "果実酒びん 4L", why: "梅酒・梅シロップの定番。取っ手つきで、毎年使える", q: "果実酒瓶 4L", items: [["B0026ZP2RS", "星硝 セラーメイト 取手付密封びん 4L"]] },
+  71: { t: "蛇の目の利き猪口", why: "酒の色と透明感を見るための器。飲み比べが一段楽しくなる", q: "利き猪口 蛇の目", items: [["B00FMH96EC", "蛇の目 利き猪口 1合 白磁（2個組）"]] },
+  73: { t: "乾燥米こうじ", why: "塩麹・醤油麹・甘酒がこれひとつから。常温で置いておける", q: "米麹 乾燥", items: [["B0DHZXNYC1", "ヤマト醤油味噌 乾燥こうじ 200g"]] },
+  178: { t: "ゴム弓と入門書", why: "家で引き方の形を練習できるゴム弓と、動画つきの入門書", q: "弓道 ゴム弓", items: [["B08H4FMWQL", "翠山弓具店 練習用ゴム弓"], ["4583114192", "写真と動画でよくわかる はじめよう弓道"]] },
+  188: { t: "競技用けん玉「大空」", why: "日本けん玉協会の認定品。技の練習にはまずこれ", q: "けん玉 大空", items: [["B008HLQ9D6", "山形工房 競技用けん玉 大空 木地"]] },
+  216: { t: "合本 俳句歳時記", why: "季語を引ける一冊。言葉を探す時間そのものが楽しくなる", q: "俳句 歳時記", items: [["4044004331", "合本俳句歳時記 第五版（角川書店）"]] },
+  224: { t: "60色の色鉛筆", why: "缶ケースとカラーチャートつき。好きな塗り絵本と合わせて", q: "大人の塗り絵 色鉛筆", items: [["B0C85PKXYV", "Shuttle Art 色鉛筆 60色セット"]] },
+  256: { t: "靴磨き はじめてセット", why: "ブラシ・クリーム・クロスがそろう。手持ちの革靴がすぐ光る", q: "靴磨き セット", items: [["B01H1FP5HY", "M.MOWBRAY エドワードセット"]] },
+  257: { t: "手作り石けん かんたんセット", why: "レンジで溶かして固めるだけ。色チップで宝石みたいな石けんに", q: "手作り石鹸 キット", items: [["B0D4Y6PJ64", "自然化粧品研究所 グリセリンクリアソープ 簡単手作りセット"]] },
+  275: { t: "お点前セット", why: "茶碗・茶筅・茶杓・くせ直し。家で一服点てるところから", q: "抹茶 セット 茶筅", items: [["B0DCBZ1HHD", "JIKANNOYA 抹茶セット 4点（お点前セット）"]] },
+  321: { t: "クロスステッチキット", why: "刺しゅう枠つき。図案どおりに×を重ねれば完成する", q: "クロスステッチ キット", items: [["B00GMA6CKE", "オリムパス おしゃれフープ付きクロスステッチキット"]] },
+  470: { t: "ステンドグラス フォトフレームキット", why: "ガラスはカット済み。切る工程なしで、組み立てから始められる", q: "ステンドグラス キット", items: [["B01LW5AXAC", "ガンマー ステンドグラス フォトフレームキット カット済み"]] },
 };
 function rakutenSearch(q) {
   return SHOP_RAKUTEN ? partnerDeeplink(SHOP_RAKUTEN, 'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(q) + '/') : '';
@@ -317,17 +336,72 @@ function kitInfo(id) {
   return { t: k.t, why: k.why, names: k.items.map(function (x) { return x[1]; }),
            cart: cart, view: 'https://www.amazon.co.jp/dp/' + k.items[0][0] + '?tag=' + AMAZON_TAG_JS, rakuten: rakutenSearch(k.q) };
 }
-/* 一式のカード（図鑑・結果画面用） */
-function kitCardHtml(id, hobbyName) {
-  var k = kitInfo(id); if (!k) return '';
+/* 一式のカード（図鑑・結果画面用）
+   商品を選んである趣味 → 「Amazonのカートに入れる」
+   まだの趣味 → 道具リストの1つ目を「最初にそろえる1つ」として出す（Amazon・楽天の検索） */
+function kitCardHtml(id, hobbyName, tools) {
   var e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
-  return '<div class="kitcard"><div class="kitlabel">はじめての一式</div><b class="kittitle">' + e(k.t) + '</b>'
-    + '<span class="kitwhy">' + e(k.why) + '</span><span class="kitnames">' + k.names.map(e).join(' ＋ ') + '</span>'
-    + '<span class="kitbtns"><a class="kitcart" href="' + e(k.cart) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-cart" data-goatcounter-title="' + e(hobbyName || '') + '">Amazonのカートに入れる</a>'
-    + '<a class="kitsub" href="' + e(k.view) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-view" data-goatcounter-title="' + e(hobbyName || '') + '">Amazonで見る</a>'
-    + (k.rakuten ? '<a class="kitsub" href="' + e(k.rakuten) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-rakuten" data-goatcounter-title="' + e(hobbyName || '') + '">楽天で探す</a>' : '')
-    + '</span><span class="kitnote">カートに入れておけば、あとで買っても大丈夫です。※Amazon・楽天の紹介リンクです</span></div>';
+  var hn = e(hobbyName || '');
+  var k = kitInfo(id);
+  if (k) {
+    return '<div class="kitcard"><div class="kitlabel">はじめての一式</div><b class="kittitle">' + e(k.t) + '</b>'
+      + '<span class="kitwhy">' + e(k.why) + '</span><span class="kitnames">' + k.names.map(e).join(' ＋ ') + '</span>'
+      + '<span class="kitbtns"><a class="kitcart" href="' + e(k.cart) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-cart" data-goatcounter-title="' + hn + '">Amazonのカートに入れる</a>'
+      + '<a class="kitsub" href="' + e(k.view) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-view" data-goatcounter-title="' + hn + '">Amazonで見る</a>'
+      + (k.rakuten ? '<a class="kitsub" href="' + e(k.rakuten) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-rakuten" data-goatcounter-title="' + hn + '">楽天で探す</a>' : '')
+      + '</span><span class="kitnote">カートに入れておけば、あとで買っても大丈夫です。※Amazon・楽天の紹介リンクです</span></div>';
+  }
+  if (!tools || !tools.length || !tools[0] || !tools[0][0]) return '';
+  var base = String(hobbyName || '').split(/[・(（【]/)[0];
+  var q = tools[0][0].indexOf(base) >= 0 ? tools[0][0] : (base + ' ' + tools[0][0]);
+  var az = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG_JS;
+  var rk = rakutenSearch(q);
+  return '<div class="kitcard kitlite"><div class="kitlabel">最初にそろえる1つ</div><b class="kittitle">' + e(tools[0][0]) + '</b>'
+    + (tools[0][1] ? '<span class="kitwhy">' + e(tools[0][1]) + '</span>' : '')
+    + '<span class="kitbtns"><a class="kitsub kitmain" href="' + e(az) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-search-amazon" data-goatcounter-title="' + hn + '">Amazonで選ぶ</a>'
+    + (rk ? '<a class="kitsub" href="' + e(rk) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-search-rakuten" data-goatcounter-title="' + hn + '">楽天で選ぶ</a>' : '')
+    + '</span><span class="kitnote">まずはこれ1つあれば始められます。※Amazon・楽天の紹介リンクです</span></div>';
 }
+
+/* ===== 楽天の商品写真（楽天ウェブサービスの商品検索API） =====
+   楽天ウェブサービスでアプリを登録し、下の3つを入れると、各趣味の「楽天で人気の入門アイテム」が写真つきで3つ出ます。
+   ※規約により、この枠のリンクは楽天アフィリエイト（楽天のアフィリエイトID）で作り、楽天以外へのリンクは置きません。 */
+var RAKUTEN_APP_ID = '';        // アプリID（applicationId）
+var RAKUTEN_ACCESS_KEY = '';    // アクセスキー（pk_ で始まる）
+var RAKUTEN_AFFILIATE_ID = '';  // 楽天アフィリエイトID（例：xxxxxxxx.xxxxxxxx.xxxxxxxx.xxxxxxxx）
+function rakutenReady() { return !!(RAKUTEN_APP_ID && RAKUTEN_ACCESS_KEY && RAKUTEN_AFFILIATE_ID); }
+function rakutenFill(el) {
+  try {
+    var q = el.getAttribute('data-q'), hn = el.getAttribute('data-h') || '';
+    if (!q || !RAKUTEN_APP_ID) return;
+    var u = 'https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701?format=json&formatVersion=2'
+      + '&applicationId=' + encodeURIComponent(RAKUTEN_APP_ID) + '&accessKey=' + encodeURIComponent(RAKUTEN_ACCESS_KEY)
+      + '&affiliateId=' + encodeURIComponent(RAKUTEN_AFFILIATE_ID)
+      + '&keyword=' + encodeURIComponent(q) + '&NGKeyword=' + encodeURIComponent('中古 訳あり ジャンク')
+      + '&hits=10&sort=' + encodeURIComponent('-reviewCount') + '&imageFlag=1&availability=1'
+      + '&elements=itemName,affiliateUrl,itemUrl,mediumImageUrls,reviewCount,reviewAverage';
+    fetch(u).then(function (r) { return r.json(); }).then(function (d) {
+      var items = (d.Items || d.items || []).map(function (x) { return x.Item || x; })
+        .filter(function (x) { return x.reviewCount >= 3; }).slice(0, 3);
+      if (!items.length) return;
+      var e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+      var img = function (x) { var m = (x.mediumImageUrls || [])[0]; m = m && (m.imageUrl || m); return m ? String(m).replace(/\?_ex=\d+x\d+/, '?_ex=240x240') : ''; };
+      el.innerHTML = '<p class="rkhead">楽天で人気の入門アイテム</p><div class="rkgrid">'
+        + items.map(function (x) {
+            return '<a class="rkitem" href="' + e(x.affiliateUrl || x.itemUrl) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="rk-item" data-goatcounter-title="' + e(hn) + '">'
+              + '<img loading="lazy" src="' + e(img(x)) + '" alt=""><span class="rkname">' + e(String(x.itemName).slice(0, 40)) + '</span>'
+              + '<span class="rkrev">★' + e(x.reviewAverage) + '（' + e(x.reviewCount) + '件）</span></a>';
+          }).join('') + '</div><p class="rkcredit">※楽天アフィリエイトの紹介リンクです。<a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a></p>';
+      el.style.display = 'block';
+    }).catch(function () {});
+  } catch (e) {}
+}
+var RK_CSS = '.rkstrip{display:none;margin:10px 0 6px}.rkhead{font-size:13px;font-weight:700;color:#9b2c2c;margin:0 0 6px}'
+  + '.rkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}'
+  + '.rkitem{display:block;background:#fff;border:1px solid #ecd9d9;border-radius:10px;padding:6px;text-decoration:none;color:#37302a}'
+  + '.rkitem img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:6px;background:#fff}'
+  + '.rkname{display:block;font-size:11px;line-height:1.4;margin-top:4px;max-height:4.2em;overflow:hidden}'
+  + '.rkrev{display:block;font-size:10.5px;color:#b7791f;margin-top:2px}.rkcredit{font-size:10.5px;color:#9a8f86;margin:6px 0 0}.rkcredit a{color:#9a8f86}';
 var KIT_CSS = '.kitcard{background:#fff8ec;border:2px solid #f0b64e;border-radius:14px;padding:14px 16px;margin:6px 0 10px;color:#37302a}'
   + '.kitlabel{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#e8641c;border-radius:999px;padding:2px 10px;margin-bottom:6px}'
   + '.kittitle{display:block;font-size:16px;color:#7a4a86}.kitwhy{display:block;font-size:13.5px;margin-top:4px;color:#4c443c}'
@@ -335,6 +409,7 @@ var KIT_CSS = '.kitcard{background:#fff8ec;border:2px solid #f0b64e;border-radiu
   + '.kitcart{flex:1 1 100%;display:block;line-height:1.4;text-align:center;background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:11px;font-size:15px}'
   + '.kitsub{flex:1;display:flex;align-items:center;justify-content:center;line-height:1.4;min-height:0;text-align:center;background:#fff;border:1px solid #e5d9bd;color:#5b4a3d;font-weight:700;text-decoration:none;border-radius:10px;padding:8px;font-size:13px}'
   + '.kitnote{display:block;font-size:11px;color:#9a8f86;margin-top:8px}'
+  + '.kitlite{background:#fffdf6;border-color:#ead9b0}.kitmain{background:linear-gradient(180deg,#ffb84d,#f08a1c);border:none;color:#fff;padding:10px;font-size:14px}'
   + '.kitline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px;font-size:12.5px;color:#7a4a86}'
   + '.kitline a{font-weight:700;text-decoration:none;border-radius:999px;padding:4px 12px;font-size:12px}'
   + '.kitline .kc{background:#f08a1c;color:#fff}.kitline .kv{background:#fff;border:1px solid #e5d9bd;color:#5b4a3d}';

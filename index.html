@@ -742,7 +742,7 @@ function liftFactor(i){
 function isNiche(i){ return (HOBBIES[i][10]!==undefined?HOBBIES[i][10]:2)<=1; }
 
 // イベント計測(GoatCounter)。訪問→開始→完走→シェアの歩留まりを見る
-document.addEventListener("click",function(e){ const a=e.target.closest&&e.target.closest(".kitcard a[data-goatcounter-click]"); if(a) track(a.getAttribute("data-goatcounter-click")); });
+document.addEventListener("click",function(e){ const a=e.target.closest&&e.target.closest(".kitcard a[data-goatcounter-click],.rkitem"); if(a) track(a.getAttribute("data-goatcounter-click")); });
 function track(ev){
   try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){}
 }
@@ -1189,9 +1189,15 @@ function showResult(i){
   });
   // はじめての一式（具体的な商品をカートに入れる）と楽天
   {
-    const kit=(typeof kitCardHtml==="function")?kitCardHtml(i+1,h[0]):"";
-    if(kit && !document.getElementById("kitcss")){ const st=document.createElement("style"); st.id="kitcss"; st.textContent=KIT_CSS; document.head.appendChild(st); }
-    document.getElementById("r-kit").innerHTML = kit ? '<p class="snote">何を買えばいいか迷ったら、まずはこの一式から。届いた日に始められます。</p>'+kit : "";
+    const hasKit=(typeof STARTER_KITS==="object")&&!!STARTER_KITS[i+1];
+    const kit=(typeof kitCardHtml==="function")?kitCardHtml(i+1,h[0],h[6]):"";
+    if(kit && !document.getElementById("kitcss")){ const st=document.createElement("style"); st.id="kitcss"; st.textContent=KIT_CSS+(typeof RK_CSS==="string"?RK_CSS:""); document.head.appendChild(st); }
+    document.getElementById("r-kit").innerHTML = kit ? '<p class="snote">'+(hasKit?'何を買えばいいか迷ったら、まずはこの一式から。届いた日に始められます。':'何から買えばいいか迷ったら、まずはこの1つから。')+'</p>'+kit : "";
+    if(typeof rakutenReady==="function" && rakutenReady() && h[6] && h[6].length){
+      const q=h[6][0][0].includes(hb)?h[6][0][0]:hb+" "+h[6][0][0];
+      const rk=document.createElement("div"); rk.className="rkstrip"; rk.setAttribute("data-q",q); rk.setAttribute("data-h",h[0]);
+      document.getElementById("r-kit").appendChild(rk); rakutenFill(rk);
+    }
     document.getElementById("r-tools-lead").style.display = kit ? "block" : "none";
     const rk=(typeof rakutenSearch==="function")?rakutenSearch(hb+" 初心者"):"";
     document.getElementById("r-rakuten").innerHTML = rk ? '<a href="'+rk.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener nofollow sponsored" onclick="track(\'shop-rakuten\')" style="font-weight:700">楽天で「'+hb.replace(/</g,"&lt;")+'」の道具を探す →</a>' : "";
