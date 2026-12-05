@@ -43,6 +43,16 @@ function loadVideos() {
 
 const HOBBIES = loadHobbies();
 const VIDEOS = loadVideos();
+// つなぎ先（教室・講座・体験予約）。links.js に ASP のリンクを貼ると「最初の一歩」に出る
+function loadLinks() {
+  try {
+    const vm = require('vm'); const c = { URL }; vm.createContext(c);
+    vm.runInContext(fs.readFileSync('links.js', 'utf8'), c);
+    return c;
+  } catch (e) { console.warn('links.js を読めませんでした（最初の一歩は検索ボタンだけになります）'); return { partnerSteps: () => [] }; }
+}
+const LINKS = loadLinks();
+if (!SHOP_LINKS.rakuten && LINKS.SHOP_RAKUTEN) SHOP_LINKS.rakuten = LINKS.SHOP_RAKUTEN;  // A8経由の楽天リンク（links.js で管理）
 console.log('趣味数:', HOBBIES.length, '/ 動画つき:', Object.keys(VIDEOS).length);
 
 // ---------- ラベル定義 ----------
@@ -142,6 +152,11 @@ function deeplink(template, target) {
     const u = new URL(template);
     const key = ['url', 'vc_url', 'a8ejpredirect'].find(k => u.searchParams.has(k));
     if (!key) return '';
+    const inner = u.searchParams.get(key);
+    if (inner.includes('hb.afl.rakuten.co.jp')) {   // A8経由の楽天リンク：中の pc= を差し替える
+      const iu = new URL(inner); iu.searchParams.set('pc', target); iu.searchParams.set('m', target);
+      u.searchParams.set(key, iu.toString()); return u.toString();
+    }
     u.searchParams.set(key, target);
     return u.toString();
   } catch (e) { return ''; }
@@ -153,9 +168,12 @@ const SHOPS = [
 ].filter(x => x.link('test'));
 
 const STYLE = `
+html{background:#1c1638}
+.card a:not([class]){color:#b9557d}
+.fab{transition:transform .25s,opacity .25s}.fab.hide{transform:translateY(140%);opacity:0}
 :root{--gold:#f7be46;--ink:#ece9f4;--sakura:#ffb7c5;--washi:#faf4e6;--sumi:#37302a;--dim:#b7a6d6}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Zen Maru Gothic",system-ui,sans-serif;background:linear-gradient(165deg,#1c1638,#2c1e52 55%,#46305f);background-attachment:fixed;color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Zen Maru Gothic",system-ui,sans-serif;background:#241a45 linear-gradient(165deg,#1c1638,#2c1e52 55%,#46305f) no-repeat;min-height:100vh;color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
 a{color:var(--sakura)}
 .wrap{max-width:780px;margin:0 auto;padding:18px 18px 70px}
 .brand{display:block;text-align:center;font-family:"RocknRoll One",sans-serif;font-size:clamp(22px,6vw,32px);background:linear-gradient(180deg,#fff8dc,#ffe680 30%,#f7be46 52%,#ffdd76 74%,#e79a2b);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px #6a3a12;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5));text-decoration:none;padding:14px 0 4px}
@@ -185,6 +203,10 @@ h2{font-size:14px;color:#7a4a86;letter-spacing:.06em;margin:24px 0 10px;padding-
 .shop-amazon{border-color:#f0b35a}.shop-rakuten{border-color:#d9534f}.shop-yahoo{border-color:#b04ad1}
 .adnote{font-size:11.5px;color:#9a8f86;margin:6px 2px 0}
 .exp{font-size:13.5px;color:#7d726a;margin:0 0 8px}
+.expbtn small{display:block;font-size:12px;font-weight:400;color:#8a7a90;margin-top:3px}
+.exps{display:grid;gap:8px}
+.expbtn.step{background:#fbeef3}
+.expbtn.sub{border-width:1px;font-size:13.5px;padding:10px}
 .expbtn{display:block;text-align:center;background:#fff;border:2px solid #b9557d;color:#b9557d;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;font-size:14.5px}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .vid{display:block;text-decoration:none;color:var(--sumi)}
@@ -285,7 +307,10 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:26px;line-he
 /* 常に押せる浮遊ボタン */
 .fab{position:fixed;right:16px;bottom:16px;z-index:50;background:linear-gradient(180deg,#ff7db0,#e0568a);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.28)}
 .fab:hover{filter:brightness(1.06)}
-@media(max-width:480px){.fab{right:12px;bottom:12px;font-size:13.5px;padding:12px 17px}}
+@media(max-width:480px){.fab{right:10px;bottom:10px;font-size:12.5px;padding:9px 14px}}
+${LINKS.KIT_CSS || ''}
+.lkit{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#e8641c}
+.kitgrid{display:grid;grid-template-columns:1fr;gap:4px}@media(min-width:700px){.kitgrid{grid-template-columns:1fr 1fr;gap:10px}}
 `;
 
 function head(title, desc, canonical, extraJsonLd) {
@@ -310,6 +335,7 @@ function head(title, desc, canonical, extraJsonLd) {
 <link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 ${extraJsonLd || ''}
 <style>${STYLE}</style>
+<script>addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.fab');if(!f)return;var y=scrollY;addEventListener('scroll',function(){var n=scrollY;if(n>y+8)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;},{passive:true});});</script>
 </head>
 <body><div class="wrap">
 <a class="brand" href="${SITE}/">シュミネーター</a>`;
@@ -361,18 +387,29 @@ function hobbyPage(h, i) {
 
   s += `\n<h2>こんな人に、眠っています</h2>\n<div class="chips">${cores.map(c => `<span class="chip">${esc(c)}タイプ</span>`).join('')}</div>`;
 
-  s += `\n<h2>この趣味のかたち</h2>\n<dl class="spec">`;
-  s += `<dt>のこるもの</dt><dd>${GAIN[g]}</dd>`;
-  s += `<dt>時間の単位</dt><dd>${SPAN[sp]}</dd>`;
-  s += `<dt>上達の道のり</dt><dd>${CURVE[cv]}</dd>`;
-  s += `<dt>文化の色</dt><dd>${CULT[cl]}</dd>`;
-  s += `<dt>外でやる度</dt><dd>${meter(h[7], 5)} ${OUT[h[7]]}</dd>`;
-  s += `<dt>はじめる費用</dt><dd>${meter(h[8], 5)} ${COST[h[8]]}</dd>`;
-  s += `<dt>めずらしさ</dt><dd>${meter(4 - (h[10] !== undefined ? h[10] : 2), 5)} ${RARE[h[10] !== undefined ? h[10] : 2]}</dd>`;
-  s += `</dl>`;
+  const deep = h[15];
+  if (deep && deep.length === 3) {
+    s += `\n<h2>この趣味は、こう深くなっていきます</h2>\n<ol class="deep">`;
+    deep.forEach((d, k) => { s += `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`; });
+    s += `</ol>`;
+  }
 
+  {
+    const steps = LINKS.partnerSteps(id);
+    s += `\n<h2>最初の一歩</h2>\n<p class="exp">道具をそろえる前に、教室や体験・講座で一度さわってみるのも手です。</p><div class="exps">`
+      + steps.map(st => `<a class="expbtn step" href="${esc(st.url)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="step-${st.key}" data-goatcounter-title="${esc(h[0])}">${esc(st.what)}<small>${esc(st.name)}・${esc(st.area)}</small></a>`).join('')
+      + `<a class="expbtn${steps.length ? ' sub' : ''}" href="https://www.google.com/search?q=${encodeURIComponent(h[0] + ' 体験 教室 初心者')}" target="_blank" rel="noopener nofollow" data-goatcounter-click="exp-search" data-goatcounter-title="${esc(h[0])}">「${esc(h[0])}」の体験・教室をさがす</a></div>`
+      + (steps.length ? `<p class="adnote">※紹介リンク（広告）を含みます。紹介の有無によって、診断の結果や趣味の並び順が変わることはありません。</p>` : '');
+  }
+
+  const kitHtml = LINKS.kitCardHtml ? LINKS.kitCardHtml(id, h[0]) : '';
+  if (kitHtml || (h[6] && h[6].length)) {
+    s += `\n<h2>はじめるための道具</h2>`;
+    if (kitHtml) s += `\n<p class="exp">何を買えばいいか迷ったら、まずはこの一式から。届いた日に始められます。</p>` + kitHtml;
+    if (!(h[6] && h[6].length)) s += `<p class="adnote">Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。</p>`;
+  }
   if (h[6] && h[6].length) {
-    s += `\n<h2>はじめるための道具</h2>\n<div class="tools">`;
+    s += (kitHtml ? `\n<p class="exp" style="margin-top:14px">ひとつずつ選ぶなら</p>` : '') + `\n<div class="tools">`;
     h[6].forEach(t => {
       if (SHOPS.length <= 1) {
         s += `<a class="tool" href="${amazon(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="shop-amazon" data-goatcounter-title="${esc(h[0])}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`;
@@ -385,9 +422,6 @@ function hobbyPage(h, i) {
     s += `</div><p class="adnote">※道具のリンクには広告(アフィリエイトリンク)を含みます。Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。</p>`;
   }
 
-  s += `\n<h2>まず体験してみる</h2>\n<p class="exp">道具をそろえる前に、教室や体験会で一度さわってみるのも手です。</p>`
-    + `<div class="exps"><a class="expbtn" href="https://www.google.com/search?q=${encodeURIComponent(h[0] + ' 体験 教室 初心者')}" target="_blank" rel="noopener nofollow" data-goatcounter-click="exp-search" data-goatcounter-title="${esc(h[0])}">「${esc(h[0])}」の体験・教室をさがす</a></div>`;
-
   if (vids.length) {
     s += `\n<h2>まず観てみる</h2>\n<div class="vids">`;
     vids.forEach(v => {
@@ -396,12 +430,15 @@ function hobbyPage(h, i) {
     s += `</div>`;
   }
 
-  const deep = h[15];
-  if (deep && deep.length === 3) {
-    s += `\n<h2>この趣味は、こう深くなっていきます</h2>\n<ol class="deep">`;
-    deep.forEach((d, k) => { s += `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`; });
-    s += `</ol>`;
-  }
+  s += `\n<h2>この趣味のかたち</h2>\n<dl class="spec">`;
+  s += `<dt>のこるもの</dt><dd>${GAIN[g]}</dd>`;
+  s += `<dt>時間の単位</dt><dd>${SPAN[sp]}</dd>`;
+  s += `<dt>上達の道のり</dt><dd>${CURVE[cv]}</dd>`;
+  s += `<dt>文化の色</dt><dd>${CULT[cl]}</dd>`;
+  s += `<dt>外でやる度</dt><dd>${meter(h[7], 5)} ${OUT[h[7]]}</dd>`;
+  s += `<dt>はじめる費用</dt><dd>${meter(h[8], 5)} ${COST[h[8]]}</dd>`;
+  s += `<dt>めずらしさ</dt><dd>${meter(4 - (h[10] !== undefined ? h[10] : 2), 5)} ${RARE[h[10] !== undefined ? h[10] : 2]}</dd>`;
+  s += `</dl>`;
 
   if (mt.length) {
     s += `\n<h2>相性のいい趣味</h2>\n<div class="mates">`;
@@ -1102,6 +1139,37 @@ const SITU_PAGES = [
 
 ];
 
+// まとめ・一覧ページ用：載っている趣味のうち、体験・講座につなげられるものを最大3つ
+function themeStepsHtml(idxList, label) {
+  const out = [], seen = new Set();
+  for (const pass of [0, 1]) {           // 1周目は教室・講座、2周目に体験予約サイト
+    for (const i of idxList) {
+      for (const st of LINKS.partnerSteps(i + 1)) {
+        if ((st.key === 'asoview') !== (pass === 1)) continue;
+        const k = st.key + '|' + st.what;
+        if (seen.has(k) || seen.has(st.key + '|') && st.key !== 'asoview') continue;
+        seen.add(k); seen.add(st.key + '|');
+        out.push(Object.assign({ hobby: HOBBIES[i][0] }, st));
+        if (out.length >= 3) break;
+      }
+      if (out.length >= 3) break;
+    }
+  }
+  if (!out.length) return '';
+  return `\n<h2>${esc(label)}</h2>\n<p class="exp">このページの趣味のうち、無料体験やオンライン講座から始められるものです。</p><div class="exps">`
+    + out.map(st => `<a class="expbtn step" href="${esc(st.url)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="theme-${st.key}" data-goatcounter-title="${esc(st.hobby)}">${esc(st.what)}<small>${esc(st.hobby)}・${esc(st.name)}・${esc(st.area)}</small></a>`).join('')
+    + `</div><p class="adnote">※紹介リンク（広告）を含みます。紹介の有無によって、載せる趣味や並び順が変わることはありません。</p>`;
+}
+
+function themeKitsHtml(idxList, label, max) {
+  if (!LINKS.kitCardHtml) return '';
+  const ids = [...new Set(idxList.map(i => i + 1))].filter(id => LINKS.STARTER_KITS[id]).slice(0, max || 4);
+  if (!ids.length) return '';
+  return `\n<h2>${esc(label)}</h2>\n<p class="exp">何から買えばいいか迷う人のために、届いた日に始められる一式を選びました。</p><div class="kitgrid">`
+    + ids.map(id => `<div><p style="margin:8px 0 2px;font-size:13px;font-weight:700"><a href="${SITE}/hobby/${id}.html?p=420">${esc(HOBBIES[id - 1][0])}</a></p>` + LINKS.kitCardHtml(id, HOBBIES[id - 1][0]) + `</div>`).join('')
+    + `</div><p class="adnote">Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。紹介の有無によって、載せる趣味や並び順が変わることはありません。</p>`;
+}
+
 function listPage(cfg, items) {
   const url = `${SITE}/${cfg.slug}.html`;
   const faq = [
@@ -1140,11 +1208,14 @@ function listPage(cfg, items) {
       + `<b>${esc(h[0])}</b>`
       + `<span class="lchips">${cores.map(c=>`<i>${esc(c)}</i>`).join("")}</span>`
       + `<span class="ldesc">${esc(h[5])}</span>`
+      + (LINKS.STARTER_KITS && LINKS.STARTER_KITS[i + 1] ? `<span class="lkit">🧰 はじめての一式あり</span>` : '')
       + `</div></div>`
       + (h[15] ? `<span class="ldeep">▸ ${esc(h[15][2])}</span>` : "")
       + `</a>`;
   });
   s += `</div>`;
+  s += themeKitsHtml(items.map(h => HOBBIES.indexOf(h)), 'このテーマの「はじめての一式」', 4);
+  s += themeStepsHtml(items.map(h => HOBBIES.indexOf(h)), 'このテーマで始めやすい体験・講座');
   s += `\n<h2>よくある質問</h2>\n<dl class="faq2">`;
   faq.forEach(q => { s += `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`; });
   s += `</dl>`;
@@ -1644,6 +1715,8 @@ function seasonPage(cfg) {
     });
     s += `</div></div>`;
   });
+  s += themeKitsHtml(blocks.flatMap(b => b.items.map(o => o.j)), '道具から始めるなら（はじめての一式）', 4);
+  s += themeStepsHtml(blocks.flatMap(b => b.items.map(o => o.j)), '体験・講座から始めるなら');
   if (cfg.related) s += `\n<h2>ほかの切り口から探す</h2><div class="rmore">`
     + cfg.related.map(x => `<a href="${SITE}/${x[0].includes('.') ? x[0] : x[0] + '.html'}">${esc(x[1])}</a>`).join('') + `</div>`;
   else s += `\n<h2>ほかの季節から探す</h2><div class="rmore">`

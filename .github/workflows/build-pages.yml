@@ -21,6 +21,7 @@ on:
       - "videos.js"
       - "build_pages.js"
       - "hobbies_en.js"
+      - "links.js"
   workflow_dispatch:        # 手動実行ボタン
 
 permissions:
