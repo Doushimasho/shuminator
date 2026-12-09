@@ -52,6 +52,26 @@ function loadLinks() {
   } catch (e) { console.warn('links.js を読めませんでした（最初の一歩は検索ボタンだけになります）'); return { partnerSteps: () => [] }; }
 }
 const LINKS = loadLinks();
+// 定年後の趣味・生きがい診断のもとデータ（teinengo_master.js）
+function loadTeinengo() {
+  try {
+    const vm = require('vm'); const c = {}; vm.createContext(c);
+    vm.runInContext(fs.readFileSync('teinengo_master.js', 'utf8'), c);
+    return c;
+  } catch (e) { console.warn('teinengo_master.js を読めませんでした'); return { ATTR: {}, START_SPECIFIC: {}, START_DAI: {} }; }
+}
+const TN = loadTeinengo();
+const tnAttr = id => TN.ATTR[id] || [1, 2, 1];
+const HID = new Map(HOBBIES.map((h, i) => [h, i + 1]));
+const TA = h => tnAttr(HID.get(h));  // 趣味の行 → [負担, 仲間, 役割]
+const cv = (h, k) => h[3][k] || 0;   // [体への負担, 仲間と場の見つけやすさ, 役割になりやすさ]
+function tnStart(id) {                             // [いま, 定年の1年前, 最初の1か月]
+  if (TN.START_SPECIFIC[id]) return TN.START_SPECIFIC[id];
+  const h = HOBBIES[id - 1], tpl = TN.START_DAI[h[1]];
+  if (!tpl) return null;
+  const n = h[0].replace(/\(.*?\)|（.*?）/g, ''), t = (h[6] && h[6][0] && h[6][0][0]) || n + 'の道具';
+  return tpl.map(x => x.replace(/\{n\}/g, n).replace(/\{t\}/g, t));
+}
 if (!SHOP_LINKS.rakuten && LINKS.SHOP_RAKUTEN) SHOP_LINKS.rakuten = LINKS.SHOP_RAKUTEN;  // A8経由の楽天リンク（links.js で管理）
 console.log('趣味数:', HOBBIES.length, '/ 動画つき:', Object.keys(VIDEOS).length);
 
@@ -1090,10 +1110,50 @@ const SITU_PAGES = [
    intro:"「若いうちに始めないと」という感覚は、<b>競技として頂点を目指す場合</b>にしか当てはまりません。<br><br>楽しむだけなら、始める年齢は関係ない。むしろ<b>大人のほうが有利な面</b>もあります。お金を使える、理屈で理解できる、目的意識がはっきりしている。<br><br>実際、大人から始めて何年も続けている人は珍しくありません。ここでは、大人から入りやすいものを集めました。",
    filter:(h)=>h[13]<=2 && h[8]<=2 && (h[3]["躍動"]||0)<=2, sort:(a,b)=>(b[3]["深掘"]||0)-(a[3]["深掘"]||0), n:30},
 
-  {slug:"senior-hobbies", title:"シニア・定年後におすすめの趣味30選", h1:"定年後の趣味30選｜時間ができた人へ",
+  {slug:"senior-hobbies", title:"シニア・定年後におすすめの趣味30選", h1:"定年後の趣味30選｜時間ができた人へ", teinengo:true, p:440,
    kw:"定年後 趣味", lead:"時間はある。でも何をすればいいか分からない——そんな時期に。",
-   intro:"仕事を離れると、<b>時間の使い方を自分で決める</b>必要が出てきます。これは思ったより難しい。<br><br>おすすめは<b>「続けると良くなるもの」</b>を選ぶことです。育てる、上達する、集まる。時間が味方になるものなら、<b>年月そのものが価値になります</b>。<br><br>もうひとつ大事なのが<b>人と関わる要素</b>。仕事以外の居場所があると、生活の張りが変わります。",
-   filter:(h)=>(h[3]["躍動"]||0)<=1 && h[13]<=3 && h[8]<=3, sort:(a,b)=>((b[3]["育てる"]||0)+(b[3]["繋がる"]||0))-((a[3]["育てる"]||0)+(a[3]["繋がる"]||0)), n:30},
+   intro:"会社を離れたあとの時間は、思っている以上に長いものです。60歳で退職すると、その後の自由な時間は、働いていた時間と同じくらいになるという試算もあります。<br><br>選ぶときのコツは2つ。<b>「続けるほど良くなるもの」</b>と、<b>「人と会う場があるもの」</b>です。教室やサークルが全国にある趣味なら、引っ越し先でも、ひとりからでも始められます。<br><br>各趣味には、<b>いま（働きながら）できる最初の一歩</b>を添えました。定年の前から少しずつ始めておくと、退職した日から生活の柱になります。",
+   filter:(h)=>TA(h)[1]>=2 && TA(h)[0]<=2 && h[8]<=3, sort:(a,b)=>(TA(b)[1]+TA(b)[2]+cv(b,'育てる'))-(TA(a)[1]+TA(a)[2]+cv(a,'育てる')), n:30},
+
+  {slug:"fifties-hobbies", title:"50代から始める趣味30選", h1:"50代から始める趣味30選｜定年前に「一生もの」を見つける", teinengo:true, p:442,
+   kw:"50代 趣味 見つけ方", lead:"仕事が落ち着いてきた今こそ、定年後も続く趣味の準備を。",
+   intro:"50代は、趣味を見つけるのにちょうどいい時期です。<b>まだ体が動き、お金も時間も少しずつ使えるようになる</b>。そして定年まで、慣れるための時間があります。<br><br>選ぶなら、<b>何年も続けるほど深くなるもの</b>。最初の1年は週1回で十分です。<br><br>ここでは、大人から始めて長く続けやすい趣味を集め、それぞれに「いまからできること」を添えました。",
+   filter:(h)=>h[13]>=1 && h[13]<=3 && TA(h)[0]<=2 && (h[12]===4 || cv(h,'深掘')>=2 || cv(h,'上達')>=3), sort:(a,b)=>((b[10]||0)+cv(b,'深掘')+TA(b)[1])-((a[10]||0)+cv(a,'深掘')+TA(a)[1]), n:30},
+
+  {slug:"teinengo-nakama-hobbies", title:"定年後に仲間ができる趣味30選", h1:"定年後に仲間ができる趣味30選｜会社以外の居場所をつくる", teinengo:true, p:444,
+   kw:"定年後 仲間 作り方", lead:"退職すると、毎日話していた人がいなくなる。その前に、新しい居場所を。",
+   intro:"会社を離れると、人と話す機会は自然には生まれなくなります。そこで役に立つのが、<b>教室・サークル・会が全国にある趣味</b>です。<br><br>同じものが好きな人とは、年齢や前職を気にせず話せます。<b>「毎週○曜日はここに行く」</b>という予定が、生活のリズムにもなります。<br><br>ここでは、仲間が見つけやすく、ひとりで行っても入りやすい趣味を集めました。",
+   filter:(h)=>TA(h)[1]>=3 && cv(h,'繋がる')>=1 && TA(h)[0]<=3, sort:(a,b)=>(TA(b)[1]*2+cv(b,'繋がる'))-(TA(a)[1]*2+cv(a,'繋がる')), n:30},
+
+  {slug:"teinengo-yakuwari-hobbies", title:"定年後に人の役に立てる趣味30選", h1:"定年後に人の役に立てる趣味30選｜「ありがとう」がもらえる生きがい", teinengo:true, p:446,
+   kw:"定年後 生きがい", lead:"誰かに頼られること。それが一番の張り合いになる人へ。",
+   intro:"仕事を離れて一番さびしくなるのは、<b>「頼られること」がなくなること</b>だという声は少なくありません。<br><br>趣味の中には、<b>教える・案内する・作ったものを渡す・地域の活動に加わる</b>といった形で、人の役に立てるものがあります。長年の仕事の経験が、そのまま生きることもあります。<br><br>ここでは、役割を持ちやすい趣味を集めました。",
+   filter:(h)=>TA(h)[2]>=3 && TA(h)[0]<=3, sort:(a,b)=>(TA(b)[2]*2+TA(b)[1])-(TA(a)[2]*2+TA(a)[1]), n:30},
+
+  {slug:"shigoto-hitosuji-hobbies", title:"仕事一筋だった人の定年後の趣味30選", h1:"仕事一筋だった人の定年後の趣味30選｜「やることがない」から抜け出す", teinengo:true, p:448,
+   kw:"定年後 やることがない", lead:"仕事しかしてこなかった。だからこそ、向いている趣味があります。",
+   intro:"「趣味がない」のではなく、<b>仕事が趣味のようなものだった</b>という人は多いはずです。段取りを考える、調べ尽くす、腕を上げる——仕事で楽しかったことは、そのまま趣味の楽しさになります。<br><br>おすすめは、<b>調べるほど・続けるほど上達が見える趣味</b>。目標を立てて少しずつ進める進め方は、仕事で身についた力が一番生きる形です。<br><br>ここでは、やりこみがいがあり、教室や会で仲間も見つけやすい趣味を集めました。",
+   filter:(h)=>(cv(h,'深掘')+cv(h,'攻略')+cv(h,'上達'))>=4 && h[13]>=2 && TA(h)[1]>=2 && TA(h)[0]<=2, sort:(a,b)=>((cv(b,'深掘')+cv(b,'攻略')+cv(b,'上達'))+TA(b)[2])-((cv(a,'深掘')+cv(a,'攻略')+cv(a,'上達'))+TA(a)[2]), n:30},
+
+  {slug:"fufu-teinengo-hobbies", title:"夫婦で楽しむ定年後の趣味30選", h1:"夫婦で楽しむ定年後の趣味30選｜ふたりの時間を、楽しみに変える", teinengo:true, p:450,
+   kw:"定年後 夫婦 趣味", lead:"毎日顔を合わせるようになる、その前に。",
+   intro:"退職すると、夫婦で過ごす時間は急に増えます。そのときに<b>「ふたりで出かける理由」</b>があると、毎日が変わります。<br><br>選ぶコツは、<b>得意・不得意の差が出にくいもの</b>と、<b>それぞれのペースで楽しめるもの</b>。競い合うより、同じ景色や同じ料理を楽しめる趣味が続きやすいです。<br><br>ここでは、ふたりで始めやすく、体への負担も大きすぎない趣味を集めました。",
+   filter:(h)=>cv(h,'繋がる')>=1 && (h[9]?h[9][0]:0)>=0 && TA(h)[0]<=2 && cv(h,'競う')<=2 && h[8]<=3, sort:(a,b)=>(cv(b,'繋がる')+(b[10]||0)+cv(b,'発見'))-(cv(a,'繋がる')+(a[10]||0)+cv(a,'発見')), n:30},
+
+  {slug:"okane-kakenai-teinengo-hobbies", title:"お金をかけない定年後の趣味30選", h1:"お金をかけない定年後の趣味30選｜年金の範囲で、長く楽しむ", teinengo:true, p:452,
+   kw:"年金 趣味 お金かからない", lead:"毎月の出費を増やさずに、毎日を楽しみにしたい人へ。",
+   intro:"定年後の趣味は、何十年も続くかもしれません。だからこそ、<b>月々の費用が小さいもの</b>を選ぶと安心です。<br><br>公民館の講座、図書館、公園、地域のサークル。<b>無料や数百円で使える場</b>は、探すと意外に多くあります。<br><br>ここでは、道具や会費がほとんどかからず、仲間も見つけやすい趣味を集めました。",
+   filter:(h)=>h[8]<=1 && TA(h)[1]>=1 && TA(h)[0]<=2, sort:(a,b)=>(TA(b)[1]+TA(b)[2]-b[8])-(TA(a)[1]+TA(a)[2]-a[8]), n:30},
+
+  {slug:"karada-futan-sukunai-hobbies", title:"膝や腰に負担の少ない趣味30選", h1:"膝や腰に負担の少ない趣味30選｜座って・家で・近所で楽しめる", teinengo:true, p:454,
+   kw:"体に負担の少ない趣味", lead:"体のことは気になる。でも、夢中になれるものはほしい。",
+   intro:"膝や腰が気になると、趣味の選び方が分からなくなりがちです。けれど、<b>座ってできる・家でできる・近所でできる</b>趣味は、たくさんあります。<br><br>ここに集めたのは、体への負担がほとんどない趣味の中から、<b>教室や会で人と会う機会もつくれるもの</b>。体を動かすものを始めるときは、無理のない範囲で、必要に応じてかかりつけの医師に相談してください。",
+   filter:(h)=>TA(h)[0]===0 && h[7]<=2 && TA(h)[1]>=2, sort:(a,b)=>(TA(b)[1]+(b[10]||0)+TA(b)[2])-(TA(a)[1]+(a[10]||0)+TA(a)[2]), n:30},
+
+  {slug:"saikoyo-isogashii-hobbies", title:"再雇用で忙しい人の趣味30選", h1:"再雇用で忙しい人の趣味30選｜すき間時間から始めて、退職後の柱に", teinengo:true, p:456,
+   kw:"再雇用 趣味 時間がない", lead:"まだ働いている。でも、完全に退職する日に備えたい人へ。",
+   intro:"再雇用の期間は、定年後の準備にちょうどいい時間です。<b>平日の夜や週末の1〜2時間</b>で続けられる趣味を、いまのうちに1つ持っておくと、完全に退職した日から自然に時間を使えます。<br><br>ここでは、短い時間で楽しめて、お金もかかりすぎず、あとから深めていける趣味を集めました。",
+   filter:(h)=>(h[12]===0 || h[12]===1) && h[8]<=2 && h[13]<=2 && TA(h)[0]<=2, sort:(a,b)=>(TA(b)[1]+TA(b)[2]+(b[10]||0))-(TA(a)[1]+TA(a)[2]+(a[10]||0)), n:30},
 
   {slug:"unique-hobbies", title:"珍しい趣味30選", h1:"珍しい趣味30選｜人と被らないものを探している人へ",
    kw:"珍しい 趣味", lead:"誰もやっていないことをやりたい。そんな人に。",
@@ -1198,7 +1258,8 @@ function listPage(cfg, items) {
     `${cfg.lead} 全${HOBBIES.length}種の趣味データベースから厳選。それぞれの始め方・道具・費用・どう深くなっていくかも紹介します。`,
     url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  if (cfg.teinengo) s += `\n<a class="cta-top" href="${SITE}/teinengo.html?p=${cfg.p || 440}">▶ 定年後の趣味・生きがい診断<small>13問・約3分・無料。あなたに合う趣味3つと、定年前からの始め方</small></a>`;
+  else s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
   s += `\n<p style="text-align:center;margin:6px 0 0;font-size:13.5px"><a href="${SITE}/asobireki.html?p=433" style="color:#ffd9a8;font-weight:700">⏱ 1分で遊ぶなら：ハマった遊びで「年齢」と「合う趣味」を当てる診断 →</a></p>`;
   s += `\n<div class="card">`;
   s += `\n<h1>${esc(cfg.h1)}</h1>`;
@@ -1220,7 +1281,7 @@ function listPage(cfg, items) {
       + `<span class="ldesc">${esc(h[5])}</span>`
       + (LINKS.STARTER_KITS && LINKS.STARTER_KITS[i + 1] ? `<span class="lkit">🧰 はじめての一式あり</span>` : '')
       + `</div></div>`
-      + (h[15] ? `<span class="ldeep">▸ ${esc(h[15][2])}</span>` : "")
+      + (cfg.teinengo && tnStart(i + 1) ? `<span class="ldeep">▸ いまから：${esc(tnStart(i + 1)[0])}</span>` : (h[15] ? `<span class="ldeep">▸ ${esc(h[15][2])}</span>` : ""))
       + `</a>`;
   });
   s += `</div>`;
@@ -1230,7 +1291,8 @@ function listPage(cfg, items) {
   faq.forEach(q => { s += `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`; });
   s += `</dl>`;
   s += `\n</div>`;
-  s += `\n<a class="cta" href="${SITE}/?p=332">▶ あなたに眠っている趣味を診断する<small>全${HOBBIES.length}種から、神様が見抜きます(無料・3分)</small></a>`;
+  if (cfg.teinengo) s += `\n<a class="cta" href="${SITE}/teinengo.html?p=${(cfg.p || 440) + 1}">▶ 定年後の趣味・生きがい診断をする<small>あなたの「生きがいの型」と、合う趣味3つ・始め方がわかります（無料・登録不要）</small></a>`;
+  else s += `\n<a class="cta" href="${SITE}/?p=332">▶ あなたに眠っている趣味を診断する<small>全${HOBBIES.length}種から、神様が見抜きます(無料・3分)</small></a>`;
   s += `\n<p style="text-align:center;margin:10px 0 0"><a href="${SITE}/sagasu.html?p=387" style="color:var(--sakura);font-size:14px">🔎 条件をならべて探す</a> ・ <a href="${SITE}/random.html?p=333" style="color:var(--sakura);font-size:14px">🎲 ランダムに1つ引いてみる</a> ・ <a href="${SITE}/zukan.html" style="color:var(--sakura);font-size:14px">趣味図鑑(全${HOBBIES.length}種)</a></p>`;
   s += `\n<footer>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/zukan.html">趣味図鑑</a><br><a href="${SITE}/">シュミネーター</a>は、全${HOBBIES.length}種からあなたに眠る趣味を見抜く無料の診断ゲームです。</footer>`;
   s += `\n</div><a class="fab" href="${SITE}/?p=334">🔮 趣味を診断する</a></body></html>`;
@@ -2202,6 +2264,11 @@ fs.writeFileSync('sagasu.html', sagasuPage());
     h[7] | 0, h[8] | 0, (h[10] !== undefined ? h[10] : 2), (h[11] !== undefined ? h[11] : 2), (h[12] !== undefined ? h[12] : 1),
     (h[13] !== undefined ? h[13] : 2), (h[14] !== undefined ? h[14] : 3), String(h[5] || '').slice(0, 60)]);
   fs.writeFileSync('asobi_data.js', '/* 遊び歴診断用（build_pages.js が自動生成） */\nvar AH_CORES=' + JSON.stringify(CORES) + ';\nvar AH=' + JSON.stringify(AH) + ';\n');
+  // 定年後の趣味・生きがい診断（teinengo.html）用
+  const TNA = HOBBIES.map((h, i) => tnAttr(i + 1).join('')).join('');
+  const TNT = HOBBIES.map(h => ((h[6] && h[6][0] && h[6][0][0]) || ''));
+  const TND = HOBBIES.map(h => (h[15] && h[15].length === 3) ? h[15] : null);
+  fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
 }
 fs.writeFileSync('about.html', aboutPage());
 fs.writeFileSync('llms.txt', llmsTxt());
@@ -2214,8 +2281,18 @@ LIST_PAGES.forEach(cfg => {
   fs.writeFileSync(cfg.slug + '.html', listPage(cfg, items));
   listUrls.push(cfg.slug + '.html');
 });
+// 定年後のページ：若い人向けの流行りもの・ゲームは一覧から外し、同じジャンルは4つまでにして幅を出す
+const TEINENGO_EXCL = /推し|ゲーム|実況|Vlog|TikTok|マイクラ|タイプ沼|考察|K-POP|プリ\(|シール|ガチャ|コスプレ|配信|デッキ|ビルド|MOBA|eスポーツ|VTuber|アイドル|ライブハウス|フェス|ラーメン|ポーカー|柔術|格闘/;
+function pickTeinengo(cfg) {
+  const out = [], per = {};
+  HOBBIES.filter(h => cfg.filter(h) && h[1] !== 'ゲーム' && !TEINENGO_EXCL.test(h[0])).sort(cfg.sort).forEach(h => {
+    if (out.length >= cfg.n || (per[h[1]] || 0) >= 4) return;
+    per[h[1]] = (per[h[1]] || 0) + 1; out.push(h);
+  });
+  return out;
+}
 [...COND_PAGES, ...SITU_PAGES].forEach(cfg => {
-  const items = HOBBIES.filter(cfg.filter).sort(cfg.sort).slice(0, cfg.n);
+  const items = cfg.teinengo ? pickTeinengo(cfg) : HOBBIES.filter(cfg.filter).sort(cfg.sort).slice(0, cfg.n);
   fs.writeFileSync(cfg.slug + '.html', listPage(cfg, items));
   listUrls.push(cfg.slug + '.html');
 });
@@ -2260,6 +2337,7 @@ const urls = [
   [`${SITE}/random.html`, '0.9'],
   [`${SITE}/sagasu.html`, '0.9'],
   [`${SITE}/asobireki.html`, '0.9'],
+  [`${SITE}/teinengo.html`, '0.9'],
   ...listUrls.map(u => [`${SITE}/${u}`, '0.8']),
   ...recUrls.map(u => [`${SITE}/${u}`, '0.7']),
   ...boredUrls.map(u => [`${SITE}/${u}`, '0.7']),
