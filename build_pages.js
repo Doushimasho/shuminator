@@ -2196,6 +2196,13 @@ HOBBIES.forEach((h, i) => {
 fs.writeFileSync('zukan.html', zukanPage());
 fs.writeFileSync('random.html', randomPage());
 fs.writeFileSync('sagasu.html', sagasuPage());
+// 遊び歴診断（asobireki.html）が読む、趣味の軽いデータ
+{
+  const AH = HOBBIES.map(h => [h[0], h[1], CORES.map(c => (h[3][c] || 0)).join(''), (h[9] || [0,0,0,0,0,0]),
+    h[7] | 0, h[8] | 0, (h[10] !== undefined ? h[10] : 2), (h[11] !== undefined ? h[11] : 2), (h[12] !== undefined ? h[12] : 1),
+    (h[13] !== undefined ? h[13] : 2), (h[14] !== undefined ? h[14] : 3), String(h[5] || '').slice(0, 60)]);
+  fs.writeFileSync('asobi_data.js', '/* 遊び歴診断用（build_pages.js が自動生成） */\nvar AH_CORES=' + JSON.stringify(CORES) + ';\nvar AH=' + JSON.stringify(AH) + ';\n');
+}
 fs.writeFileSync('about.html', aboutPage());
 fs.writeFileSync('llms.txt', llmsTxt());
 

@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>遊び歴診断｜ハマった遊びで年齢と「いま合う趣味」を当てる｜シュミネーター</title>
-<meta name="description" content="子どものころ・学生時代にハマった遊びや流行を選ぶだけ。10回・約1分で、あなたの生まれ年と、いまのあなたに合う趣味を当てます。無料・登録不要。">
+<title>遊び歴診断｜ハマった遊びで、年齢と「いま合う趣味」を当てる｜シュミネーター</title>
+<meta name="description" content="子どものころ・学生時代にハマった遊びと、いまの暮らしの質問から、あなたの生まれ年と、1060種の中からいま合う趣味3つ（王道・意外・ニッチ）を当てます。約2分・無料・登録不要。">
 <link rel="canonical" href="https://doushimasho.github.io/shuminator/asobireki.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="遊び歴診断｜ハマった遊びで年齢と「いま合う趣味」を当てる">
-<meta property="og:description" content="ハマった遊びを選ぶだけ。10回・約1分で、生まれ年と、いま合う趣味を当てます。">
-<meta property="og:image" content="https://doushimasho.github.io/shuminator/ogp.png?v=3">
+<meta property="og:site_name" content="シュミネーター">
+<meta property="og:title" content="遊び歴診断｜ハマった遊びで、年齢と「いま合う趣味」を当てる">
+<meta property="og:description" content="あの頃の遊びから、生まれ年と、1060種の中からいま合う趣味3つを当てます。約2分・無料。">
+<meta property="og:image" content="https://doushimasho.github.io/shuminator/asobireki-ogp.png">
 <meta property="og:url" content="https://doushimasho.github.io/shuminator/asobireki.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doushimasho.github.io/shuminator/asobireki-ogp.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
-:root{--bg:#241a45;--card:#faf3e6;--ink:#37302a;--sub:#7a6f66;--main:#7a4a86;--pink:#b9557d;--acc:#e8641c}
+:root{--card:#faf3e6;--ink:#37302a;--sub:#7a6f66;--main:#7a4a86;--pink:#b9557d;--acc:#e8641c}
 *{box-sizing:border-box}html{background:#1c1638}
 body{margin:0;background:#241a45 linear-gradient(180deg,#2b1f52,#1c1638) no-repeat;min-height:100vh;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);line-height:1.7}
 .wrap{max-width:640px;margin:0 auto;padding:16px}
@@ -26,25 +28,34 @@ h1{font-size:22px;color:var(--main);margin:4px 0 6px;line-height:1.4}
 .btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
 .go{background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff}
 .sub{background:#fff;border:1px solid #e5d9bd;color:#5b4a3d;margin-top:8px;font-size:14px;padding:11px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);margin-bottom:6px}
+.top{font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:700}
 .bar{height:8px;background:#e8dfcc;border-radius:99px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b9557d,#e8641c);width:0;transition:width .3s}
 .q{font-size:15px;font-weight:700;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .it{border:2px solid #e5d9bd;background:#fff;border-radius:12px;padding:10px 6px;min-height:72px;font-size:13px;line-height:1.35;font-weight:700;color:#4c443c;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;user-select:none}
 .it.on{border-color:var(--acc);background:#fff1e3;color:#b4480f}
-.conf{font-size:12px;color:var(--sub);text-align:right}
-.res-year{font-size:30px;font-weight:800;color:var(--main);margin:4px 0 0;line-height:1.3}.res-age{font-size:16px;color:#4c443c;margin:0 0 6px}
-.meter{font-size:13px;color:var(--sub)}
-h2{font-size:17px;color:var(--main);margin:18px 0 8px;border-left:5px solid #f0b64e;padding-left:8px}
-.layer{list-style:none;padding:0;margin:0}.layer li{display:flex;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed #e5d9bd}.layer b{min-width:64px;color:var(--pink)}
-.hob{display:block;background:#fff;border:1px solid #e5d9bd;border-radius:12px;padding:10px 12px;margin:8px 0;text-decoration:none;color:var(--ink)}.hob b{color:var(--main);font-size:15px}.hob small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
-.why{font-size:12px;color:#b4480f}
-.fb{display:flex;gap:6px;flex-wrap:wrap}.fb button{flex:1;border:1px solid #e5d9bd;background:#fff;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700;color:#5b4a3d;cursor:pointer}
+.opt{display:block;width:100%;border:2px solid #e5d9bd;background:#fff;border-radius:12px;padding:14px;margin:8px 0;font-size:15px;font-weight:700;color:#4c443c;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--acc);background:#fff1e3}
+.aq{font-size:19px;font-weight:800;color:var(--main);margin:4px 0 6px}
+.type{font-size:26px;font-weight:800;color:var(--main);margin:2px 0;line-height:1.35}.typesub{font-size:13.5px;color:var(--sub);margin:0}
+.pair{display:grid;grid-template-columns:1fr;gap:12px}
+.box h2{font-size:17px;color:var(--main);margin:0 0 8px;border-left:5px solid #f0b64e;padding-left:8px}
+.res-year{font-size:30px;font-weight:800;color:#b4480f;margin:0;line-height:1.3}.res-age{font-size:17px;font-weight:700;color:#4c443c;margin:0 0 4px}
+.meter{font-size:12.5px;color:var(--sub);margin:0 0 8px}
+.hob{display:block;background:#fff;border:1px solid #e5d9bd;border-radius:12px;padding:10px 12px;margin:8px 0;text-decoration:none;color:var(--ink)}
+.hob b{display:block;color:var(--main);font-size:18px;margin-top:2px}.hob small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.tag{display:inline-block;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 10px;margin-right:6px}.t-王道{background:#2f855a}.t-意外{background:#c05621}.t-ニッチ{background:#6b46c1}.tagsub{font-size:12px;color:var(--sub)}
+.why{display:block;font-size:12px;color:#b4480f;margin-top:4px}
+.layer{list-style:none;padding:0;margin:0}.layer li{display:flex;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed #e5d9bd}.layer b{min-width:72px;color:var(--pink)}
+.fb{display:flex;gap:6px;flex-wrap:wrap}.fb button{flex:1;border:1px solid #e5d9bd;background:#fff;border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:700;color:#5b4a3d;cursor:pointer}
 .fb button.on{background:#7a4a86;color:#fff;border-color:#7a4a86}
 .x{background:#111;color:#fff}
 .honki{background:linear-gradient(180deg,#c4628a,#9b3f68);color:#fff}
-.note{font-size:11.5px;color:var(--sub)}
+.note{font-size:11.5px;color:var(--sub);margin:6px 0 0}
+#shareimg{width:100%;border-radius:12px;display:block;margin:6px 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+label.chk{font-size:13px;color:#4c443c;display:flex;gap:6px;align-items:center;margin:0 0 8px}
 footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer a{color:#f3c9dc}
+@media(min-width:620px){.pair{grid-template-columns:1fr 1.4fr}}
 </style>
 </head>
 <body>
@@ -52,50 +63,70 @@ footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer 
 
 <div class="card" id="s-start">
   <h1>遊び歴診断<br><span style="font-size:16px">ハマった遊びで、年齢と「いま合う趣味」を当てます</span></h1>
-  <p class="lead">子どものころ・学生時代に<b>遊んだ・ハマった・よく覚えている</b>ものを選んでいくだけ。<br>9個 × 10回、約1分で終わります。</p>
-  <div class="chips"><span>10回・約1分</span><span>無料・登録不要</span><span>答えは保存しません</span></div>
+  <p class="lead">子どものころ・学生時代に<b>遊んだ・ハマった</b>ものを選び、いまの暮らしについて少し答えるだけ。<br>あなたの<b>生まれ年</b>と、全1060種の中から<b>いま合う趣味3つ</b>（王道・意外・ニッチ）を当てます。</p>
+  <div class="chips"><span>約2分</span><span>無料・登録不要</span><span>答えは保存しません</span></div>
   <button class="btn go" id="start">はじめる</button>
-  <a class="btn sub" href="https://doushimasho.github.io/shuminator/?p=430">本気で趣味を探すなら → 本気の趣味診断（約3分）</a>
+  <a class="btn sub" href="https://doushimasho.github.io/shuminator/?p=430">もっと本気で探すなら → 本気の趣味診断（約3分）</a>
 </div>
 
 <div class="card" id="s-q" style="display:none">
-  <div class="top"><span id="qn">1 / 10</span><span class="conf" id="conf"></span></div>
+  <div class="top" id="qn"></div>
   <div class="bar"><i id="bar"></i></div>
-  <p class="q">遊んだ・ハマった・覚えているものを、ぜんぶ選んでください<br><span style="font-weight:400;font-size:12.5px;color:#7a6f66">1つもなければ、そのまま「次へ」</span></p>
+  <p class="q">遊んだ・ハマったものを、ぜんぶ選んでください<br><span style="font-weight:400;font-size:12.5px;color:#7a6f66">「なぜ楽しかったか」から、いま合う趣味を探します。1つもなければ、そのまま「次へ」</span></p>
   <div class="grid" id="grid"></div>
   <button class="btn go" id="next" style="margin-top:12px">次へ</button>
+</div>
+
+<div class="card" id="s-ask" style="display:none">
+  <div class="top" id="an"></div>
+  <div class="bar"><i id="bar2"></i></div>
+  <p class="aq" id="aq"></p>
+  <div id="aa"></div>
 </div>
 
 <div id="s-res" style="display:none">
   <div class="card">
     <p style="margin:0;font-size:13px;color:#7a6f66">あなたの遊び歴から見ると…</p>
-    <p class="res-year" id="r-year"></p>
-    <p class="res-age" id="r-age"></p>
-    <p class="meter" id="r-conf"></p>
-    <h2>当たっていましたか？</h2>
-    <div class="fb" id="fb"><button data-v="hit">ぴったり（±1歳）</button><button data-v="near">おしい（2〜3歳）</button><button data-v="miss">はずれ（4歳以上）</button></div>
-    <p class="note" id="fbmsg">押すと、当たり方の集計に使います（年齢そのものは送りません）。</p>
-    <a class="btn x" id="share" target="_blank" rel="noopener" style="margin-top:10px">結果をXでシェアする</a>
+    <p class="type" id="r-type"></p>
+    <p class="typesub" id="r-sub"></p>
+  </div>
+  <div class="pair">
+    <div class="card box" style="margin:0">
+      <h2>あなたの年齢は</h2>
+      <p class="res-year" id="r-year"></p>
+      <p class="res-age" id="r-age"></p>
+      <p class="meter" id="r-conf"></p>
+      <p style="font-size:13px;font-weight:700;margin:6px 0 6px">当たっていましたか？</p>
+      <div class="fb" id="fb"><button data-v="hit">ぴったり<br>±1歳</button><button data-v="near">おしい<br>2〜3歳</button><button data-v="miss">はずれ<br>4歳以上</button></div>
+      <p class="note" id="fbmsg">当たり方の集計に使います（年齢は送りません）。</p>
+    </div>
+    <div class="card box" style="margin:0">
+      <h2>いまのあなたに合う趣味</h2>
+      <div id="r-hob"></div>
+    </div>
   </div>
   <div class="card">
-    <h2 style="margin-top:4px">あなたの「遊びの地層」</h2>
+    <h2 style="font-size:17px;color:var(--main);margin:0 0 8px;border-left:5px solid #f0b64e;padding-left:8px">結果を画像でシェア</h2>
+    <img id="shareimg" alt="遊び歴診断の結果画像">
+    <label class="chk"><input type="checkbox" id="withage" checked> 画像に年齢をのせる</label>
+    <button class="btn x" id="share">画像つきでXにシェア</button>
+    <p class="note" id="sharemsg">スマホでは、画像・文・URLがそのまま投稿画面に入ります。パソコンでは画像を保存してから投稿画面を開きます。</p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:17px;color:var(--main);margin:0 0 8px;border-left:5px solid #f0b64e;padding-left:8px">あなたの「遊びの地層」</h2>
     <ul class="layer" id="r-layer"></ul>
-  </div>
-  <div class="card">
-    <h2 style="margin-top:4px">いまのあなたに合いそうな趣味</h2>
-    <p class="lead" style="margin:0">あのころ夢中になったものは、形を変えて、いまも楽しめます。</p>
-    <div id="r-hob"></div>
-    <a class="btn honki" href="https://doushimasho.github.io/shuminator/?p=431" style="margin-top:12px">本気で1つに絞る → 本気の趣味診断（約3分）</a>
+    <a class="btn honki" href="https://doushimasho.github.io/shuminator/?p=431" style="margin-top:14px">本気で1つに絞る → 本気の趣味診断（約3分）</a>
     <button class="btn sub" id="again">もう一度遊ぶ</button>
   </div>
+  <canvas id="cv" style="display:none"></canvas>
 </div>
 
-<footer>地域や家庭の環境によって、流行の時期は数年ずれることがあります。<br>
+<footer>流行の時期は、地域や家庭の環境で数年ずれることがあります。<br>
 <a href="https://doushimasho.github.io/shuminator/">シュミネーター</a> ・ <a href="https://doushimasho.github.io/shuminator/zukan.html">趣味図鑑（全1060種）</a><br>監修：導師真ショウ（国家資格キャリアコンサルタント）</footer>
 </div>
+<script src="asobi_data.js"></script>
 <script>
-var ITEMS = [["ベーゴマ", 1958, 10, 3, 0.7, [532]], ["メンコ", 1958, 10, 3, 0.65, [697]], ["フラフープ", 1959, 9, 3, 0.55, [858]], ["ダッコちゃん", 1960, 12, 4, 0.45, [292]], ["ゴム跳び", 1965, 9, 4, 0.6, [858]], ["ウルトラマン（初代）", 1966, 8, 3, 0.8, [172]], ["リカちゃん人形", 1968, 7, 3, 0.6, [61]], ["人生ゲーム（初代）", 1969, 12, 5, 0.55, [57]], ["ボウリングブーム", 1971, 22, 6, 0.55, [186]], ["仮面ライダー（1号・2号）", 1972, 8, 3, 0.8, [172, 292]], ["こっくりさん", 1974, 12, 3, 0.6, [415]], ["8時だョ！全員集合", 1975, 10, 4, 0.75, [913]], ["黒ひげ危機一発", 1976, 8, 4, 0.5, [57]], ["スーパーカー消しゴム", 1977, 10, 2.5, 0.75, [710, 373]], ["深夜ラジオ（オールナイトニッポン）", 1979, 16, 4, 0.6, [293]], ["インベーダーゲーム", 1979, 17, 4, 0.75, [149, 109]], ["口裂け女のうわさ", 1979, 10, 2, 0.6, [415]], ["ルービックキューブ（初代ブーム）", 1981, 12, 4, 0.65, [230]], ["ゲーム&ウォッチ", 1981, 10, 3, 0.75, [109]], ["ガンプラ（初代ガンダム）", 1982, 11, 3, 0.75, [49]], ["ウォークマンで音楽", 1982, 17, 4, 0.65, [949, 875]], ["キン消し（キン肉マン消しゴム）", 1984, 9, 2.5, 0.8, [292, 697]], ["ファミコン（スーパーマリオ）", 1985, 10, 4, 0.9, [109, 483]], ["ビックリマンシール", 1987, 9, 2.5, 0.85, [692, 1041]], ["ドラゴンクエストIII", 1988, 13, 4, 0.75, [583, 146]], ["ミニ四駆（ダッシュ!四駆郎のころ）", 1988, 10, 2.5, 0.65, [373]], ["光GENJIとローラースケート", 1988, 12, 3, 0.55, [858]], ["スキーブーム（ゲレンデでナイター）", 1988, 22, 5, 0.55, [196]], ["ゲームボーイでテトリス", 1989, 11, 4, 0.8, [483]], ["交換日記", 1990, 12, 4, 0.6, [271, 448]], ["写ルンです", 1991, 19, 5, 0.6, [59]], ["スーパーファミコン", 1991, 11, 4, 0.9, [109]], ["ストリートファイターII", 1992, 14, 4, 0.8, [117, 149]], ["カラオケボックスで朝まで", 1993, 20, 6, 0.6, [913]], ["ポケベルで数字のメッセージ", 1995, 18, 3, 0.65, [215]], ["プレイステーション（初代）", 1995, 15, 5, 0.8, [109]], ["ポケモン赤・緑", 1996, 10, 3, 0.9, [129, 697]], ["プリクラ（初期ブーム）", 1996, 17, 3, 0.85, [1042]], ["ミニ四駆（レッツ&ゴーのころ）", 1996, 10, 2.5, 0.75, [373]], ["ルーズソックス", 1996, 17, 2, 0.55, [1042]], ["たまごっち（初代）", 1997, 12, 4, 0.85, [583, 13]], ["ハイパーヨーヨー", 1997, 10, 2.5, 0.7, [315]], ["ファイナルファンタジーVII", 1997, 15, 4, 0.7, [583]], ["メダロット", 1998, 10, 2.5, 0.5, [292]], ["たれぱんだ", 1998, 15, 4, 0.5, [692]], ["遊☆戯☆王カード", 1999, 11, 3, 0.8, [130, 697]], ["ビーズリングづくり", 1999, 13, 3, 0.55, [260]], ["ダンスダンスレボリューション", 1999, 16, 3, 0.6, [149, 396]], ["ファービー", 1999, 9, 3, 0.5, [583]], ["ベイブレード（初代）", 2000, 9, 2.5, 0.75, [532]], ["太鼓の達人", 2002, 12, 5, 0.6, [149]], ["デュエル・マスターズ", 2003, 10, 3, 0.7, [130]], ["着メロ・着うた", 2003, 17, 3, 0.7, [98]], ["甲虫王者ムシキング", 2004, 8, 2.5, 0.75, [669, 10]], ["ふたりはプリキュア", 2004, 6, 2, 0.65, [384]], ["前略プロフィール", 2005, 17, 2.5, 0.6, [271]], ["ガラケーの赤外線でアドレス交換", 2005, 16, 3, 0.6, [271]], ["ラブandベリー", 2005, 8, 2.5, 0.55, [384, 692]], ["mixi", 2006, 22, 4, 0.65, [219]], ["デコ電（デコったガラケー）", 2007, 17, 3, 0.5, [448]], ["ニコニコ動画", 2008, 17, 4, 0.7, [120, 116]], ["モンハン（PSPで協力プレイ）", 2008, 17, 4, 0.75, [120]], ["メタルファイト ベイブレード", 2009, 9, 2.5, 0.55, [532]], ["アイカツ！", 2013, 8, 2.5, 0.6, [197]], ["パズドラ", 2013, 22, 7, 0.65, [483]], ["マインクラフト", 2014, 10, 4, 0.75, [583, 111]], ["妖怪ウォッチ", 2014, 8, 2.5, 0.85, [692]], ["スプラトゥーン", 2015, 13, 4, 0.75, [120]], ["ポケモンGO（配信された夏）", 2016, 25, 14, 0.5, [505]], ["スライムづくり", 2017, 10, 3, 0.6, [42]], ["ハンドスピナー", 2017, 11, 3, 0.5, [315]], ["フォートナイト", 2019, 12, 4, 0.7, [120]], ["TikTokで踊ってみた", 2020, 15, 4, 0.7, [197, 1044]], ["あつまれ どうぶつの森", 2020, 18, 9, 0.7, [583]], ["Among Us（アモアス）", 2020, 15, 4, 0.6, [147, 212]], ["ウマ娘（アプリ）", 2021, 24, 6, 0.6, [583]], ["推し活（アクスタ・缶バッジ）", 2022, 20, 6, 0.6, [241, 706]], ["BeReal", 2022, 18, 3, 0.5, [1044]], ["友達とVlogを撮る", 2023, 18, 4, 0.5, [1044]], ["ボンボンドロップシールでシール交換", 2025, 9, 3, 0.55, [1041]]];
-var HN = {"10":["昆虫標本づくり","採集した昆虫を美しい標本に仕上げる。理科室のときめきを大人の精度で。"],"13":["メダカ飼育","改良メダカの世界は驚くほど深い。繁殖させて色の変化を楽しむブリーダー趣味。"],"42":["レジンアクセサリー","透明樹脂に花やラメを閉じ込める。作った作品はフリマアプリで販売もできる。"],"49":["ガンプラ","素組みだけでも十分カッコいい。塗装・改造と深みは無限、大人が本気になれる趣味。"],"57":["ボードゲーム会","世界には数万種のボドゲがある。友人と集まる口実として最強の趣味。"],"59":["フィルムカメラ","撮れる枚数に限りがあるからこそ一枚が真剣になる。現像を待つ時間も含めて趣味。"],"61":["ドールハウス","小さな家具と部屋を組み立てる、大人の秘密基地づくり。明かりを灯した瞬間が最高。"],"98":["DTM(作曲)","PCひとつで曲が作れる時代。頭の中のメロディを形にして世界に公開できる。"],"109":["レトロゲーム収集","昭和平成のゲームと本体を集めて遊ぶ。実機の起動音は思い出ごと蘇る。"],"111":["3Dプリンタ造形","頭の中の形をデータにして出力する。壊れた部品の自作など実用性も抜群。"],"116":["スマホ動画編集","撮って、切って、音楽をのせる。日常が作品になるいちばん身近な映像制作。"],"117":["格闘ゲーム","読み合いと反応速度の対人競技。コンボが初めて決まった日の脳汁は忘れられない。"],"120":["ゲーム実況配信","プレイと実況で人を楽しませる配信趣味。同じ趣味の仲間が世界中にできる。"],"129":["ポケモン対戦","対戦特化の『ポケモンチャンピオンズ』が基本無料で登場し、スマホでも本格ランクバトルができる時代に。読み合いと構築理論の頭脳スポーツで、2026年の世界大会種目でもある。"],"130":["カードゲーム対戦","ポケカ、遊戯王、MTG…デッキを組み、読み合う対人戦。「構築」と「プレイング」二つの頭脳戦が一枚のカードに詰まっている。"],"146":["TRPG","クトゥルフ神話TRPG…サイコロと会話で紡ぐ即興の物語。ルールブックが一冊あれば、友人との夜が冒険になる。"],"147":["人狼ゲーム","嘘を見抜き、嘘をつき通す会話の格闘技。アプリでも対面でも遊べて、人間観察力が磨かれる。"],"149":["ゲームセンター通い","音ゲー、格ゲー、クレーンゲーム。家庭用では味わえない筐体の迫力と、名前も知らぬ常連との無言の熱戦。"],"172":["SF・特撮映画","スター・ウォーズからゴジラ、ウルトラマンまで。映像技術の進化史そのものを楽しむ祭典。制作の裏側を知るほど深くなる。"],"186":["ボウリング","マイボールを持った瞬間、遊びが競技に変わる。スコアの伸びが快感。"],"196":["スノーボード","雪山を滑る浮遊感は冬だけの特権。リフト券とレンタルで気軽に試せる。"],"197":["K-POPダンス","MVの振り付けを完コピする「踊ってみた」文化。鏡の前の自分がどんどん変わる。"],"212":["マーダーミステリー","登場人物になりきって犯人を探す「一度きり」の推理体験。物語を生きる遊び。"],"215":["短歌","三十一文字に日常を封じ込める。SNS投稿との相性抜群、新聞歌壇への投稿も。"],"219":["読書会","同じ本を読んで語り合うと、一冊が三冊分になる。オンライン開催も盛ん。"],"230":["ルービックキューブ","6面を揃える手順は暗記でき、そこからタイム競技の世界が始まる。"],"241":["推し活","アイドル、VTuber、俳優…誰かを全力で応援する生活は、日常に「楽しみの予定」を増やす技術でもある。"],"260":["ビーズ刺繍","針とビーズで布に光の絵を描く。ブローチ一つに数時間、でもその輝きは既製品では買えない。"],"271":["ジャーナリング手帳","書く瞑想。頭の中を紙に出すと、思考と感情が整理される朝の習慣。"],"292":["キャラクターフィギュア収集","原型師の技が宿る立体アート。飾り方(ディスプレイ)まで含めて作品で、専用棚の照明を灯す夜は至福。"],"293":["深夜ラジオリスナー","芸人の素顔が聞ける深夜の秘密基地。メールを送り、読まれた日の脳汁は一生モノ。radikoで全国どこでも。"],"315":["競技ヨーヨー","世界大会もある技の競技。動画文化と共に進化し続ける。"],"373":["ミニ四駆","モーターとギアとセッティングの科学。大人の本気が集うコースで、あの頃の続きを走らせる。"],"384":["コスプレ","衣装を縫い、ウィッグを整え、キャラの魂を宿す。カメラの前に立てば、あなたはもうその人。"],"396":["ストリートダンス","鏡の前で、音を身体に通す。できなかった動きができた夜の帰り道は、世界がリズムに聞こえる。"],"415":["UFO・空のふしぎウォッチ","夜空を見上げて、説明のつかない光を待つ。九分九厘は人工衛星——でも残りの一厘のために今夜も空へ。"],"448":["手帳デコ","マスキングテープとシールで、予定表が作品になる。月末に見返すページは、自分だけの雑誌の一号。"],"483":["落ちものパズル","連鎖が繋がった瞬間の脳汁は、何十年経っても色褪せない。テトリスもぷよぷよも、実は今が対戦の黄金期。"],"505":["今昔写真さんぽ","古い絵はがきと同じ場所に立ち、今の街を撮る。二枚を並べると、失われた建物と変わらない山並みが語り出す。"],"532":["ベーゴマ","紐の巻き方から勝負は始まっている。床(とこ)の上で弾き合う鉄のコマ——昭和の遊びは、今も現役の競技。"],"583":["育成シミュレーション","能力を伸ばし、イベントを選び、本番に送り出す。自分の手で誰かを強くする快感は、他のどのジャンルにもない。"],"669":["カブトムシ・クワガタ飼育","産卵から幼虫、蛹、羽化まで。あの夏の憧れを、大人の知識と設備で完全再現する——ブリードは奥が深い。"],"692":["シール集め","海外文具のフレークシール、作家さんの一枚もの。貼らずに眺めて、たまに手帳に一枚——集める幸福が一番安い趣味。"],"697":["トレーディングカード収集","パックを開ける数秒の緊張と、目当ての一枚が出た時の声。遊ばずに眺めるだけでも成立する、絵とレアリティの世界。"],"706":["推し活手帳","現場の日程、チケット、思い出のチェキ。推しと過ごした一年が、一冊の本になっていく記録の趣味。"],"710":["フィギュア収集","造形師の手仕事が、手のひらで止まっている。飾り方と照明を工夫し始めたら、それはもう展示の趣味。"],"858":["ローラースケート","音楽に合わせて滑る「ローラーダンス」が世界的に再燃中。氷より気軽で、公園がリンクになる。"],"875":["ライブハウス通い","無名のバンドが、目の前3メートルで音を鳴らす。次のブレイク前を目撃できるかもしれない——ハコに通う楽しみ。"],"913":["カラオケ採点きわめ","ビブラート、しゃくり、音程精度。点数を出すための技術は、実は歌がうまくなる技術と重なっている。"],"949":["ラジオを聴く","顔が見えないから、声だけで距離が縮まる。深夜放送のあの感じは、動画では絶対に再現できない。"],"1041":["シール交換","シール帳を持ち寄って、ぷっくりシールを1枚ずつ交換する。平成の遊びが2026年、大人も巻き込んで大復活した。手のひらサイズの物々交換。"],"1042":["プリ(プリクラ)を撮る","数百円で、友だちとの今日を1枚のシールにする。最新機種の盛り技術も、復刻された平成機の粗い画質も、それぞれに楽しみ方がある。"],"1044":["Vlogを撮る","朝のコーヒー、帰り道、休日の部屋。何でもない日常を数分の映像にまとめると、自分の暮らしが少し愛おしく見えてくる。"]};
+var ITEMS = [["ベーゴマ", 1958, 10, 3, 0.7, [1, 2, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["メンコ", 1958, 10, 3, 0.65, [0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], 0], ["フラフープ", 1959, 9, 3, 0.55, [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0], 0], ["ゴム跳び", 1965, 9, 4, 0.6, [1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0], 0], ["ウルトラマン（初代）", 1966, 8, 3, 0.8, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 2], 0], ["リカちゃん人形", 1968, 7, 3, 0.6, [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2], 0], ["人生ゲーム（初代）", 1969, 12, 5, 0.55, [0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 0], ["ボウリングブーム", 1971, 22, 6, 0.55, [2, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["仮面ライダー（1号・2号）", 1972, 8, 3, 0.8, [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0], 0], ["こっくりさん", 1974, 12, 3, 0.6, [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2], 0], ["8時だョ！全員集合", 1975, 10, 4, 0.75, [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], 0], ["黒ひげ危機一発", 1976, 8, 4, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], 0], ["スーパーカー消しゴム", 1977, 10, 2.5, 0.75, [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0], 0], ["深夜ラジオ（オールナイトニッポン）", 1979, 16, 4, 0.6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1], 0], ["インベーダーゲーム", 1979, 17, 4, 0.75, [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], 0], ["口裂け女のうわさ", 1979, 10, 2, 0.6, [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], 0], ["ルービックキューブ（初代ブーム）", 1981, 12, 4, 0.65, [2, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["ゲーム&ウォッチ", 1981, 10, 3, 0.75, [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["ガンプラ（初代ガンダム）", 1982, 11, 3, 0.75, [0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], 0], ["ウォークマンで音楽", 1982, 17, 4, 0.65, [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0], 0], ["キン消し（キン肉マン消しゴム）", 1984, 9, 2.5, 0.8, [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0], 0], ["ファミコン（スーパーマリオ）", 1985, 10, 4, 0.9, [0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], 0], ["ビックリマンシール", 1987, 9, 2.5, 0.85, [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0], 0], ["ドラゴンクエストIII", 1988, 13, 4, 0.75, [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3], 0], ["ミニ四駆（ダッシュ!四駆郎のころ）", 1988, 10, 2.5, 0.65, [0, 1, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["光GENJIとローラースケート", 1988, 12, 3, 0.55, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0], 0], ["スキーブーム（ゲレンデでナイター）", 1988, 22, 5, 0.55, [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0], 0], ["ゲームボーイでテトリス", 1989, 11, 4, 0.8, [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], 0], ["交換日記", 1990, 12, 4, 0.6, [0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0], 0], ["写ルンです", 1991, 19, 5, 0.6, [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0], 0], ["スーパーファミコン", 1991, 11, 4, 0.9, [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], 0], ["ストリートファイターII", 1992, 14, 4, 0.8, [2, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["カラオケボックスで朝まで", 1993, 20, 6, 0.6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0], 0], ["ポケベルで数字のメッセージ", 1995, 18, 3, 0.65, [0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["プレイステーション（初代）", 1995, 15, 5, 0.8, [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], 0], ["ポケモン赤・緑", 1996, 10, 3, 0.9, [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 3, 0, 0, 0, 0, 0, 0], 0], ["プリクラ（初期ブーム）", 1996, 17, 3, 0.85, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0], 0], ["ミニ四駆（レッツ&ゴーのころ）", 1996, 10, 2.5, 0.75, [0, 1, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["ルーズソックス", 1996, 17, 2, 0.55, [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["たまごっち（初代）", 1997, 12, 4, 0.85, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 2, 0, 0, 0, 0, 0], 0], ["ハイパーヨーヨー", 1997, 10, 2.5, 0.7, [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["ファイナルファンタジーVII", 1997, 15, 4, 0.7, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3], 0], ["メダロット", 1998, 10, 2.5, 0.5, [0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], 0], ["たれぱんだ", 1998, 15, 4, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0], 0], ["遊☆戯☆王カード", 1999, 11, 3, 0.8, [0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], 0], ["ビーズリングづくり", 1999, 13, 3, 0.55, [0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], 0], ["ダンスダンスレボリューション", 1999, 16, 3, 0.6, [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0], 0], ["ファービー", 1999, 9, 3, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0], 0], ["ベイブレード（初代）", 2000, 9, 2.5, 0.75, [0, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["太鼓の達人", 2002, 12, 5, 0.6, [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0], 0], ["デュエル・マスターズ", 2003, 10, 3, 0.7, [0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], 0], ["着メロ・着うた", 2003, 17, 3, 0.7, [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], 0], ["甲虫王者ムシキング", 2004, 8, 2.5, 0.75, [0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], 0], ["ふたりはプリキュア", 2004, 6, 2, 0.65, [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1], 0], ["前略プロフィール", 2005, 17, 2.5, 0.6, [0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["ガラケーの赤外線でアドレス交換", 2005, 16, 3, 0.6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["ラブandベリー", 2005, 8, 2.5, 0.55, [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], 0], ["mixi", 2006, 22, 4, 0.65, [0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], 0], ["デコ電（デコったガラケー）", 2007, 17, 3, 0.5, [0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], 0], ["ニコニコ動画", 2008, 17, 4, 0.7, [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0], 0], ["モンハン（PSPで協力プレイ）", 2008, 17, 4, 0.75, [2, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["メタルファイト ベイブレード", 2009, 9, 2.5, 0.55, [0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["アイカツ！", 2013, 8, 2.5, 0.6, [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0], 0], ["パズドラ", 2013, 22, 7, 0.65, [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], 0], ["マインクラフト", 2014, 10, 4, 0.75, [0, 0, 0, 0, 3, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["妖怪ウォッチ", 2014, 8, 2.5, 0.85, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1], 0], ["スプラトゥーン", 2015, 13, 4, 0.75, [1, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], 0], ["ポケモンGO（配信された夏）", 2016, 25, 14, 0.5, [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0], 0], ["スライムづくり", 2017, 10, 3, 0.6, [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0], 0], ["ハンドスピナー", 2017, 11, 3, 0.5, [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], 0], ["フォートナイト", 2019, 12, 4, 0.7, [0, 0, 0, 2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0], ["TikTokで踊ってみた", 2020, 15, 4, 0.7, [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0], 0], ["あつまれ どうぶつの森", 2020, 18, 9, 0.7, [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0], 0], ["Among Us（アモアス）", 2020, 15, 4, 0.6, [0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 0], ["ウマ娘（アプリ）", 2021, 24, 6, 0.6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0], 0], ["推し活（アクスタ・缶バッジ）", 2022, 20, 6, 0.6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 0, 1, 0, 0, 0, 0], 0], ["BeReal", 2022, 18, 3, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0], 0], ["友達とVlogを撮る", 2023, 18, 4, 0.5, [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0], 0], ["ボンボンドロップシールでシール交換", 2025, 9, 3, 0.55, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0], 0], ["虫とり", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], 1], ["秘密基地づくり", 1990, 10, 40, 0.5, [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], 1], ["押し花・落ち葉や石ひろい", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 1, 0, 0], 1], ["切手・コイン集め", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0], 1], ["折り紙", 1990, 10, 40, 0.5, [1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], 1], ["お絵かき・らくがき帳", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["図鑑を読みふける", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["夜空や星をながめる", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0], 1], ["電車や乗り物を見に行く", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0], 1], ["料理・お菓子づくりの手伝い", 1990, 10, 40, 0.5, [0, 0, 0, 0, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["自転車で知らない町まで", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0], 1], ["ごっこ遊び（お店屋さんなど）", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], 1], ["将棋・オセロ", 1990, 10, 40, 0.5, [0, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["楽器の練習", 1990, 10, 40, 0.5, [3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["物語の本を夜ふかしで読む", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3], 1], ["生き物や植物の世話", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 2, 0, 0, 0, 0, 0], 1], ["工作（空き箱・段ボール）", 1990, 10, 40, 0.5, [0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["川遊び・釣り", 1990, 10, 40, 0.5, [0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], 1], ["日記や手帳を書く", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0], 1], ["なぞなぞ・クイズ・パズル", 1990, 10, 40, 0.5, [0, 2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1], ["振り付けを覚えて踊る", 1990, 10, 40, 0.5, [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0], 1], ["あみもの・ミサンガづくり", 1990, 10, 40, 0.5, [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0], 1], ["外で野球・サッカー・鬼ごっこ", 1990, 10, 40, 0.5, [0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0], 1], ["怖い話・推理もの", 1990, 10, 40, 0.5, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2], 1]];
 var SITE = "https://doushimasho.github.io/shuminator";
 /* 遊び歴診断のしくみ（ページと検証で共通） */
 var Y0 = 1950, Y1 = 2019;
@@ -105,12 +136,12 @@ function pSel(it, b) { // 生まれ年 b の人が、この遊びを選ぶ確率
 }
 function newPost() {
   var p = [];
-  for (var b = Y0; b <= Y1; b++) { var w = 1; if (b < 1960 || b > 2012) w = 0.5; p.push(w); }
+  for (var b = Y0; b <= Y1; b++) { var w = 1; if (b < 1958) w = 0.5; if (b > 2008) w = 0.3; p.push(w); }
   return norm(p);
 }
 function norm(p) { var s = 0; for (var i = 0; i < p.length; i++) s += p[i]; return p.map(function (x) { return x / s; }); }
 function update(post, it, chosen) {
-  return norm(post.map(function (w, i) { var q = pSel(it, Y0 + i); return w * Math.pow(chosen ? q : 1 - q, 0.6); }));
+  return norm(post.map(function (w, i) { var q = pSel(it, Y0 + i); return w * (chosen ? Math.pow(q, 0.7) : Math.pow(1 - q, 0.4)); }));
 }
 function infoScore(post, it) { // 選ぶかどうかで、生まれ年の見当がどれだけ動くか（分散）
   var m = 0, v = 0, i;
@@ -138,49 +169,180 @@ function summary(post) {
   var near = 0; for (i = Math.max(0, best - 2); i <= Math.min(post.length - 1, best + 2); i++) near += post[i];
   return { year: Y0 + best, mean: mean, conf: near };
 }
-function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
-var rnd = Math.random, post, used, round, cur, chosenAll, NOW = new Date().getFullYear(), ROUNDS = 10;
+/* ===== 遊び歴診断 v2：遊び（楽しさの要素）＋いまの暮らしの質問 → 年齢と、いま合う趣味3つ ===== */
+var CN = AH_CORES; // 20の楽しさの要素
+var TYPE = {"上達":"コツコツ極める職人肌","攻略":"仕組みを読み解く攻略家","達成":"やり切って喜ぶ完走派","競う":"燃える勝負師","組む":"手を動かすつくり手","表現":"自分を出す表現者","模倣":"なりきり再現の名人","発見":"寄り道好きの探検家","深掘":"とことん調べる研究家","繋がる":"みんなで楽しむ仲間づくり屋","披露":"見せて喜ぶステージ派","育てる":"じっくり育てるお世話上手","推す":"愛を注ぐ推し活派","収集":"集めて並べるコレクター","愛でる":"かわいいを愛でる鑑賞家","記録":"残して振り返る記録係","高揚":"ワクワクを追うスリル派","静穏":"静けさに浸る没頭派","躍動":"体で楽しむアクティブ派","物語":"世界に浸るストーリー派"};
+var QS = [
+ {k:'span', q:'趣味にあてられる時間は？', a:[['平日の夜に少しずつ',[0,1,4]],['休日にまとめて',[1,2,3]],['どちらでも',null]]},
+ {k:'cost', q:'始めるのにかけてもいいお金は？', a:[['ほぼ0円がいい',0],['数千円まで',1],['1万円前後まで',2],['数万円でもいい',4]]},
+ {k:'out', q:'どこで楽しみたい？', a:[['家の中で',[0,1,2]],['どちらでも',null],['外に出たい',[2,3,4]]]},
+ {k:'io', q:'ひとりで？ 誰かと？', a:[['ひとりで没頭したい','solo'],['どちらでも',null],['誰かと一緒に楽しみたい','io']]},
+ {k:'calm', q:'からだは？', a:[['じっくり静かに','calm'],['どちらでも',null],['体を動かしたい','move']]},
+ {k:'gain', q:'続けたら、何が残るとうれしい？', a:[['作ったもの',4],['身についた技',2],['変わった体',1],['集めたもの・記録',3],['思い出・体験',0]]},
+ {k:'curve', q:'上達のしかたは？', a:[['初日から楽しみたい',[0,1]],['ほどよく練習したい',[1,2,3]],['じっくり極めたい',[3,4]]]},
+ {k:'show', q:'できたものや成果は？', a:[['人に見せたい・SNSに載せたい','show'],['自分だけで楽しみたい','self'],['どちらでも',null]]},
+ {k:'cult', q:'「和のもの」に惹かれる？', a:[['惹かれる','wa'],['特に気にしない',null]]}
+];
+var PLAY_ROUNDS = 8, rnd = Math.random, NOW = new Date().getFullYear();
+var post, used, round, cur, chosen, U, ans, qi, lastRes;
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s-start','s-q','s-res'].forEach(function(x){ $(x).style.display = x===id ? 'block' : 'none'; }); window.scrollTo(0,0); }
-function start(){ post = newPost(); used = {}; round = 0; chosenAll = []; track('asobi-start'); nextRound(); show('s-q'); }
+function show(id){ ['s-start','s-q','s-ask','s-res'].forEach(function(x){ $(x).style.display = x===id ? 'block' : 'none'; }); window.scrollTo(0,0); }
+function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
+function setBar(step){ var total = PLAY_ROUNDS + QS.length; [$('bar'),$('bar2')].forEach(function(b){ b.style.width = (step*100/total)+'%'; }); }
+function start(){ post = newPost(); used = {}; round = 0; chosen = []; U = CN.map(function(){return 0;}); ans = {}; qi = 0; track('asobi-start'); nextRound(); show('s-q'); }
 function nextRound(){
-  cur = pickRound(post, ITEMS, used, 9, rnd);
+  var fads = [], tl = [];
+  ITEMS.forEach(function(it,k){ if(!used[k]) (it[6] ? tl : fads).push(k); });
+  var pickF = pickRound(post, ITEMS, used, 6, rnd).filter(function(k){ return !ITEMS[k][6]; }).slice(0,6);
+  tl.sort(function(){ return rnd()-0.5; });
+  cur = pickF.concat(tl.slice(0, 9 - pickF.length)).sort(function(){ return rnd()-0.5; });
   $('grid').innerHTML = cur.map(function(k){ return '<div class="it" data-k="'+k+'">'+ITEMS[k][0]+'</div>'; }).join('');
-  $('qn').textContent = (round+1) + ' / ' + ROUNDS;
-  $('bar').style.width = (round*100/ROUNDS) + '%';
-  var s = summary(post); $('conf').textContent = round ? '確信度 ' + Math.round(s.conf*100) + '%' : '';
+  $('qn').textContent = 'あの頃の遊び ' + (round+1) + ' / ' + PLAY_ROUNDS;
+  setBar(round);
 }
-$('grid').addEventListener('click', function(e){ var t = e.target.closest('.it'); if(t) t.classList.toggle('on'); });
-$('next').addEventListener('click', function(){
+function nextPlay(){
   var on = {}; [].forEach.call($('grid').querySelectorAll('.it.on'), function(el){ on[+el.getAttribute('data-k')] = 1; });
-  cur.forEach(function(k){ used[k] = 1; post = update(post, ITEMS[k], !!on[k]); if(on[k]) chosenAll.push(k); });
+  cur.forEach(function(k){ used[k] = 1; var it = ITEMS[k];
+    if(!it[6]) post = update(post, it, !!on[k]);
+    if(on[k]){ chosen.push(k); it[5].forEach(function(v,i){ U[i] += v; }); } });
   round++;
-  if(round >= ROUNDS) result(); else { nextRound(); window.scrollTo(0,0); }
-});
+  if(round >= PLAY_ROUNDS){ showAsk(); show('s-ask'); } else { nextRound(); window.scrollTo(0,0); }
+}
+function showAsk(){
+  var q = QS[qi];
+  $('an').textContent = 'いまのあなた ' + (qi+1) + ' / ' + QS.length;
+  $('aq').textContent = q.q;
+  $('aa').innerHTML = q.a.map(function(a,i){ return '<button class="opt" data-i="'+i+'">'+a[0]+'</button>'; }).join('');
+  setBar(PLAY_ROUNDS + qi);
+}
+function answer(i){ var q = QS[qi]; ans[q.k] = q.a[i][1]; qi++; if(qi >= QS.length) result(); else showAsk(); }
+function inR(v, r){ return r === null || r === undefined || (Array.isArray(r) ? r.indexOf(v) >= 0 : true); }
+function scoreAll(){
+  var u = U.slice(), ci = function(n){ return CN.indexOf(n); };
+  if(ans.show==='show') u[ci('披露')] += 2;
+  if(ans.calm==='calm') u[ci('静穏')] += 3; if(ans.calm==='move') u[ci('躍動')] += 4;
+  if(ans.io==='io') u[ci('繋がる')] += 3;
+  if(ans.gain===4) u[ci('組む')] += 2; if(ans.gain===2) u[ci('上達')] += 2; if(ans.gain===3){ u[ci('収集')] += 1; u[ci('記録')] += 1; } if(ans.gain===1) u[ci('躍動')] += 2; if(ans.gain===0) u[ci('発見')] += 2;
+  if(u.every(function(x){ return !x; })) u = u.map(function(){ return 1; });
+  var un = Math.sqrt(u.reduce(function(s,x){ return s+x*x; },0));
+  return AH.map(function(h, j){
+    var hv = h[2].split('').map(Number), hn = Math.sqrt(hv.reduce(function(s,x){ return s+x*x; },0)) || 1;
+    var cos = hv.reduce(function(s,x,i){ return s + x*u[i]; },0) / (hn*un);
+    var kz = h[3], fit = 0;
+    if(!inR(h[8], ans.span)) fit -= 0.6;
+    if(typeof ans.cost === 'number' && h[5] > ans.cost) fit -= 0.45*(h[5]-ans.cost);
+    if(!inR(h[4], ans.out)) fit -= 0.7;
+    if(ans.io==='solo' && kz[1] < 0) fit -= 0.5;
+    if(ans.io==='io'){ fit += 0.12*kz[0]; if(kz[0] <= -1) fit -= 0.4; }
+    if(ans.calm==='calm' && (hv[ci('躍動')] >= 3 || kz[2] <= -1)) fit -= 0.5;
+    if(ans.calm==='move' && hv[ci('躍動')] === 0) fit -= 0.6;
+    if(typeof ans.gain === 'number' && h[7] === ans.gain) fit += 0.3;
+    fit += inR(h[9], ans.curve) ? 0.15 : -0.25;
+    if(ans.show==='show') fit += 0.06*kz[5]; if(ans.show==='self' && kz[5] > 0) fit -= 0.1*kz[5];
+    if(ans.cult==='wa' && h[10] === 0) fit += 0.35;
+    return { j: j, s: cos + 0.5*fit, cos: cos };
+  }).sort(function(a,b){ return b.s - a.s; });
+}
+function pick3(list){
+  var top30 = list.slice(0,30), cnt = {};
+  top30.forEach(function(x){ var d = AH[x.j][1]; cnt[d] = (cnt[d]||0) + 1; });
+  var usual = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; }).slice(0,3);
+  var pa = list.filter(function(x){ return AH[x.j][6] >= 2; })[0] || list[0];
+  var pn = list.filter(function(x){ return AH[x.j][6] === 0 && AH[x.j][1] !== AH[pa.j][1] && x.j !== pa.j; })[0];
+  var pi = list.slice(0,80).filter(function(x){ var d = AH[x.j][1]; return x.j !== pa.j && (!pn || x.j !== pn.j) && d !== AH[pa.j][1] && (!pn || d !== AH[pn.j][1]) && usual.indexOf(d) < 0; })[0]
+        || list.filter(function(x){ return x.j !== pa.j && (!pn || x.j !== pn.j) && AH[x.j][1] !== AH[pa.j][1]; })[0];
+  return [['王道','いちばん始めやすい',pa],['意外','意外なところで',pi],['ニッチ','そんな趣味あるの？',pn || list[3]]];
+}
 function result(){
+  setBar(PLAY_ROUNDS + QS.length);
   var s = summary(post), age = NOW - s.year;
+  var tops = U.map(function(v,i){ return [v,i]; }).sort(function(a,b){ return b[0]-a[0]; });
+  var typ = tops[0][0] ? TYPE[CN[tops[0][1]]] : '自由に楽しむオールラウンダー';
+  var sub = tops[0][0] ? '「' + CN[tops[0][1]] + '」' + (tops[1][0] ? 'と「' + CN[tops[1][1]] + '」' : '') + 'に夢中になれる人' : '';
+  var picks = pick3(scoreAll());
+  lastRes = { year: s.year, age: age, conf: s.conf, typ: typ, sub: sub, picks: picks.map(function(p){ return [p[0], AH[p[2].j][0], AH[p[2].j][11], p[2].j+1]; }),
+    plays: chosen.map(function(k){ return ITEMS[k][0]; }) };
   $('r-year').textContent = s.year + '年ごろ生まれ';
   $('r-age').textContent = 'いま ' + (age-1) + '〜' + age + '歳くらい';
-  $('r-conf').textContent = '確信度 ' + Math.round(s.conf*100) + '%（前後2年に入る見込み）';
-  var lay = chosenAll.slice().sort(function(a,b){ return ITEMS[a][1]-ITEMS[b][1]; });
-  $('r-layer').innerHTML = lay.length ? lay.map(function(k){ var a = ITEMS[k][1]-s.year; return '<li><b>'+(a>=0?a+'歳のころ':'生まれる前')+'</b><span>'+ITEMS[k][0]+'</span></li>'; }).join('') : '<li>選んだものがありませんでした</li>';
-  var score = {};
-  chosenAll.forEach(function(k){ ITEMS[k][5].forEach(function(h, j){ score[h] = (score[h]||0) + (j ? 0.7 : 1) + Math.random()*0.01; }); });
-  var top = Object.keys(score).sort(function(a,b){ return score[b]-score[a]; }).slice(0,3);
-  if(top.length < 3) [583,1041,49,1042,109].forEach(function(h){ if(top.length<3 && top.indexOf(String(h))<0) top.push(String(h)); });
-  $('r-hob').innerHTML = top.map(function(h){
-    var from = chosenAll.filter(function(k){ return ITEMS[k][5].indexOf(+h) >= 0; }).map(function(k){ return ITEMS[k][0]; })[0];
-    return '<a class="hob" href="'+SITE+'/hobby/'+h+'.html?p=432"><b>'+HN[h][0]+'</b>'+(from?'<span class="why"> ← '+from+'</span>':'')+'<small>'+HN[h][1]+'</small></a>';
+  $('r-conf').textContent = '確信度 ' + Math.round(s.conf*100) + '%';
+  $('r-type').textContent = typ; $('r-sub').textContent = sub;
+  var hv = function(j){ return AH[j][2].split('').map(Number); };
+  $('r-hob').innerHTML = picks.map(function(p){
+    var j = p[2].j, why = CN.map(function(c,i){ return [hv(j)[i]*U[i], c]; }).sort(function(a,b){ return b[0]-a[0]; }).filter(function(x){ return x[0] > 0; }).slice(0,2).map(function(x){ return '「'+x[1]+'」'; }).join('');
+    return '<a class="hob" href="'+SITE+'/hobby/'+(j+1)+'.html?p=432"><span class="tag t-'+p[0]+'">'+p[0]+'</span><span class="tagsub">'+p[1]+'</span><b>'+AH[j][0]+'</b><small>'+AH[j][11]+'</small>'+(why?'<span class="why">あなたの'+why+'が活きる</span>':'')+'</a>';
   }).join('');
-  var txt = '遊び歴診断の結果は「' + s.year + '年ごろ生まれ（' + age + '歳くらい）」でした。当たってる？ #遊び歴診断 #シュミネーター';
-  $('share').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(SITE + '/asobireki.html');
-  track('asobi-result'); show('s-res');
+  var lay = chosen.filter(function(k){ return !ITEMS[k][6]; }).sort(function(a,b){ return ITEMS[a][1]-ITEMS[b][1]; });
+  var tl = chosen.filter(function(k){ return ITEMS[k][6]; });
+  $('r-layer').innerHTML = (lay.length ? lay.map(function(k){ var a = ITEMS[k][1]-s.year; return '<li><b>'+(a>=0?a+'歳':'生まれる前')+'</b><span>'+ITEMS[k][0]+'</span></li>'; }).join('') : '')
+    + (tl.length ? '<li><b>いつも</b><span>'+tl.map(function(k){ return ITEMS[k][0]; }).join('・')+'</span></li>' : '') || '<li>選んだものがありませんでした</li>';
+  drawShare(); track('asobi-result'); show('s-res');
 }
+/* ===== シェア画像 ===== */
+function wrapText(ctx, text, x, y, maxW, lh, maxLines){
+  var line = '', lines = 0;
+  for(var i = 0; i < text.length; i++){
+    var t = line + text[i];
+    if(ctx.measureText(t).width > maxW && line){ ctx.fillText(lines === maxLines-1 ? line.slice(0,-1)+'…' : line, x, y); y += lh; lines++; line = text[i]; if(lines >= maxLines) return y; }
+    else line = t;
+  }
+  if(line && lines < maxLines){ ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawShare(){
+  var R = lastRes, withAge = $('withage').checked, c = $('cv'), ctx = c.getContext('2d'), F = '"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif';
+  c.width = 1200; c.height = 1200;
+  var g = ctx.createLinearGradient(0,0,0,1200); g.addColorStop(0,'#2b1f52'); g.addColorStop(1,'#1c1638'); ctx.fillStyle = g; ctx.fillRect(0,0,1200,1200);
+  ctx.fillStyle = '#f3c27a'; ctx.font = 'bold 34px '+F; ctx.fillText('遊び歴診断', 60, 84);
+  ctx.fillStyle = '#cfc4e6'; ctx.font = '24px '+F; ctx.fillText('ハマった遊びで、年齢と「いま合う趣味」を当てる', 250, 84);
+  var top = 120;
+  ctx.fillStyle = '#faf3e6'; rr(ctx,40,top,1120,withAge?200:150,24); ctx.fill();
+  ctx.fillStyle = '#7a6f66'; ctx.font = '26px '+F; ctx.fillText('あなたは', 80, top+52);
+  ctx.fillStyle = '#7a4a86'; ctx.font = 'bold 52px '+F; ctx.fillText(R.typ, 80, top+115);
+  if(withAge){ ctx.fillStyle = '#b4480f'; ctx.font = 'bold 36px '+F; ctx.fillText('推定 ' + R.year + '年ごろ生まれ（' + (R.age-1) + '〜' + R.age + '歳）', 80, top+172); }
+  var y = top + (withAge?200:150) + 26;
+  ctx.fillStyle = '#faf3e6'; rr(ctx,40,y,1120,560,24); ctx.fill();
+  ctx.fillStyle = '#7a4a86'; ctx.font = 'bold 32px '+F; ctx.fillText('いまのあなたに合う趣味', 80, y+58);
+  var col = {'王道':'#2f855a','意外':'#c05621','ニッチ':'#6b46c1'};
+  R.picks.forEach(function(p, i){
+    var yy = y + 90 + i*155;
+    ctx.fillStyle = col[p[0]]; rr(ctx,80,yy,110,44,22); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 26px '+F; ctx.fillText(p[0], 104, yy+31);
+    ctx.fillStyle = '#37302a'; ctx.font = 'bold 44px '+F; ctx.fillText(p[1], 212, yy+38);
+    ctx.fillStyle = '#6a5f56'; ctx.font = '26px '+F; wrapText(ctx, p[2], 212, yy+84, 900, 36, 2);
+  });
+  y = y + 560 + 26;
+  ctx.fillStyle = '#cfc4e6'; ctx.font = 'bold 28px '+F; ctx.fillText('あの頃ハマった', 60, y+30);
+  ctx.fillStyle = '#ffffff'; ctx.font = '28px '+F;
+  wrapText(ctx, R.plays.slice(0,10).join(' ／ ') || '（なし）', 60, y+76, 1080, 40, 3);
+  ctx.fillStyle = '#f3c27a'; ctx.font = 'bold 26px '+F; ctx.fillText('シュミネーター  doushimasho.github.io/shuminator', 60, 1160);
+  $('shareimg').src = c.toDataURL('image/png');
+}
+function shareText(){ var R = lastRes; return '遊び歴診断の結果、私は「' + R.typ + '」。合う趣味は ' + R.picks.map(function(p){ return p[1]; }).join('／') + ($('withage').checked ? '。年齢は' + R.age + '歳くらいと当てられた' : '') + ' #遊び歴診断 #シュミネーター'; }
+function doShare(){
+  track('asobi-share');
+  var url = SITE + '/asobireki.html', text = shareText();
+  $('cv').toBlob(function(blob){
+    var file = new File([blob], 'asobireki.png', { type: 'image/png' });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      navigator.share({ files: [file], text: text + ' ' + url }).catch(function(){});
+    } else {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'asobireki.png'; document.body.appendChild(a); a.click(); a.remove();
+      window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
+      $('sharemsg').textContent = '結果の画像を保存しました。開いたXの投稿画面で、画像を添付して投稿してください。';
+    }
+  }, 'image/png');
+}
+$('grid').addEventListener('click', function(e){ var t = e.target.closest('.it'); if(t) t.classList.toggle('on'); });
+$('next').addEventListener('click', nextPlay);
+$('aa').addEventListener('click', function(e){ var b = e.target.closest('.opt'); if(b) answer(+b.getAttribute('data-i')); });
 $('fb').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b || $('fb').getAttribute('data-done')) return;
   b.classList.add('on'); $('fb').setAttribute('data-done','1'); track('asobi-' + b.getAttribute('data-v')); $('fbmsg').textContent = 'ありがとうございます。当たり方を見ながら、問題を良くしていきます。'; });
-$('share').addEventListener('click', function(){ track('asobi-share'); });
+$('withage').addEventListener('change', drawShare);
+$('share').addEventListener('click', doShare);
 $('start').addEventListener('click', start);
 $('again').addEventListener('click', start);
+
 </script>
 </body>
 </html>
