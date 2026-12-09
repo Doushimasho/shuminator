@@ -1199,6 +1199,7 @@ function listPage(cfg, items) {
     url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
   s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  s += `\n<p style="text-align:center;margin:6px 0 0;font-size:13.5px"><a href="${SITE}/asobireki.html?p=433" style="color:#ffd9a8;font-weight:700">⏱ 1分で遊ぶなら：ハマった遊びで「年齢」と「合う趣味」を当てる診断 →</a></p>`;
   s += `\n<div class="card">`;
   s += `\n<h1>${esc(cfg.h1)}</h1>`;
   s += `\n<div class="rule"></div>`;
@@ -2251,6 +2252,7 @@ const urls = [
   [`${SITE}/about.html`, '0.9'],
   [`${SITE}/random.html`, '0.9'],
   [`${SITE}/sagasu.html`, '0.9'],
+  [`${SITE}/asobireki.html`, '0.9'],
   ...listUrls.map(u => [`${SITE}/${u}`, '0.8']),
   ...recUrls.map(u => [`${SITE}/${u}`, '0.7']),
   ...boredUrls.map(u => [`${SITE}/${u}`, '0.7']),

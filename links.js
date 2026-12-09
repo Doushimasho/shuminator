@@ -9,13 +9,13 @@
 ===================================================== */
 var PARTNER_LINKS = {
   rizapgolf: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CGWUWI+CW6+BETB4I',  // A8 RIZAPゴルフ（50分の無料レッスン体験）
-  winecourse: '',
-  eigox: '',
+  winecourse: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+C506SY+4EDY+5YRHE',  // A8 アカデミー・デュ・ヴァン（テキスト）
+  eigox: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CS83EA+2TKO+63OY9',  // A8 エイゴックス（バナーのリンク先。テキストリンクがあれば差し替え）
   guitar: '',
-  sax: '',
-  ukulele: '',
+  sax: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CRMNSI+2Z0I+ZSSLT',  // A8 マナビーノ サックス（バナーのリンク先）
+  ukulele: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CL2W4Y+2Z0I+1BMW42',  // A8 マナビーノ ウクレレ（テキスト）
   asoview: '',
-  soelu: '',
+  soelu: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+BWO4C2+4EPM+61JSI',  // A8 SOELU（テキスト）
   rarejob: '',
   nativecamp: '',
   qqenglish: '',
@@ -24,7 +24,7 @@ var PARTNER_LINKS = {
   tokyodance: '',
   amazones: '',
   sustina: '',
-  ichigan: '',
+  ichigan: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+BZ1UR6+2Z0I+HZ2R5',  // A8 マナビーノ 一眼レフ（バナーのリンク先）
   creatorsjapan: '',
   daytra: '',
   ninjacode: '',
