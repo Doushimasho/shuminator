@@ -1183,7 +1183,7 @@ function showResult(i){
     if(!q) return;
     const a=document.createElement("a"); a.className="tool";
     const kw=q.includes(hb)?q:hb+" "+q;
-    a.href="https://www.amazon.co.jp/s?k="+encodeURIComponent(kw)+"&tag="+AMAZON_TAG;
+    a.href="https://www.amazon.co.jp/s?k="+encodeURIComponent(kw)+"&tag="+AMAZON_TAG; if(typeof amz==="function") a.href=amz(a.href);
     a.target="_blank"; a.rel="noopener nofollow sponsored"; a.onclick=()=>track("shop-amazon");
     a.innerHTML="<b>"+q+"</b><small>"+note+"</small>";
     tools.appendChild(a);

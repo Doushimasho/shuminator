@@ -164,7 +164,7 @@ function mates(ri) {
 
 // ---------- HTML部品 ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const amazon = kw => `https://www.amazon.co.jp/s?k=${encodeURIComponent(kw)}&tag=${AMAZON_TAG}`;
+const amazon = kw => { const u = `https://www.amazon.co.jp/s?k=${encodeURIComponent(kw)}&tag=${AMAZON_TAG}`; return LINKS.amz ? LINKS.amz(u) : u; };
 // アフィリエイトリンクの「行き先」パラメータだけを差しかえる(もしも=url / バリューコマース=vc_url / A8=a8ejpredirect)
 function deeplink(template, target) {
   if (!template) return '';
@@ -2266,7 +2266,7 @@ fs.writeFileSync('sagasu.html', sagasuPage());
   fs.writeFileSync('asobi_data.js', '/* 遊び歴診断用（build_pages.js が自動生成） */\nvar AH_CORES=' + JSON.stringify(CORES) + ';\nvar AH=' + JSON.stringify(AH) + ';\n');
   // 定年後の趣味・生きがい診断（teinengo.html）用
   const TNA = HOBBIES.map((h, i) => tnAttr(i + 1).join('')).join('');
-  const TNT = HOBBIES.map(h => ((h[6] && h[6][0] && h[6][0][0]) || ''));
+  const TNT = HOBBIES.map(h => { const t = LINKS.kitMainTool ? LINKS.kitMainTool(h[6]) : (h[6] && h[6][0]); return (t && t[0]) || ''; });
   const TND = HOBBIES.map(h => (h[15] && h[15].length === 3) ? h[15] : null);
   fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
 }

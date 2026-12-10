@@ -14,7 +14,8 @@ var PARTNER_LINKS = {
   guitar: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+C4ER76+2Z0I+NTJWY',  // A8 マナビーノ ギター講座（テキスト）
   sax: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CRMNSI+2Z0I+ZQ80I',  // A8 マナビーノ サックス（テキスト）
   ukulele: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CL2W4Y+2Z0I+1BMW42',  // A8 マナビーノ ウクレレ（テキスト）
-  asoview: '',
+  asoview: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892771907&vc_url=https%3A%2F%2Fwww.asoview.com%2F',  // バリューコマース アソビュー（MyLink。行き先は趣味ごとに差し替え）
+  audible: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892771908',  // バリューコマース Audible（無料体験の登録で成果）
   soelu: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+BWO4C2+4EPM+61JSI',  // A8 SOELU（テキスト）
   rarejob: '',
   nativecamp: '',
@@ -38,6 +39,7 @@ var PARTNER_LINKS = {
 };
 
 var PARTNERS = {
+  audible: { name: 'Audible', what: 'プロの朗読で、本を「聴いて」みる（無料体験あり）', area: 'アプリ', kind: 'course' },
   shear: { name: 'シアーミュージック', what: '音楽教室の無料体験レッスンを受けてみる', area: '全国の教室', kind: 'trial' },
   eys: { name: 'EYS音楽教室', what: '入会で楽器がもらえる音楽教室を体験する', area: '教室', kind: 'trial' },
   sanctuary: { name: 'サンクチュアリゴルフ', what: '初心者向けのゴルフレッスンを体験する', area: '東京', kind: 'trial' },
@@ -260,7 +262,8 @@ var HOBBY_PARTNERS = {
     eys: [102, 103, 245, 246, 596, 597, 881, 595],
     naturum: [5, 8, 255, 541, 542, 251],
     sanctuary: [193],
-    rizapcook: [65, 577, 579, 581, 736, 809, 941, 942]
+    rizapcook: [65, 577, 579, 581, 736, 809, 941, 942],
+    audible: [105, 219, 228, 232, 266, 267, 268, 269, 270, 449, 492, 537, 589, 774, 775, 834, 949, 950, 1010, 1036, 1060]
   };
   Object.keys(ADD).forEach(function (key) {
     ADD[key].forEach(function (id) { var cur = HOBBY_PARTNERS[id] || []; if (cur.indexOf(key) < 0) cur.push(key); HOBBY_PARTNERS[id] = cur; });
@@ -291,7 +294,7 @@ function partnerSteps(id) {
     if (!p || !link) continue;
     if (Array.isArray(x)) {
       var url = partnerDeeplink(link, x[1]);
-      if (url) out.push({ key: key, name: p.name, what: x[2] + 'の体験を、' + p.name + 'で探す', area: p.area, url: url });
+      if (url) out.push({ key: key, name: p.name, what: x[2] + (/体験$/.test(x[2]) ? 'を、' : 'の体験を、') + p.name + 'で探す', area: p.area, url: url });
     } else {
       out.push({ key: key, name: p.name, what: p.what, area: p.area, url: link });
     }
@@ -302,6 +305,15 @@ function partnerSteps(id) {
 /* ===== はじめての一式（Amazonの具体的な商品。カートに入れると最大89日まで紹介料の対象） =====
    t=表示名 why=ひとこと q=楽天で探すときの言葉 items=[[ASIN, 商品名]] */
 var AMAZON_TAG_JS = 'doushimasho44-22';
+/* Amazonの紹介リンクをバリューコマース経由に切り替えるとき：承認後にMyLinkで作ったリンクの pid= の数字を下に入れるだけ。
+   空のままなら、これまでどおりAmazonアソシエイト（doushimasho44-22）のリンクになります。 */
+var AMAZON_VC_PID = '';
+var VC_SID = '3791434';
+function amz(url) {
+  if (!AMAZON_VC_PID) return url;
+  var clean = url.replace(/([?&])(tag|AssociateTag)=[^&]*(&|$)/, function (m, a, k, b) { return b ? a : ''; });
+  return 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=' + VC_SID + '&pid=' + AMAZON_VC_PID + '&vc_url=' + encodeURIComponent(clean);
+}
 var SHOP_RAKUTEN = 'https://rpx.a8.net/svt/ejp?a8mat=4BIINX+9U8XPU+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00pl2o4.2bo1157c.g00pl2o4.2bo12b41%2Fa26120492965_4BIINX_9U8XPU_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Faxe%252Fmm-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Faxe%252Fi%252F10000449%252F';  // A8経由の楽天リンク（行き先は自動で差し替え）
 var STARTER_KITS = {
   1: { t: "ミニ盆栽と道具のはじめてセット", why: "長寿梅の鉢と、最初に要る道具がひと箱に", q: "ミニ盆栽 初心者 セット", items: [["B00W6VFVBY", "盆栽妙 長寿梅 はじめての道具セット"]] },
@@ -357,11 +369,25 @@ function kitInfo(id) {
   var cart = 'https://www.amazon.co.jp/gp/aws/cart/add.html?AssociateTag=' + AMAZON_TAG_JS;
   for (var n = 0; n < k.items.length; n++) cart += '&ASIN.' + (n + 1) + '=' + k.items[n][0] + '&Quantity.' + (n + 1) + '=1';
   return { t: k.t, why: k.why, names: k.items.map(function (x) { return x[1]; }),
-           cart: cart, view: 'https://www.amazon.co.jp/dp/' + k.items[0][0] + '?tag=' + AMAZON_TAG_JS, rakuten: rakutenSearch(k.q) };
+           cart: amz(cart), view: amz('https://www.amazon.co.jp/dp/' + k.items[0][0] + '?tag=' + AMAZON_TAG_JS), rakuten: rakutenSearch(k.q) };
 }
 /* 一式のカード（図鑑・結果画面用）
    商品を選んである趣味 → 「Amazonのカートに入れる」
    まだの趣味 → 道具リストの1つ目を「最初にそろえる1つ」として出す（Amazon・楽天の検索） */
+/* 道具のうち「本・教材」でないものを最初の1つに。本は「はじめの1冊」リンクで別に出す */
+var BOOK_RE = /本|教本|テキスト|DVD|辞典|図鑑|問題集|ガイド|ドリル|楽譜/;
+function kitMainTool(tools) {
+  if (!tools || !tools.length) return null;
+  for (var i = 0; i < tools.length; i++) if (tools[i] && tools[i][0] && !BOOK_RE.test(tools[i][0])) return tools[i];
+  return tools[0];
+}
+function bookLinkHtml(hobbyName) {
+  var base = String(hobbyName || '').split(/[・(（【]/)[0];
+  if (!base) return '';
+  var e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var u = amz('https://www.amazon.co.jp/s?k=' + encodeURIComponent(base + ' 入門') + '&i=stripbooks&tag=' + AMAZON_TAG_JS);
+  return '<a class="kitbook" href="' + e(u) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-book" data-goatcounter-title="' + e(hobbyName) + '">📖 はじめの1冊を探す（' + e(base) + 'の入門書）</a>';
+}
 function kitCardHtml(id, hobbyName, tools) {
   var e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   var hn = e(hobbyName || '');
@@ -372,18 +398,19 @@ function kitCardHtml(id, hobbyName, tools) {
       + '<span class="kitbtns"><a class="kitcart" href="' + e(k.cart) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-cart" data-goatcounter-title="' + hn + '">Amazonのカートに入れる</a>'
       + '<a class="kitsub" href="' + e(k.view) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-view" data-goatcounter-title="' + hn + '">Amazonで見る</a>'
       + (k.rakuten ? '<a class="kitsub" href="' + e(k.rakuten) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-rakuten" data-goatcounter-title="' + hn + '">楽天で探す</a>' : '')
-      + '</span><span class="kitnote">カートに入れておけば、あとで買っても大丈夫です。※Amazon・楽天の紹介リンクです</span></div>';
+      + '</span>' + bookLinkHtml(hobbyName) + '<span class="kitnote">カートに入れておけば、あとで買っても大丈夫です。※Amazon・楽天の紹介リンクです</span></div>';
   }
-  if (!tools || !tools.length || !tools[0] || !tools[0][0]) return '';
+  var t0 = kitMainTool(tools);
+  if (!t0 || !t0[0]) return '';
   var base = String(hobbyName || '').split(/[・(（【]/)[0];
-  var q = tools[0][0].indexOf(base) >= 0 ? tools[0][0] : (base + ' ' + tools[0][0]);
-  var az = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG_JS;
+  var q = t0[0].indexOf(base) >= 0 ? t0[0] : (base + ' ' + t0[0]);
+  var az = amz('https://www.amazon.co.jp/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG_JS);
   var rk = rakutenSearch(q);
-  return '<div class="kitcard kitlite"><div class="kitlabel">最初にそろえる1つ</div><b class="kittitle">' + e(tools[0][0]) + '</b>'
-    + (tools[0][1] ? '<span class="kitwhy">' + e(tools[0][1]) + '</span>' : '')
+  return '<div class="kitcard kitlite"><div class="kitlabel">最初にそろえる1つ</div><b class="kittitle">' + e(t0[0]) + '</b>'
+    + (t0[1] ? '<span class="kitwhy">' + e(t0[1]) + '</span>' : '')
     + '<span class="kitbtns"><a class="kitsub kitmain" href="' + e(az) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-search-amazon" data-goatcounter-title="' + hn + '">Amazonで選ぶ</a>'
     + (rk ? '<a class="kitsub" href="' + e(rk) + '" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="kit-search-rakuten" data-goatcounter-title="' + hn + '">楽天で選ぶ</a>' : '')
-    + '</span><span class="kitnote">まずはこれ1つあれば始められます。※Amazon・楽天の紹介リンクです</span></div>';
+    + '</span>' + bookLinkHtml(hobbyName) + '<span class="kitnote">まずはこれ1つあれば始められます。※Amazon・楽天の紹介リンクです</span></div>';
 }
 
 /* ===== 楽天の商品写真（楽天ウェブサービスの商品検索API） =====
@@ -425,7 +452,8 @@ var RK_CSS = '.rkstrip{display:none;margin:10px 0 6px}.rkhead{font-size:13px;fon
   + '.rkitem img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:6px;background:#fff}'
   + '.rkname{display:block;font-size:11px;line-height:1.4;margin-top:4px;max-height:4.2em;overflow:hidden}'
   + '.rkrev{display:block;font-size:10.5px;color:#b7791f;margin-top:2px}.rkcredit{font-size:10.5px;color:#9a8f86;margin:6px 0 0}.rkcredit a{color:#9a8f86}';
-var KIT_CSS = '.kitcard{background:#fff8ec;border:2px solid #f0b64e;border-radius:14px;padding:14px 16px;margin:6px 0 10px;color:#37302a}'
+var KIT_CSS = '.kitbook{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:#7a4a86;text-decoration:underline}'
+  + '.kitcard{background:#fff8ec;border:2px solid #f0b64e;border-radius:14px;padding:14px 16px;margin:6px 0 10px;color:#37302a}'
   + '.kitlabel{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#e8641c;border-radius:999px;padding:2px 10px;margin-bottom:6px}'
   + '.kittitle{display:block;font-size:16px;color:#7a4a86}.kitwhy{display:block;font-size:13.5px;margin-top:4px;color:#4c443c}'
   + '.kitnames{display:block;font-size:12px;color:#8a7d72;margin-top:4px}.kitbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}'
