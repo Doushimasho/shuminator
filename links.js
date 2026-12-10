@@ -10,9 +10,9 @@
 var PARTNER_LINKS = {
   rizapgolf: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CGWUWI+CW6+BETB4I',  // A8 RIZAPゴルフ（50分の無料レッスン体験）
   winecourse: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+C506SY+4EDY+5YRHE',  // A8 アカデミー・デュ・ヴァン（テキスト）
-  eigox: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CS83EA+2TKO+63OY9',  // A8 エイゴックス（バナーのリンク先。テキストリンクがあれば差し替え）
-  guitar: '',
-  sax: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CRMNSI+2Z0I+ZSSLT',  // A8 マナビーノ サックス（バナーのリンク先）
+  eigox: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CS83EA+2TKO+60H7M',  // A8 エイゴックス（テキスト：無料体験）
+  guitar: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+C4ER76+2Z0I+NTJWY',  // A8 マナビーノ ギター講座（テキスト）
+  sax: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CRMNSI+2Z0I+ZQ80I',  // A8 マナビーノ サックス（テキスト）
   ukulele: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CL2W4Y+2Z0I+1BMW42',  // A8 マナビーノ ウクレレ（テキスト）
   asoview: '',
   soelu: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+BWO4C2+4EPM+61JSI',  // A8 SOELU（テキスト）
@@ -24,15 +24,25 @@ var PARTNER_LINKS = {
   tokyodance: '',
   amazones: '',
   sustina: '',
-  ichigan: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+BZ1UR6+2Z0I+HZ2R5',  // A8 マナビーノ 一眼レフ（バナーのリンク先）
+  ichigan: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+BZ1UR6+2Z0I+I4V36',  // A8 マナビーノ 一眼レフ（テキスト）
   creatorsjapan: '',
   daytra: '',
   ninjacode: '',
   ucan: '',
   jalangolf: '',
+  shear: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1HL182+2UVW+6XHHE',      // A8 シアーミュージック（全国の音楽教室・無料体験）
+  eys: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1KK78Y+3H64+5YJRM',        // A8 EYS音楽教室
+  sanctuary: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+201GZ6+3BTW+5YJRM',  // A8 サンクチュアリゴルフ（東京）
+  rizapcook: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1U34XE+CW6+CKIAMA',  // A8 RIZAP COOK
+  naturum: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+20MWKY+374G+5Z6WY',    // A8 ナチュラム（釣り・アウトドア用品）
 };
 
 var PARTNERS = {
+  shear: { name: 'シアーミュージック', what: '音楽教室の無料体験レッスンを受けてみる', area: '全国の教室', kind: 'trial' },
+  eys: { name: 'EYS音楽教室', what: '入会で楽器がもらえる音楽教室を体験する', area: '教室', kind: 'trial' },
+  sanctuary: { name: 'サンクチュアリゴルフ', what: '初心者向けのゴルフレッスンを体験する', area: '東京', kind: 'trial' },
+  rizapcook: { name: 'RIZAP COOK', what: 'マンツーマンの料理レッスンを体験する', area: '店舗', kind: 'trial' },
+  naturum: { name: 'ナチュラム', what: '釣り・アウトドア用品をそろえる', area: '通販', kind: 'goods' },
   rizapgolf: { name: 'RIZAPゴルフ', what: '50分の無料体験レッスンを受けてみる', area: '全国の店舗', kind: 'trial' },
   winecourse: { name: 'アカデミー・デュ・ヴァン', what: 'ワイン講座の無料体験に参加する', area: '教室', kind: 'trial' },
   eigox: { name: 'エイゴックス', what: 'オンライン英会話の無料体験を受ける', area: 'オンライン', kind: 'course' },
@@ -243,6 +253,19 @@ var HOBBY_PARTNERS = {
 };
 
 /* リンクの行き先だけ差し替える（もしも=url / バリューコマース=vc_url / A8=a8ejpredirect） */
+/* 2026-12-10 追加の提携（定年後の趣味向け）：既存の割り当てに足す */
+(function () {
+  var ADD = {
+    shear: [99, 102, 103, 245, 246, 248, 475, 958, 596, 597, 98, 595, 96, 881],
+    eys: [102, 103, 245, 246, 596, 597, 881, 595],
+    naturum: [5, 8, 255, 541, 542, 251],
+    sanctuary: [193],
+    rizapcook: [65, 577, 579, 581, 736, 809, 941, 942]
+  };
+  Object.keys(ADD).forEach(function (key) {
+    ADD[key].forEach(function (id) { var cur = HOBBY_PARTNERS[id] || []; if (cur.indexOf(key) < 0) cur.push(key); HOBBY_PARTNERS[id] = cur; });
+  });
+})();
 function partnerDeeplink(template, target) {
   try {
     var u = new URL(template);
