@@ -54,6 +54,10 @@ h1{font-size:22px;color:var(--main);margin:4px 0 6px;line-height:1.4}
 .note{font-size:11.5px;color:var(--sub);margin:6px 0 0}
 #shareimg{width:100%;border-radius:12px;display:block;margin:6px 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 label.chk{font-size:13px;color:#4c443c;display:flex;gap:6px;align-items:center;margin:0 0 8px}
+.ph{display:flex;gap:6px;margin:0 0 8px;font-size:12.5px}.ph span,.ph b{flex:1;text-align:center;border-radius:999px;padding:4px 6px;background:#efe7d6;color:#8a7d72;font-weight:700}.ph b.on{background:#7a4a86;color:#fff}
+.prow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #e5d9bd}.pk{min-width:64px;font-size:13px;font-weight:700;color:var(--main)}
+.pbtns{display:flex;flex-wrap:wrap;gap:6px;flex:1}.pb{border:2px solid #e5d9bd;background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;color:#4c443c;cursor:pointer}
+.pb.on{border-color:var(--acc);background:#fff1e3;color:#b4480f}
 footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer a{color:#f3c9dc}
 @media(min-width:620px){.pair{grid-template-columns:1fr 1.4fr}}
 </style>
@@ -64,24 +68,27 @@ footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer 
 <div class="card" id="s-start">
   <h1>遊び歴診断<br><span style="font-size:16px">ハマった遊びで、年齢と「いま合う趣味」を当てます</span></h1>
   <p class="lead">子どものころ・学生時代に<b>遊んだ・ハマった</b>ものを選び、いまの暮らしについて少し答えるだけ。<br>あなたの<b>生まれ年</b>と、全1060種の中から<b>いま合う趣味3つ</b>（王道・意外・ニッチ）を当てます。</p>
-  <div class="chips"><span>約2分</span><span>無料・登録不要</span><span>答えは保存しません</span></div>
+  <div class="chips"><span>① 年代 → ② 趣味の2段階</span><span>約2分</span><span>無料・登録不要</span><span>答えは保存しません</span></div>
   <button class="btn go" id="start">はじめる</button>
   <a class="btn sub" href="https://doushimasho.github.io/shuminator/?p=430">もっと本気で探すなら → 本気の趣味診断（約3分）</a>
 </div>
 
 <div class="card" id="s-q" style="display:none">
+  <div class="ph" id="ph"></div>
   <div class="top" id="qn"></div>
   <div class="bar"><i id="bar"></i></div>
-  <p class="q">遊んだ・ハマったものを、ぜんぶ選んでください<br><span style="font-weight:400;font-size:12.5px;color:#7a6f66">「なぜ楽しかったか」から、いま合う趣味を探します。1つもなければ、そのまま「次へ」</span></p>
+  <p class="q"><span id="qtext"></span><br><span style="font-weight:400;font-size:12.5px;color:#7a6f66">1つもなければ、そのまま「次へ」</span></p>
   <div class="grid" id="grid"></div>
   <button class="btn go" id="next" style="margin-top:12px">次へ</button>
 </div>
 
 <div class="card" id="s-ask" style="display:none">
-  <div class="top" id="an"></div>
+  <div class="ph"><span>① 年代をしぼる ✓</span><b class="on">② 趣味をしぼる</b></div>
   <div class="bar"><i id="bar2"></i></div>
-  <p class="aq" id="aq"></p>
+  <p class="aq">いまの好みを、まとめてタップ</p>
+  <p class="note" style="margin:0 0 8px">当てはまるものだけ選べばOK。どちらでもよい行は飛ばしてください（もう一度押すと取り消せます）。</p>
   <div id="aa"></div>
+  <button class="btn go" id="go" style="margin-top:14px">結果を見る</button>
 </div>
 
 <div id="s-res" style="display:none">
@@ -109,8 +116,9 @@ footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer 
     <h2 style="font-size:17px;color:var(--main);margin:0 0 8px;border-left:5px solid #f0b64e;padding-left:8px">結果を画像でシェア</h2>
     <img id="shareimg" alt="遊び歴診断の結果画像">
     <label class="chk"><input type="checkbox" id="withage" checked> 画像に年齢をのせる</label>
-    <button class="btn x" id="share">画像つきでXにシェア</button>
-    <p class="note" id="sharemsg">スマホでは、画像・文・URLがそのまま投稿画面に入ります。パソコンでは画像を保存してから投稿画面を開きます。</p>
+    <button class="btn x" id="share">Xでポストする（文とURL入り）</button>
+    <button class="btn sub" id="saveimg">結果の画像を保存する</button>
+    <p class="note" id="sharemsg">画像も一緒に載せたいときは、先に「画像を保存」してから、Xの投稿画面で画像を追加してください。</p>
   </div>
   <div class="card">
     <h2 style="font-size:17px;color:var(--main);margin:0 0 8px;border-left:5px solid #f0b64e;padding-left:8px">あなたの「遊びの地層」</h2>
@@ -169,53 +177,71 @@ function summary(post) {
   var near = 0; for (i = Math.max(0, best - 2); i <= Math.min(post.length - 1, best + 2); i++) near += post[i];
   return { year: Y0 + best, mean: mean, conf: near };
 }
-/* ===== 遊び歴診断 v2：遊び（楽しさの要素）＋いまの暮らしの質問 → 年齢と、いま合う趣味3つ ===== */
+/* ===== 遊び歴診断 v3：①年代をしぼる（流行の遊び）→ ②趣味をしぼる（好きなこと＋条件パネル）→ 年齢と、いま合う趣味3つ ===== */
 var CN = AH_CORES; // 20の楽しさの要素
 var TYPE = {"上達":"コツコツ極める職人肌","攻略":"仕組みを読み解く攻略家","達成":"やり切って喜ぶ完走派","競う":"燃える勝負師","組む":"手を動かすつくり手","表現":"自分を出す表現者","模倣":"なりきり再現の名人","発見":"寄り道好きの探検家","深掘":"とことん調べる研究家","繋がる":"みんなで楽しむ仲間づくり屋","披露":"見せて喜ぶステージ派","育てる":"じっくり育てるお世話上手","推す":"愛を注ぐ推し活派","収集":"集めて並べるコレクター","愛でる":"かわいいを愛でる鑑賞家","記録":"残して振り返る記録係","高揚":"ワクワクを追うスリル派","静穏":"静けさに浸る没頭派","躍動":"体で楽しむアクティブ派","物語":"世界に浸るストーリー派"};
+/* 条件パネル：1画面でまとめて選ぶ（選ばなければ「どちらでも」） */
 var QS = [
- {k:'span', q:'趣味にあてられる時間は？', a:[['平日の夜に少しずつ',[0,1,4]],['休日にまとめて',[1,2,3]],['どちらでも',null]]},
- {k:'cost', q:'始めるのにかけてもいいお金は？', a:[['ほぼ0円がいい',0],['数千円まで',1],['1万円前後まで',2],['数万円でもいい',4]]},
- {k:'out', q:'どこで楽しみたい？', a:[['家の中で',[0,1,2]],['どちらでも',null],['外に出たい',[2,3,4]]]},
- {k:'io', q:'ひとりで？ 誰かと？', a:[['ひとりで没頭したい','solo'],['どちらでも',null],['誰かと一緒に楽しみたい','io']]},
- {k:'calm', q:'からだは？', a:[['じっくり静かに','calm'],['どちらでも',null],['体を動かしたい','move']]},
- {k:'gain', q:'続けたら、何が残るとうれしい？', a:[['作ったもの',4],['身についた技',2],['変わった体',1],['集めたもの・記録',3],['思い出・体験',0]]},
- {k:'curve', q:'上達のしかたは？', a:[['初日から楽しみたい',[0,1]],['ほどよく練習したい',[1,2,3]],['じっくり極めたい',[3,4]]]},
- {k:'show', q:'できたものや成果は？', a:[['人に見せたい・SNSに載せたい','show'],['自分だけで楽しみたい','self'],['どちらでも',null]]},
- {k:'cult', q:'「和のもの」に惹かれる？', a:[['惹かれる','wa'],['特に気にしない',null]]}
+ {k:'io', q:'誰と', a:[['ひとりで','solo'],['誰かと','io']]},
+ {k:'out', q:'どこで', a:[['家の中で',[0,1,2]],['外に出て',[2,3,4]]]},
+ {k:'calm', q:'からだ', a:[['じっくり静かに','calm'],['体を動かす','move']]},
+ {k:'span', q:'時間', a:[['平日の夜に少し',[0,1,4]],['休日にまとめて',[1,2,3]]]},
+ {k:'cost', q:'お金', a:[['ほぼ0円',0],['数千円',1],['1万円前後',2],['数万円OK',4]]},
+ {k:'curve', q:'上達', a:[['初日から楽しく',[0,1]],['ほどよく練習',[1,2,3]],['じっくり極める',[3,4]]]},
+ {k:'gain', q:'残したい', a:[['作ったもの',4],['身につく技',2],['変わった体',1],['集めたもの',3],['思い出',0]]},
+ {k:'show', q:'成果は', a:[['人に見せたい','show'],['自分だけで','self']]},
+ {k:'cult', q:'和のもの', a:[['惹かれる','wa']]}
 ];
-var PLAY_ROUNDS = 8, rnd = Math.random, NOW = new Date().getFullYear();
-var post, used, round, cur, chosen, U, ans, qi, lastRes;
+var AGE_ROUNDS = 5, LIKE_ROUNDS = 2, rnd = Math.random, NOW = new Date().getFullYear();
+var post, used, round, phase, cur, chosen, U, ans, lastRes, TL;
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s-start','s-q','s-ask','s-res'].forEach(function(x){ $(x).style.display = x===id ? 'block' : 'none'; }); window.scrollTo(0,0); }
 function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
-function setBar(step){ var total = PLAY_ROUNDS + QS.length; [$('bar'),$('bar2')].forEach(function(b){ b.style.width = (step*100/total)+'%'; }); }
-function start(){ post = newPost(); used = {}; round = 0; chosen = []; U = CN.map(function(){return 0;}); ans = {}; qi = 0; track('asobi-start'); nextRound(); show('s-q'); }
+function setBar(step){ var total = AGE_ROUNDS + LIKE_ROUNDS + 1; [$('bar'),$('bar2')].forEach(function(b){ b.style.width = (step*100/total)+'%'; }); }
+function start(){
+  post = newPost(); used = {}; round = 0; phase = 1; chosen = []; U = CN.map(function(){return 0;}); ans = {};
+  ITEMS.forEach(function(it,k){ if(it[6]) used[k] = 1; });   // ①では流行の遊びだけを出す
+  TL = []; ITEMS.forEach(function(it,k){ if(it[6]) TL.push(k); }); TL.sort(function(){ return rnd()-0.5; });
+  track('asobi-start'); nextRound(); show('s-q');
+}
 function nextRound(){
-  var fads = [], tl = [];
-  ITEMS.forEach(function(it,k){ if(!used[k]) (it[6] ? tl : fads).push(k); });
-  var pickF = pickRound(post, ITEMS, used, 6, rnd).filter(function(k){ return !ITEMS[k][6]; }).slice(0,6);
-  tl.sort(function(){ return rnd()-0.5; });
-  cur = pickF.concat(tl.slice(0, 9 - pickF.length)).sort(function(){ return rnd()-0.5; });
+  var per;
+  if(phase === 1){
+    cur = pickRound(post, ITEMS, used, 9, rnd).sort(function(){ return rnd()-0.5; });
+    $('ph').innerHTML = '<b class="on">① 年代をしぼる</b><span>② 趣味をしぼる</span>';
+    $('qn').textContent = (round+1) + ' / ' + AGE_ROUNDS;
+    $('qtext').innerHTML = '子どものころ・学生時代に<b>遊んだ・ハマった・覚えている</b>ものを、ぜんぶ選んでください';
+    setBar(round);
+  } else {
+    per = Math.ceil(TL.length / LIKE_ROUNDS);
+    cur = TL.slice((round) * per, (round+1) * per);
+    $('ph').innerHTML = '<span>① 年代をしぼる ✓</span><b class="on">② 趣味をしぼる</b>';
+    $('qn').textContent = (round+1) + ' / ' + LIKE_ROUNDS;
+    $('qtext').innerHTML = '昔から好きなこと・いまでも<b>つい惹かれる</b>ものを、ぜんぶ選んでください';
+    setBar(AGE_ROUNDS + round);
+  }
   $('grid').innerHTML = cur.map(function(k){ return '<div class="it" data-k="'+k+'">'+ITEMS[k][0]+'</div>'; }).join('');
-  $('qn').textContent = 'あの頃の遊び ' + (round+1) + ' / ' + PLAY_ROUNDS;
-  setBar(round);
 }
 function nextPlay(){
   var on = {}; [].forEach.call($('grid').querySelectorAll('.it.on'), function(el){ on[+el.getAttribute('data-k')] = 1; });
-  cur.forEach(function(k){ used[k] = 1; var it = ITEMS[k];
-    if(!it[6]) post = update(post, it, !!on[k]);
-    if(on[k]){ chosen.push(k); it[5].forEach(function(v,i){ U[i] += v; }); } });
+  cur.forEach(function(k){ var it = ITEMS[k];
+    if(phase === 1){ used[k] = 1; post = update(post, it, !!on[k]); }
+    if(on[k]){ chosen.push(k); var w = phase === 1 ? 0.7 : 1; it[5].forEach(function(v,i){ U[i] += v*w; }); } });
   round++;
-  if(round >= PLAY_ROUNDS){ showAsk(); show('s-ask'); } else { nextRound(); window.scrollTo(0,0); }
+  if(phase === 1 && round >= AGE_ROUNDS){ phase = 2; round = 0; }
+  if(phase === 2 && round >= LIKE_ROUNDS){ showPanel(); show('s-ask'); return; }
+  nextRound(); window.scrollTo(0,0);
 }
-function showAsk(){
-  var q = QS[qi];
-  $('an').textContent = 'いまのあなた ' + (qi+1) + ' / ' + QS.length;
-  $('aq').textContent = q.q;
-  $('aa').innerHTML = q.a.map(function(a,i){ return '<button class="opt" data-i="'+i+'">'+a[0]+'</button>'; }).join('');
-  setBar(PLAY_ROUNDS + qi);
+function showPanel(){
+  $('aa').innerHTML = QS.map(function(q, qi){
+    return '<div class="prow"><span class="pk">'+q.q+'</span><div class="pbtns">' + q.a.map(function(a, i){ return '<button class="pb" data-q="'+qi+'" data-i="'+i+'">'+a[0]+'</button>'; }).join('') + '</div></div>';
+  }).join('');
+  setBar(AGE_ROUNDS + LIKE_ROUNDS);
 }
-function answer(i){ var q = QS[qi]; ans[q.k] = q.a[i][1]; qi++; if(qi >= QS.length) result(); else showAsk(); }
+function readPanel(){
+  ans = {};
+  [].forEach.call($('aa').querySelectorAll('.pb.on'), function(b){ var q = QS[+b.getAttribute('data-q')]; ans[q.k] = q.a[+b.getAttribute('data-i')][1]; });
+}
 function inR(v, r){ return r === null || r === undefined || (Array.isArray(r) ? r.indexOf(v) >= 0 : true); }
 function scoreAll(){
   var u = U.slice(), ci = function(n){ return CN.indexOf(n); };
@@ -237,7 +263,7 @@ function scoreAll(){
     if(ans.calm==='calm' && (hv[ci('躍動')] >= 3 || kz[2] <= -1)) fit -= 0.5;
     if(ans.calm==='move' && hv[ci('躍動')] === 0) fit -= 0.6;
     if(typeof ans.gain === 'number' && h[7] === ans.gain) fit += 0.3;
-    fit += inR(h[9], ans.curve) ? 0.15 : -0.25;
+    if(ans.curve) fit += inR(h[9], ans.curve) ? 0.15 : -0.25;
     if(ans.show==='show') fit += 0.06*kz[5]; if(ans.show==='self' && kz[5] > 0) fit -= 0.1*kz[5];
     if(ans.cult==='wa' && h[10] === 0) fit += 0.35;
     return { j: j, s: cos + 0.5*fit, cos: cos };
@@ -254,7 +280,8 @@ function pick3(list){
   return [['王道','いちばん始めやすい',pa],['意外','意外なところで',pi],['ニッチ','そんな趣味あるの？',pn || list[3]]];
 }
 function result(){
-  setBar(PLAY_ROUNDS + QS.length);
+  readPanel();
+  setBar(AGE_ROUNDS + LIKE_ROUNDS + 1);
   var s = summary(post), age = NOW - s.year;
   var tops = U.map(function(v,i){ return [v,i]; }).sort(function(a,b){ return b[0]-a[0]; });
   var typ = tops[0][0] ? TYPE[CN[tops[0][1]]] : '自由に楽しむオールラウンダー';
@@ -318,31 +345,42 @@ function drawShare(){
   ctx.fillStyle = '#f3c27a'; ctx.font = 'bold 26px '+F; ctx.fillText('シュミネーター  doushimasho.github.io/shuminator', 60, 1160);
   $('shareimg').src = c.toDataURL('image/png');
 }
-function shareText(){ var R = lastRes; return '遊び歴診断の結果、私は「' + R.typ + '」。合う趣味は ' + R.picks.map(function(p){ return p[1]; }).join('／') + ($('withage').checked ? '。年齢は' + R.age + '歳くらいと当てられた' : '') + ' #遊び歴診断 #シュミネーター'; }
-function doShare(){
+function shareText(){ var R = lastRes; return '遊び歴診断の結果、私は「' + R.typ + '」。合う趣味は ' + R.picks.map(function(p){ return p[1]; }).join('／') + ($('withage').checked ? '。年齢は' + R.age + '歳くらいと当てられた' : '') + '\n#遊び歴診断 #シュミネーター'; }
+/* Xの投稿画面を直接開く（文・URL入り）。タップと同時に開くので、ポップアップ扱いで止められない */
+function doShareX(){
   track('asobi-share');
-  var url = SITE + '/asobireki.html', text = shareText();
+  var url = SITE + '/asobireki.html?p=435';
+  var w = window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText()) + '&url=' + encodeURIComponent(url), '_blank');
+  if(!w) location.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText()) + '&url=' + encodeURIComponent(url);
+}
+/* 画像の保存（スマホは共有メニュー→「画像を保存」、パソコンはダウンロード） */
+function saveImg(){
+  track('asobi-saveimg');
   $('cv').toBlob(function(blob){
     var file = new File([blob], 'asobireki.png', { type: 'image/png' });
-    if(navigator.canShare && navigator.canShare({ files: [file] })){
-      navigator.share({ files: [file], text: text + ' ' + url }).catch(function(){});
+    if(navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)){
+      navigator.share({ files: [file] }).catch(function(){});
     } else {
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'asobireki.png'; document.body.appendChild(a); a.click(); a.remove();
-      window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank');
-      $('sharemsg').textContent = '結果の画像を保存しました。開いたXの投稿画面で、画像を添付して投稿してください。';
     }
   }, 'image/png');
 }
 $('grid').addEventListener('click', function(e){ var t = e.target.closest('.it'); if(t) t.classList.toggle('on'); });
 $('next').addEventListener('click', nextPlay);
-$('aa').addEventListener('click', function(e){ var b = e.target.closest('.opt'); if(b) answer(+b.getAttribute('data-i')); });
+$('aa').addEventListener('click', function(e){
+  var b = e.target.closest('.pb'); if(!b) return;
+  var was = b.classList.contains('on');
+  [].forEach.call($('aa').querySelectorAll('.pb[data-q="'+b.getAttribute('data-q')+'"]'), function(x){ x.classList.remove('on'); });
+  if(!was) b.classList.add('on');
+});
+$('go').addEventListener('click', result);
 $('fb').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b || $('fb').getAttribute('data-done')) return;
   b.classList.add('on'); $('fb').setAttribute('data-done','1'); track('asobi-' + b.getAttribute('data-v')); $('fbmsg').textContent = 'ありがとうございます。当たり方を見ながら、問題を良くしていきます。'; });
 $('withage').addEventListener('change', drawShare);
-$('share').addEventListener('click', doShare);
+$('share').addEventListener('click', doShareX);
+$('saveimg').addEventListener('click', saveImg);
 $('start').addEventListener('click', start);
 $('again').addEventListener('click', start);
-
 </script>
 </body>
 </html>
