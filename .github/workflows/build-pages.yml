@@ -7,6 +7,7 @@
 #       生成して自動コミットする。
 #
 # ★ 2026-12 追加：変更したページを IndexNow で Bing 等に通知（indexnow.js）。
+# ★ 2026-12-11 追加：定年後向けの趣味ページ（teinengo-hobby/）を git add に。
 # ★ 2026-12-11 追加：英語版を全1060種に（hobbies_en_lite.js）、英語の簡易診断（en_quiz.html → en/quiz.html）を監視対象に。
 # ★ 2026-12-10 追加：定年後の趣味・生きがい診断（teinengo_master.js を監視、teinengo_data.js を git add）。
 # ★ 2026-12-09 追加：遊び歴診断のデータ（asobi_data.js）を git add に追加。
@@ -51,7 +52,7 @@ jobs:
         run: |
           git config user.name "shuminator-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A hobby next bored en
+          git add -A hobby next bored en teinengo-hobby
           git add *.html llms.txt sitemap.xml asobi_data.js teinengo_data.js
           if git diff --cached --quiet; then
             echo "変更なし"
