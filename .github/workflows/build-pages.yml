@@ -7,6 +7,7 @@
 #       生成して自動コミットする。
 #
 # ★ 2026-12 追加：変更したページを IndexNow で Bing 等に通知（indexnow.js）。
+# ★ 2026-12-11 追加：英語版を全1060種に（hobbies_en_lite.js）、英語の簡易診断（en_quiz.html → en/quiz.html）を監視対象に。
 # ★ 2026-12-10 追加：定年後の趣味・生きがい診断（teinengo_master.js を監視、teinengo_data.js を git add）。
 # ★ 2026-12-09 追加：遊び歴診断のデータ（asobi_data.js）を git add に追加。
 # ★ 2026-12 追加：英語版 Hobbinator（en/）を git add と監視対象に追加。
@@ -25,6 +26,8 @@ on:
       - "hobbies_en.js"
       - "links.js"
       - "teinengo_master.js"
+      - "hobbies_en_lite.js"
+      - "en_quiz.html"
   workflow_dispatch:        # 手動実行ボタン
 
 permissions:

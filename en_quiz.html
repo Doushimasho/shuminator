@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--TPL--><meta name="robots" content="noindex"><!--/TPL-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What hobby should I try? 1-minute hobby quiz｜Hobbinator</title>
+<meta name="description" content="Tap what you have always loved, set your preferences, and get three hobbies that fit you: a classic, a surprise and a niche pick from over 1,000 hobbies. Free, no sign-up.">
+<link rel="canonical" href="__EN_SITE__/quiz.html">
+<link rel="alternate" hreflang="en" href="__EN_SITE__/quiz.html">
+<link rel="alternate" hreflang="ja" href="__SITE__/asobireki.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What hobby should I try? Take the 1-minute hobby quiz">
+<meta property="og:description" content="Three hobbies that fit you, picked from over 1,000. Free, no sign-up.">
+<meta property="og:image" content="__SITE__/ogp.png?v=3">
+<meta property="og:url" content="__EN_SITE__/quiz.html">
+<meta property="og:site_name" content="Hobbinator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="__SITE__/favicon-32.png">
+<script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--card:#faf3e6;--ink:#37302a;--sub:#7a6f66;--main:#7a4a86;--pink:#b9557d;--acc:#e8641c}
+*{box-sizing:border-box}html{background:#1c1638}
+body{margin:0;background:#241a45 linear-gradient(180deg,#2b1f52,#1c1638) no-repeat;min-height:100vh;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.brand{display:inline-block;color:#f3c27a;font-weight:800;text-decoration:none;font-size:18px;margin:4px 0}
+.card{background:var(--card);border-radius:18px;padding:20px 18px;margin:12px 0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+h1{font-size:24px;color:var(--main);margin:4px 0 6px;line-height:1.3}
+.lead{font-size:15px;color:#4c443c;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.chips span{font-size:12px;background:#efe4f3;color:var(--main);border-radius:999px;padding:3px 10px;font-weight:700}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.go{background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff}
+.sub{background:#fff;border:1px solid #e5d9bd;color:#5b4a3d;margin-top:8px;font-size:14px;padding:11px}
+.top{font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:700}
+.bar{height:8px;background:#e8dfcc;border-radius:99px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b9557d,#e8641c);width:0;transition:width .3s}
+.q{font-size:15px;font-weight:700;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.it{border:2px solid #e5d9bd;background:#fff;border-radius:12px;padding:10px 6px;min-height:72px;font-size:13px;line-height:1.3;font-weight:700;color:#4c443c;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;user-select:none}
+.it.on{border-color:var(--acc);background:#fff1e3;color:#b4480f}
+.aq{font-size:19px;font-weight:800;color:var(--main);margin:4px 0 6px}
+.backbtn{border:none;background:none;color:#7a6f66;font-size:13.5px;font-weight:700;padding:2px 0 8px;cursor:pointer}
+.prow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #e5d9bd}.pk{min-width:70px;font-size:13px;font-weight:700;color:var(--main)}
+.pbtns{display:flex;flex-wrap:wrap;gap:6px;flex:1}.pb{border:2px solid #e5d9bd;background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;color:#4c443c;cursor:pointer}
+.pb.on{border-color:var(--acc);background:#fff1e3;color:#b4480f}
+.type{font-size:26px;font-weight:800;color:var(--main);margin:2px 0;line-height:1.3}.typesub{font-size:14px;color:var(--sub);margin:0}
+h2{font-size:17px;color:var(--main);margin:0 0 8px;border-left:5px solid #f0b64e;padding-left:8px}
+.hob{display:block;background:#fff;border:1px solid #e5d9bd;border-radius:12px;padding:10px 12px;margin:8px 0;text-decoration:none;color:var(--ink)}
+.hob b{display:block;color:var(--main);font-size:18px;margin-top:2px}.hob small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.tag{display:inline-block;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 10px;margin-right:6px}.t0{background:#2f855a}.t1{background:#c05621}.t2{background:#6b46c1}.tagsub{font-size:12px;color:var(--sub)}
+.why{display:block;font-size:12.5px;color:#b4480f;margin-top:4px}
+.x{background:#111;color:#fff}
+.note{font-size:12px;color:var(--sub);margin:6px 0 0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8px}.more a{background:#fff;border:1px solid #e5d9bd;border-radius:10px;padding:9px 10px;font-size:13.5px;font-weight:700;color:var(--main);text-decoration:none}
+footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer a{color:#f3c9dc}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="__EN_SITE__/">Hobbinator</a>
+<div class="card" id="s-start">
+  <h1>What hobby should I try?<br><span style="font-size:17px">The 1-minute hobby quiz</span></h1>
+  <p class="lead">Tap the things you have <b>always loved</b>, set a few preferences in one go, and get <b>three hobbies that fit you</b>: a classic, a surprise and a niche pick, chosen from over 1,000 hobbies collected in Japan.</p>
+  <div class="chips"><span>About 1 minute</span><span>Free, no sign-up</span><span>Nothing is saved</span></div>
+  <button class="btn go" id="start">Start the quiz</button>
+</div>
+<div class="card" id="s-q" style="display:none">
+  <button class="backbtn" id="back">← Back</button>
+  <div class="top" id="qn"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="q">Tap everything you have always loved, as a kid or now<br><span style="font-weight:400;font-size:12.5px;color:#7a6f66">None of these? Just press Next.</span></p>
+  <div class="grid" id="grid"></div>
+  <button class="btn go" id="next" style="margin-top:12px">Next</button>
+</div>
+<div class="card" id="s-ask" style="display:none">
+  <button class="backbtn" id="back2">← Back</button>
+  <div class="top">Step 3 of 3</div>
+  <div class="bar"><i id="bar2"></i></div>
+  <p class="aq">Your preferences, all at once</p>
+  <p class="note" style="margin:0 0 8px">Tap only what applies. Skip any row you don't mind either way (tap again to undo).</p>
+  <div id="aa"></div>
+  <button class="btn go" id="go" style="margin-top:14px">Show my hobbies</button>
+</div>
+<div id="s-res" style="display:none">
+  <div class="card">
+    <p style="margin:0;font-size:13px;color:#7a6f66">You are…</p>
+    <p class="type" id="r-type"></p>
+    <p class="typesub" id="r-sub"></p>
+  </div>
+  <div class="card">
+    <h2>Three hobbies that fit you</h2>
+    <div id="r-hob"></div>
+    <button class="btn x" id="share" style="margin-top:12px">Post on X</button>
+    <button class="btn sub" id="copy">Copy link to share</button>
+    <p class="note" id="sharemsg"></p>
+  </div>
+  <div class="card">
+    <h2>Keep exploring</h2>
+    <div class="more" id="more"></div>
+    <button class="btn sub" id="again" style="margin-top:12px">Take the quiz again</button>
+  </div>
+</div>
+<footer>Hobbinator is the English edition of <a href="__SITE__/">Shuminator</a>, a hobby encyclopedia from Japan.<br>Supervised by Doushima Sho, nationally certified career consultant in Japan</footer>
+</div>
+<script src="../asobi_data.js"></script>
+<script src="en_data.js"></script>
+<script>
+var EN_SITE = "__EN_SITE__";
+var TL = __TL__;
+var MORE = __MORE__;
+var CN = AH_CORES;
+var CORE_EN = {'上達':'getting better','攻略':'strategy','達成':'achievement','競う':'competition','組む':'building','表現':'self-expression','模倣':'recreating','発見':'discovery','深掘':'deep diving','繋がる':'connection','披露':'sharing','育てる':'nurturing','推す':'fandom','収集':'collecting','愛でる':'adoring','記録':'keeping records','高揚':'thrill','静穏':'calm','躍動':'movement','物語':'stories'};
+var TYPE = {'上達':'The Steady Master','攻略':'The Strategist','達成':'The Finisher','競う':'The Competitor','組む':'The Maker','表現':'The Creator','模倣':'The Re-creator','発見':'The Explorer','深掘':'The Researcher','繋がる':'The Connector','披露':'The Performer','育てる':'The Nurturer','推す':'The Superfan','収集':'The Collector','愛でる':'The Admirer','記録':'The Archivist','高揚':'The Thrill Seeker','静穏':'The Calm Absorber','躍動':'The Mover','物語':'The Story Lover'};
+var QS = [
+ {k:'io', q:'With', a:[['Alone','solo'],['With others','io']]},
+ {k:'out', q:'Where', a:[['At home',[0,1,2]],['Outdoors',[2,3,4]]]},
+ {k:'calm', q:'Body', a:[['Calm and still','calm'],['On the move','move']]},
+ {k:'span', q:'Time', a:[['A little on weeknights',[0,1,4]],['Big blocks on weekends',[1,2,3]]]},
+ {k:'cost', q:'Budget', a:[['Almost free',0],['Under $50',1],['Around $100',2],['More is fine',4]]},
+ {k:'curve', q:'Progress', a:[['Fun from day one',[0,1]],['Some practice',[1,2,3]],['Real mastery',[3,4]]]},
+ {k:'gain', q:'To keep', a:[['Things I made',4],['Skills',2],['A fitter body',1],['A collection',3],['Memories',0]]},
+ {k:'show', q:'Results', a:[['Show others','show'],['Just for me','self']]},
+ {k:'cult', q:'Japan', a:[['Drawn to Japanese culture','wa']]}
+];
+var ROUNDS = 2, rnd = Math.random, round, cur, chosen, U, ans, order, lastRes, hist = [];
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
+function show(id){ ['s-start','s-q','s-ask','s-res'].forEach(function(x){ $(x).style.display = x===id ? 'block' : 'none'; }); window.scrollTo(0,0); }
+function setBar(step){ [$('bar'),$('bar2')].forEach(function(b){ b.style.width = (step*100/(ROUNDS+1))+'%'; }); }
+function start(){ round = 0; chosen = []; ans = {}; hist = []; U = CN.map(function(){ return 0; }); order = TL.map(function(_,k){ return k; }).sort(function(){ return rnd()-0.5; }); track('en-quiz-start'); nextRound(); show('s-q'); }
+function nextRound(sel){
+  sel = sel || [];
+  var per = Math.ceil(order.length / ROUNDS); cur = order.slice(round*per, (round+1)*per);
+  $('grid').innerHTML = cur.map(function(k){ return '<div class="it'+(sel.indexOf(k)>=0?' on':'')+'" data-k="'+k+'">'+esc(TL[k][0])+'</div>'; }).join('');
+  $('qn').textContent = 'Step ' + (round+1) + ' of 3'; setBar(round);
+}
+function back(){
+  var h = hist.pop(); if(!h){ show('s-start'); return; }
+  round = h.round; chosen = h.chosen; U = h.U; nextRound(h.sel); show('s-q');
+}
+function nextPlay(){
+  var sel = []; [].forEach.call($('grid').querySelectorAll('.it.on'), function(el){ sel.push(+el.getAttribute('data-k')); });
+  hist.push({ round: round, chosen: chosen.slice(), U: U.slice(), sel: sel });
+  [].forEach.call($('grid').querySelectorAll('.it.on'), function(el){ var k = +el.getAttribute('data-k'); chosen.push(k); TL[k][1].forEach(function(v,i){ U[i] += v; }); });
+  round++;
+  if(round >= ROUNDS){ showPanel(); show('s-ask'); } else { nextRound(); window.scrollTo(0,0); }
+}
+function showPanel(){
+  $('aa').innerHTML = QS.map(function(q, qi){ return '<div class="prow"><span class="pk">'+q.q+'</span><div class="pbtns">' + q.a.map(function(a, i){ return '<button class="pb" data-q="'+qi+'" data-i="'+i+'">'+a[0]+'</button>'; }).join('') + '</div></div>'; }).join('');
+  setBar(ROUNDS);
+}
+function readPanel(){ ans = {}; [].forEach.call($('aa').querySelectorAll('.pb.on'), function(b){ var q = QS[+b.getAttribute('data-q')]; ans[q.k] = q.a[+b.getAttribute('data-i')][1]; }); }
+function inR(v, r){ return r === null || r === undefined || (Array.isArray(r) ? r.indexOf(v) >= 0 : true); }
+function scoreAll(){
+  var u = U.slice(), ci = function(n){ return CN.indexOf(n); };
+  if(ans.show==='show') u[ci('披露')] += 2;
+  if(ans.calm==='calm') u[ci('静穏')] += 3; if(ans.calm==='move') u[ci('躍動')] += 4;
+  if(ans.io==='io') u[ci('繋がる')] += 3;
+  if(ans.gain===4) u[ci('組む')] += 2; if(ans.gain===2) u[ci('上達')] += 2; if(ans.gain===3){ u[ci('収集')] += 1; u[ci('記録')] += 1; } if(ans.gain===1) u[ci('躍動')] += 2; if(ans.gain===0) u[ci('発見')] += 2;
+  if(u.every(function(x){ return !x; })) u = u.map(function(){ return 1; });
+  var un = Math.sqrt(u.reduce(function(s,x){ return s+x*x; },0));
+  return AH.map(function(h, j){
+    var hv = h[2].split('').map(Number), hn = Math.sqrt(hv.reduce(function(s,x){ return s+x*x; },0)) || 1;
+    var cos = hv.reduce(function(s,x,i){ return s + x*u[i]; },0) / (hn*un);
+    var kz = h[3], fit = 0;
+    if(!inR(h[8], ans.span)) fit -= 0.6;
+    if(typeof ans.cost === 'number' && h[5] > ans.cost) fit -= 0.45*(h[5]-ans.cost);
+    if(!inR(h[4], ans.out)) fit -= 0.7;
+    if(ans.io==='solo' && kz[1] < 0) fit -= 0.5;
+    if(ans.io==='io'){ fit += 0.12*kz[0]; if(kz[0] <= -1) fit -= 0.4; }
+    if(ans.calm==='calm' && (hv[ci('躍動')] >= 3 || kz[2] <= -1)) fit -= 0.5;
+    if(ans.calm==='move' && hv[ci('躍動')] === 0) fit -= 0.6;
+    if(typeof ans.gain === 'number' && h[7] === ans.gain) fit += 0.3;
+    if(ans.curve) fit += inR(h[9], ans.curve) ? 0.15 : -0.25;
+    if(ans.show==='show') fit += 0.06*kz[5]; if(ans.show==='self' && kz[5] > 0) fit -= 0.1*kz[5];
+    if(ans.cult==='wa' && h[10] === 0) fit += 0.35;
+    var jf = EN_H[j] ? EN_H[j][2] : 1;
+    if(jf === 1) fit -= 1.2;   /* things you can only do in Japan */
+    if(jf === 2) fit += ans.cult==='wa' ? 0.2 : -0.5;   /* Japanese culture: only if you like it */
+    return { j: j, s: cos + 0.5*fit };
+  }).sort(function(a,b){ return b.s - a.s; });
+}
+function pick3(list){
+  var top30 = list.slice(0,30), cnt = {};
+  top30.forEach(function(x){ var d = AH[x.j][1]; cnt[d] = (cnt[d]||0) + 1; });
+  var usual = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; }).slice(0,3);
+  var pa = list.filter(function(x){ return AH[x.j][6] >= 2; })[0] || list[0];
+  var pn = list.filter(function(x){ return AH[x.j][6] === 0 && AH[x.j][1] !== AH[pa.j][1] && x.j !== pa.j; })[0];
+  var pi = list.slice(0,80).filter(function(x){ var d = AH[x.j][1]; return x.j !== pa.j && (!pn || x.j !== pn.j) && d !== AH[pa.j][1] && (!pn || d !== AH[pn.j][1]) && usual.indexOf(d) < 0; })[0]
+        || list.filter(function(x){ return x.j !== pa.j && (!pn || x.j !== pn.j) && AH[x.j][1] !== AH[pa.j][1]; })[0];
+  return [['Classic','easiest to start',pa],['Surprise','from an unexpected angle',pi],['Niche','did you know this existed?',pn || list[3]]];
+}
+function result(){
+  readPanel(); setBar(ROUNDS+1);
+  var tops = U.map(function(v,i){ return [v,i]; }).sort(function(a,b){ return b[0]-a[0]; });
+  var typ = tops[0][0] ? TYPE[CN[tops[0][1]]] : 'The All-Rounder';
+  var sub = tops[0][0] ? 'You light up with ' + CORE_EN[CN[tops[0][1]]] + (tops[1][0] ? ' and ' + CORE_EN[CN[tops[1][1]]] : '') + '.' : 'You enjoy a bit of everything.';
+  var picks = pick3(scoreAll());
+  lastRes = { typ: typ, picks: picks.map(function(p){ return EN_H[p[2].j][0]; }) };
+  $('r-type').textContent = typ; $('r-sub').textContent = sub;
+  var hv = function(j){ return AH[j][2].split('').map(Number); };
+  $('r-hob').innerHTML = picks.map(function(p, k){
+    var j = p[2].j, why = CN.map(function(c,i){ return [hv(j)[i]*U[i], c]; }).sort(function(a,b){ return b[0]-a[0]; }).filter(function(x){ return x[0] > 0; }).slice(0,2).map(function(x){ return CORE_EN[x[1]]; }).join(' and ');
+    return '<a class="hob" href="'+EN_SITE+'/hobby/'+(j+1)+'.html?p=eq"><span class="tag t'+k+'">'+p[0]+'</span><span class="tagsub">'+p[1]+'</span><b>'+esc(EN_H[j][0])+'</b><small>'+esc(EN_H[j][1])+'</small>'+(why?'<span class="why">Uses your love of '+why+'</span>':'')+'</a>';
+  }).join('');
+  $('more').innerHTML = MORE.map(function(m){ return '<a href="'+EN_SITE+'/'+m[0]+'?p=eq">'+esc(m[1])+'</a>'; }).join('');
+  track('en-quiz-result'); show('s-res');
+}
+function shareText(){ return 'I took the 1-minute hobby quiz and got "' + lastRes.typ + '". My hobbies: ' + lastRes.picks.join(' / ') + ' #HobbyQuiz'; }
+$('share').addEventListener('click', function(){
+  track('en-quiz-share');
+  var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText()) + '&url=' + encodeURIComponent(EN_SITE + '/quiz.html?p=ex');
+  var w = window.open(u, '_blank'); if(!w) location.href = u;
+});
+$('copy').addEventListener('click', function(){
+  track('en-quiz-copy');
+  var t = shareText() + ' ' + EN_SITE + '/quiz.html';
+  try{ navigator.clipboard.writeText(t).then(function(){ $('sharemsg').textContent = 'Copied. Paste it anywhere.'; }); }catch(e){ $('sharemsg').textContent = t; }
+});
+$('grid').addEventListener('click', function(e){ var t = e.target.closest('.it'); if(t) t.classList.toggle('on'); });
+$('next').addEventListener('click', nextPlay);
+$('aa').addEventListener('click', function(e){
+  var b = e.target.closest('.pb'); if(!b) return; var was = b.classList.contains('on');
+  [].forEach.call($('aa').querySelectorAll('.pb[data-q="'+b.getAttribute('data-q')+'"]'), function(x){ x.classList.remove('on'); });
+  if(!was) b.classList.add('on');
+});
+$('go').addEventListener('click', result);
+$('back').addEventListener('click', back);
+$('back2').addEventListener('click', back);
+$('start').addEventListener('click', start);
+$('again').addEventListener('click', start);
+if(/[?&]start=1/.test(location.search)) start();
+</script>
+</body>
+</html>

@@ -55,6 +55,7 @@ h1{font-size:22px;color:var(--main);margin:4px 0 6px;line-height:1.4}
 #shareimg{width:100%;border-radius:12px;display:block;margin:6px 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 label.chk{font-size:13px;color:#4c443c;display:flex;gap:6px;align-items:center;margin:0 0 8px}
 .ph{display:flex;gap:6px;margin:0 0 8px;font-size:12.5px}.ph span,.ph b{flex:1;text-align:center;border-radius:999px;padding:4px 6px;background:#efe7d6;color:#8a7d72;font-weight:700}.ph b.on{background:#7a4a86;color:#fff}
+.backbtn{border:none;background:none;color:#7a6f66;font-size:13.5px;font-weight:700;padding:2px 0 8px;cursor:pointer}
 .prow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #e5d9bd}.pk{min-width:64px;font-size:13px;font-weight:700;color:var(--main)}
 .pbtns{display:flex;flex-wrap:wrap;gap:6px;flex:1}.pb{border:2px solid #e5d9bd;background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;color:#4c443c;cursor:pointer}
 .pb.on{border-color:var(--acc);background:#fff1e3;color:#b4480f}
@@ -74,6 +75,7 @@ footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer 
 </div>
 
 <div class="card" id="s-q" style="display:none">
+  <button class="backbtn" id="back">← 戻る</button>
   <div class="ph" id="ph"></div>
   <div class="top" id="qn"></div>
   <div class="bar"><i id="bar"></i></div>
@@ -83,6 +85,7 @@ footer{text-align:center;font-size:12px;color:#cfc4e6;margin:18px 0 30px}footer 
 </div>
 
 <div class="card" id="s-ask" style="display:none">
+  <button class="backbtn" id="back2">← 戻る</button>
   <div class="ph"><span>① 年代をしぼる ✓</span><b class="on">② 趣味をしぼる</b></div>
   <div class="bar"><i id="bar2"></i></div>
   <p class="aq">いまの好みを、まとめてタップ</p>
@@ -193,37 +196,46 @@ var QS = [
  {k:'cult', q:'和のもの', a:[['惹かれる','wa']]}
 ];
 var AGE_ROUNDS = 5, LIKE_ROUNDS = 2, rnd = Math.random, NOW = new Date().getFullYear();
-var post, used, round, phase, cur, chosen, U, ans, lastRes, TL;
+var post, used, round, phase, cur, chosen, U, ans, lastRes, TL, hist = [];
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s-start','s-q','s-ask','s-res'].forEach(function(x){ $(x).style.display = x===id ? 'block' : 'none'; }); window.scrollTo(0,0); }
 function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
 function setBar(step){ var total = AGE_ROUNDS + LIKE_ROUNDS + 1; [$('bar'),$('bar2')].forEach(function(b){ b.style.width = (step*100/total)+'%'; }); }
 function start(){
-  post = newPost(); used = {}; round = 0; phase = 1; chosen = []; U = CN.map(function(){return 0;}); ans = {};
+  post = newPost(); used = {}; round = 0; phase = 1; chosen = []; U = CN.map(function(){return 0;}); ans = {}; hist = [];
   ITEMS.forEach(function(it,k){ if(it[6]) used[k] = 1; });   // ①では流行の遊びだけを出す
   TL = []; ITEMS.forEach(function(it,k){ if(it[6]) TL.push(k); }); TL.sort(function(){ return rnd()-0.5; });
   track('asobi-start'); nextRound(); show('s-q');
 }
 function nextRound(){
-  var per;
+  if(phase === 1) cur = pickRound(post, ITEMS, used, 9, rnd).sort(function(){ return rnd()-0.5; });
+  else { var per = Math.ceil(TL.length / LIKE_ROUNDS); cur = TL.slice(round * per, (round+1) * per); }
+  render([]);
+}
+function render(sel){
   if(phase === 1){
-    cur = pickRound(post, ITEMS, used, 9, rnd).sort(function(){ return rnd()-0.5; });
     $('ph').innerHTML = '<b class="on">① 年代をしぼる</b><span>② 趣味をしぼる</span>';
     $('qn').textContent = (round+1) + ' / ' + AGE_ROUNDS;
     $('qtext').innerHTML = '子どものころ・学生時代に<b>遊んだ・ハマった・覚えている</b>ものを、ぜんぶ選んでください';
     setBar(round);
   } else {
-    per = Math.ceil(TL.length / LIKE_ROUNDS);
-    cur = TL.slice((round) * per, (round+1) * per);
     $('ph').innerHTML = '<span>① 年代をしぼる ✓</span><b class="on">② 趣味をしぼる</b>';
     $('qn').textContent = (round+1) + ' / ' + LIKE_ROUNDS;
     $('qtext').innerHTML = '昔から好きなこと・いまでも<b>つい惹かれる</b>ものを、ぜんぶ選んでください';
     setBar(AGE_ROUNDS + round);
   }
-  $('grid').innerHTML = cur.map(function(k){ return '<div class="it" data-k="'+k+'">'+ITEMS[k][0]+'</div>'; }).join('');
+  $('grid').innerHTML = cur.map(function(k){ return '<div class="it'+(sel.indexOf(k)>=0?' on':'')+'" data-k="'+k+'">'+ITEMS[k][0]+'</div>'; }).join('');
+}
+/* 戻る：1つ前の画面の状態（選んだものも含めて）に戻す */
+function back(){
+  var h = hist.pop();
+  if(!h){ show('s-start'); return; }
+  post = h.post; used = h.used; round = h.round; phase = h.phase; chosen = h.chosen; U = h.U; cur = h.cur;
+  render(h.sel); show('s-q');
 }
 function nextPlay(){
   var on = {}; [].forEach.call($('grid').querySelectorAll('.it.on'), function(el){ on[+el.getAttribute('data-k')] = 1; });
+  hist.push({ post: post.slice(), used: JSON.parse(JSON.stringify(used)), round: round, phase: phase, chosen: chosen.slice(), U: U.slice(), cur: cur.slice(), sel: Object.keys(on).map(Number) });
   cur.forEach(function(k){ var it = ITEMS[k];
     if(phase === 1){ used[k] = 1; post = update(post, it, !!on[k]); }
     if(on[k]){ chosen.push(k); var w = phase === 1 ? 0.7 : 1; it[5].forEach(function(v,i){ U[i] += v*w; }); } });
@@ -374,6 +386,8 @@ $('aa').addEventListener('click', function(e){
   if(!was) b.classList.add('on');
 });
 $('go').addEventListener('click', result);
+$('back').addEventListener('click', back);
+$('back2').addEventListener('click', back);
 $('fb').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b || $('fb').getAttribute('data-done')) return;
   b.classList.add('on'); $('fb').setAttribute('data-done','1'); track('asobi-' + b.getAttribute('data-v')); $('fbmsg').textContent = 'ありがとうございます。当たり方を見ながら、問題を良くしていきます。'; });
 $('withage').addEventListener('change', drawShare);
