@@ -19,7 +19,7 @@ const AMAZON_TAG = 'doushimasho44-22';
 // 空欄のままなら、そのお店のボタンは表示されません(アップロードしても壊れません)。
 const SHOP_LINKS = {
   rakuten: '',   // 例: https://af.moshimo.com/af/c/click?a_id=…&p_id=54&pc_id=54&pl_id=…&url=…
-  yahoo:   '',   // 例: https://af.moshimo.com/af/c/click?a_id=…&p_id=1225&pc_id=…&pl_id=…&url=…
+  yahoo:   'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772561&vc_url=https%3A%2F%2Fshopping.yahoo.co.jp%2F',   // バリューコマース Yahoo!ショッピング（2%・MyLink）
 };
 
 // ---------- データ読み込み ----------
@@ -2379,9 +2379,73 @@ function pickTeinengo(cfg) {
   });
   return out;
 }
+// 定年後のまとめページ：50〜60代向けに、白く明るい・大きな文字・ボタンで迷わない作り（診断ページと同じ見た目）
+const SENIOR_DAI_EM = {'自然':'🌿','体を動かす':'🚶','暮らし':'🏡','旅・まち':'🗺️','アート・美':'🎨','食':'🍳','言葉・物語':'📖','観る':'🎭','ものづくり':'🧶','盤上・卓上':'♟️','音楽':'🎵','テック':'💻','ゲーム':'🎲','知・学び':'📚','整える':'🍵','乗り物':'🚃','装う':'👘','舞台・演芸':'🎤','人・まち・貢献':'🤝','ふしぎ':'🔮'};
+const SENIOR_LISTS = [['🌸','定年後におすすめの趣味','senior-hobbies'],['🌱','50代から始める趣味','fifties-hobbies'],['👥','仲間ができる趣味','teinengo-nakama-hobbies'],['🙌','人の役に立てる趣味','teinengo-yakuwari-hobbies'],['👫','夫婦で楽しむ趣味','fufu-teinengo-hobbies'],['🪙','お金をかけない趣味','okane-kakenai-teinengo-hobbies'],['🪑','膝や腰にやさしい趣味','karada-futan-sukunai-hobbies'],['💼','仕事一筋だった人の趣味','shigoto-hitosuji-hobbies'],['⏰','再雇用で忙しい人の趣味','saikoyo-isogashii-hobbies']];
+let SENIOR_CSS = '';
+try { const t = fs.readFileSync('teinengo.html', 'utf8'); SENIOR_CSS = t.slice(t.indexOf('<style>') + 7, t.indexOf('</style>')); } catch (e) {}
+function seniorBtn(cls, em, href, label, sub, ev, aff) {
+  return `<a class="abtn ${cls}" href="${esc(href)}" target="_blank" rel="noopener${aff ? ' nofollow sponsored' : ''}" data-goatcounter-click="${ev}"><span class="em">${em}</span><span>${label}${sub ? `<small>${esc(sub)}</small>` : ''}</span></a>`;
+}
+function seniorListPage(cfg, items) {
+  const url = `${SITE}/${cfg.slug}.html`, p = cfg.p || 440;
+  const cta = (k) => `<a class="big go" href="${SITE}/teinengo.html?p=${p + k}" data-goatcounter-click="sl-cta-${k}" style="margin:6px 0">合う趣味を診断する<br><span style="font-size:17px;font-weight:700">質問に答えるだけ・約3分</span></a>`;
+  let s = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(cfg.title)}｜シュミネーター</title>
+<meta name="description" content="${esc(cfg.lead)} 始め方と、道具・教室の探し方まで、大きな文字でやさしくご紹介します。">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article"><meta property="og:title" content="${esc(cfg.title)}"><meta property="og:image" content="${SITE}/teinengo-ogp.png"><meta property="og:url" content="${url}">
+<link rel="icon" type="image/png" sizes="32x32" href="${SITE}/favicon-32.png">
+<script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>${SENIOR_CSS}
+.intro{font-size:18px;line-height:1.9}.num{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;font-size:15px;padding:0 12px;margin-bottom:6px}
+.now{background:var(--cream);border-radius:14px;padding:10px 14px;font-size:17.5px;margin:12px 0 4px}.now b{color:#8a5a2c}</style>
+</head>
+<body><div class="wrap">
+<a class="brand" href="${SITE}/">シュミネーター</a> ・ <a class="brand" href="${SITE}/teinengo.html?p=${p}">定年後の趣味診断</a>
+<div class="card"><h1><small>定年後の趣味</small>${esc(cfg.title.replace(/｜.*$/, '').replace(/^シニア・/, ''))}</h1>
+<p class="lead">${esc(cfg.lead)}</p>
+<details class="deep" style="margin-bottom:14px"><summary>選び方のコツを読む</summary><div class="intro">${cfg.intro}</div></details>
+${cta(0)}
+<p class="note">気になる趣味は「さっそく始めるなら」のボタンから、道具や教室をすぐに探せます。</p></div>`;
+  items.forEach((h, k) => {
+    const id = HOBBIES.indexOf(h) + 1, name = h[0].replace(/\(.*?\)|（.*?）/g, '');
+    const desc = String(h[5]).split('。')[0] + '。';
+    const st = tnStart(id);
+    let acts = '';
+    const ps = LINKS.partnerSteps ? LINKS.partnerSteps(id) : [];
+    ps.slice(0, 2).forEach(x => { acts += seniorBtn('a-try', '🏫', x.url, esc(x.what), x.name + '（' + x.area + '）', 'step-' + x.key, true); });
+    const vol = h[1] === '人・まち・貢献';
+    if (!ps.length || vol) acts += seniorBtn('a-try', '🔎', 'https://www.google.com/search?q=' + encodeURIComponent(vol ? name + ' ボランティア 募集 近く' : name + ' 教室 体験 初心者 近く'), vol ? '近くの募集を探す' : '近くの教室・体験を探す', 'Googleで検索します', 'sl-search', false);
+    const kit = LINKS.kitInfo ? LINKS.kitInfo(id) : null;
+    const noTool = ['人・まち・貢献', '観る', '旅・まち', '知・学び', 'ふしぎ'].includes(h[1]);
+    if (kit) acts += seniorBtn('a-amz', '🛒', kit.view, 'はじめての道具セットをAmazonで見る', kit.t, 'sl-amz-kit', true);
+    else if (!noTool && LINKS.kitMainTool) {
+      const t0 = LINKS.kitMainTool(h[6]); if (t0 && t0[0]) {
+        const q = t0[0].indexOf(name) >= 0 ? t0[0] : name + ' ' + t0[0];
+        acts += seniorBtn('a-amz', '🛒', amazon(q), `「${esc(t0[0])}」をAmazonで見る`, '最初にそろえるもの', 'sl-amz', true);
+      }
+    }
+    s += `\n<div class="hcard"><div class="hbody"><span class="num">${k + 1}</span><div class="hhead"><div class="hem">${SENIOR_DAI_EM[h[1]] || '🌼'}</div><div class="hname">${esc(h[0])}</div></div>`
+      + `<p class="hdesc">${esc(desc)}</p>` + (st ? `<p class="now"><b>🌱 まずはここから：</b>${esc(st[0])}</p>` : '')
+      + `<div class="acts"><h3>さっそく始めるなら</h3>${acts}<a class="abtn a-more" href="${SITE}/hobby/${id}.html?p=${p}">この趣味について、くわしく見る →</a></div></div></div>`;
+    if (k === 9) s += `\n<div class="card" style="text-align:center"><p style="margin:0 0 8px;font-weight:700">どれが自分に合うか迷ったら</p>${cta(1)}</div>`;
+  });
+  s += `\n<p class="adnote" style="text-align:center">※買い物・申し込みのボタンには紹介リンク（広告）を含みます。紹介の有無で掲載の順番は変えていません。</p>`;
+  s += `\n<div class="card">${cta(1)}</div>\n<div class="card"><h2>ほかの定年後の趣味も見る</h2><div class="tiles">`
+    + SENIOR_LISTS.filter(x => x[2] !== cfg.slug).map(x => `<a class="tile" href="${SITE}/${x[2]}.html"><span>${x[0]}</span>${x[1]}</a>`).join('') + `</div></div>`;
+  s += `\n<footer>監修：導師真ショウ（国家資格キャリアコンサルタント）<br><a href="${SITE}/">シュミネーター</a> ・ <a href="${SITE}/zukan.html">趣味図鑑（全1060種）</a></footer>\n</div></body></html>`;
+  return s;
+}
 [...COND_PAGES, ...SITU_PAGES].forEach(cfg => {
   const items = cfg.teinengo ? pickTeinengo(cfg) : HOBBIES.filter(cfg.filter).sort(cfg.sort).slice(0, cfg.n);
-  fs.writeFileSync(cfg.slug + '.html', listPage(cfg, items));
+  fs.writeFileSync(cfg.slug + '.html', cfg.teinengo && SENIOR_CSS ? seniorListPage(cfg, items) : listPage(cfg, items));
   listUrls.push(cfg.slug + '.html');
 });
 console.log('一覧ページ:', listUrls.length, '枚');

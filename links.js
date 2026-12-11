@@ -35,10 +35,17 @@ var PARTNER_LINKS = {
   eys: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1KK78Y+3H64+5YJRM',        // A8 EYS音楽教室
   sanctuary: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+201GZ6+3BTW+5YJRM',  // A8 サンクチュアリゴルフ（東京）
   rizapcook: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1U34XE+CW6+CKIAMA',  // A8 RIZAP COOK
+  cotta: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772558&vc_url=https%3A%2F%2Fwww.cotta.jp%2F',  // バリューコマース cotta（お菓子・パン作り）
+  tomiz: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772560&vc_url=https%3A%2F%2Ftomiz.com%2F',  // バリューコマース 富澤商店（製菓材料）
+  nova: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772566',  // バリューコマース 駅前留学NOVA 無料体験
+  klook: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772569&vc_url=https%3A%2F%2Fwww.klook.com%2Fen-US%2F',  // バリューコマース Klook（英語版で使う予定）
   naturum: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+20MWKY+374G+5Z6WY',    // A8 ナチュラム（釣り・アウトドア用品）
 };
 
 var PARTNERS = {
+  cotta: { name: 'cotta', what: 'お菓子・パン作りの道具と材料をそろえる', area: '通販', kind: 'goods' },
+  tomiz: { name: '富澤商店', what: '製菓・製パンの材料をそろえる', area: '通販', kind: 'goods' },
+  nova: { name: '駅前留学NOVA', what: '英会話の無料体験レッスンを受けてみる', area: '全国の教室・オンライン', kind: 'trial' },
   audible: { name: 'Audible', what: 'プロの朗読で、本を「聴いて」みる（無料体験あり）', area: 'アプリ', kind: 'course' },
   shear: { name: 'シアーミュージック', what: '音楽教室の無料体験レッスンを受けてみる', area: '全国の教室', kind: 'trial' },
   eys: { name: 'EYS音楽教室', what: '入会で楽器がもらえる音楽教室を体験する', area: '教室', kind: 'trial' },
@@ -263,6 +270,9 @@ var HOBBY_PARTNERS = {
     naturum: [5, 8, 255, 541, 542, 251],
     sanctuary: [193],
     rizapcook: [65, 577, 579, 581, 736, 809, 941, 942],
+    cotta: [65, 86, 929, 864],
+    tomiz: [65, 86, 929],
+    nova: [537, 236, 775, 627, 237],
     audible: [105, 219, 228, 232, 266, 267, 268, 269, 270, 449, 492, 537, 589, 774, 775, 834, 949, 950, 1010, 1036, 1060]
   };
   Object.keys(ADD).forEach(function (key) {
@@ -314,7 +324,8 @@ function amz(url) {
   var clean = url.replace(/([?&])(tag|AssociateTag)=[^&]*(&|$)/, function (m, a, k, b) { return b ? a : ''; });
   return 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=' + VC_SID + '&pid=' + AMAZON_VC_PID + '&vc_url=' + encodeURIComponent(clean);
 }
-var SHOP_RAKUTEN = 'https://rpx.a8.net/svt/ejp?a8mat=4BIINX+9U8XPU+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00pl2o4.2bo1157c.g00pl2o4.2bo12b41%2Fa26120492965_4BIINX_9U8XPU_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Faxe%252Fmm-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Faxe%252Fi%252F10000449%252F';  // A8経由の楽天リンク（行き先は自動で差し替え）
+var SHOP_RAKUTEN = 'https://af.moshimo.com/af/c/click?a_id=5960620&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fwww.rakuten.co.jp%2F';  // もしも経由の楽天（2%＋もしもの上乗せ。行き先は自動で差し替え）
+var SHOP_RAKUTEN_A8 = 'https://rpx.a8.net/svt/ejp?a8mat=4BIINX+9U8XPU+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00pl2o4.2bo1157c.g00pl2o4.2bo12b41%2Fa26120492965_4BIINX_9U8XPU_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Faxe%252Fmm-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Faxe%252Fi%252F10000449%252F';  // 以前のA8経由の楽天（予備）
 var STARTER_KITS = {
   1: { t: "ミニ盆栽と道具のはじめてセット", why: "長寿梅の鉢と、最初に要る道具がひと箱に", q: "ミニ盆栽 初心者 セット", items: [["B00W6VFVBY", "盆栽妙 長寿梅 はじめての道具セット"]] },
   2: { t: "苔テラリウム スターターキット", why: "苔・容器・ライトまで入っていて、届いた日に作れる", q: "苔テラリウム キット", items: [["B0F449HVZN", "LEDライト付 苔テラリウム作成キット"]] },
