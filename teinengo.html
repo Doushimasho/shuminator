@@ -87,6 +87,11 @@ details.deep summary{font-size:17.5px;font-weight:700;color:#8a5a2c;cursor:point
 details.deep ol{margin:8px 0 0;padding-left:1.4em;font-size:17px}
 .line{background:#06c755;color:#fff;box-shadow:0 5px 0 #04933f}
 .sub{background:#fff;color:var(--ink);border:3px solid var(--line);font-size:20px;margin-top:12px}
+.vthumb{position:relative;display:block;margin:14px 0 4px;border-radius:16px;overflow:hidden;text-decoration:none;background:#000}
+.vthumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vplay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(224,60,40,.92);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-left:4px}
+.vcap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:15px;font-weight:700;padding:18px 12px 8px;line-height:1.4}
+.deepbox{background:#faf7f1;border-radius:16px;padding:12px 16px;margin:16px 0 0}.deepbox h3{font-size:19px;margin:0 0 6px;color:#8a5a2c;font-weight:900}.deepbox ol{margin:0;padding-left:1.4em;font-size:17.5px}.deepbox li{margin:4px 0}
 footer{text-align:center;font-size:15px;color:var(--sub);margin:24px 0}
 footer a{color:var(--sub)}
 @media(max-width:380px){.opts.two{grid-template-columns:1fr}.two .opt{flex-direction:row;text-align:left}}
@@ -152,6 +157,7 @@ footer a{color:var(--sub)}
   <p class="qq" id="qq"></p>
   <p class="qsub" id="qsub"></p>
   <div class="opts" id="qa"></div>
+  <button class="big go" id="mnext" style="display:none;margin-top:18px">次へ</button>
 </div>
 
 <div id="s-res" style="display:none">
@@ -175,6 +181,7 @@ footer a{color:var(--sub)}
   </div>
 </div>
 
+<p class="adnote" style="text-align:center">※結果に出てくる買い物・申し込みのボタンには、紹介リンク（広告）を含みます。診断の結果は、紹介料で変えていません。</p>
 <footer>監修：導師真ショウ（国家資格キャリアコンサルタント）<br><a href="./">シュミネーター</a> ・ <a href="zukan.html">趣味図鑑（全1060種）</a></footer>
 </div>
 <script src="asobi_data.js"></script>
@@ -190,15 +197,14 @@ var PH = {'つながり':'人と一緒に過ごす時間が、元気のもとに
 var WANT = [['🤝','人とのつながり'],['🙌','誰かの役に立つこと'],['📚','学ぶ楽しさ'],['🎯','夢中になれる時間'],['🚶','体を動かすこと'],['🧶','何かを作って残すこと']];
 var QS = [
  {k:'w1', q:'定年後に、いちばんほしいものは？', sub:'いちばん近いものを1つ', two:true, a:WANT},
- {k:'w2', q:'その次にほしいものは？', sub:'もう1つ選んでください', two:true, a:WANT.concat([['🙂','とくにない']])},
+ {k:'w2', q:'ほかにも、ほしいものはありますか？', sub:'当てはまるものを、いくつでも選べます', two:true, multi:true, a:WANT},
  {k:'with', q:'誰と楽しみたいですか？', a:[['🧘','ひとりで、自分のペースで'],['👫','夫婦・パートナーと'],['👥','新しい仲間をつくりたい']]},
  {k:'time', q:'趣味に使える時間は？', a:[['⏰','週に数時間くらい'],['☀️','毎日たっぷり']]},
  {k:'money', q:'かけられるお金は？', a:[['🪙','ほとんどかけたくない'],['💴','月に数千円まで'],['💰','しっかりかけてもよい']]},
  {k:'body', q:'体のことで、気になることは？', a:[['💪','体力には自信がある'],['🙂','ほどほど'],['🪑','膝や腰に負担が少ないものがいい']]},
  {k:'place', q:'どこで楽しみたいですか？', a:[['🏠','家で'],['🚲','近所で'],['🚃','遠出もしたい']]},
- {k:'again', q:'昔やっていて、またやりたいことは？', two:true, a:[['🎵','楽器・歌'],['⚾','スポーツ'],['🧵','ものづくり・手芸'],['🖌️','絵・書道・写真'],['🍳','料理'],['🌱','植物・生き物の世話'],['🙂','とくにない']]},
- {k:'work', q:'仕事の経験を生かしたいですか？', a:[['💼','生かしたい'],['🌈','仕事とは関係ないことがいい'],['🙂','どちらでも']]},
- {k:'depth', q:'どんな趣味を探していますか？', a:[['🌳','一生続けられるものを見つけたい'],['🌼','まずは気軽に試してみたい']]},
+ {k:'again', q:'昔やっていて、またやりたいことは？', sub:'いくつでも選べます', two:true, multi:true, a:[['🎵','楽器・歌'],['⚾','スポーツ'],['🧵','ものづくり・手芸'],['🖌️','絵・書道・写真'],['🍳','料理'],['🌱','植物・生き物の世話'],['🙂','とくにない']]},
+ {k:'depth', q:'趣味は、どんなふうに始めたいですか？', sub:'奥の深さの好みを合わせます', a:[['🌳','じっくり長く、一生続けられるものがいい'],['🌼','まずは気軽に、すぐ楽しめるものがいい']]},
  {k:'mood', q:'過ごし方の好みは？', a:[['🍵','静かに過ごすのが好き'],['🎉','にぎやかなのが好き'],['🙂','どちらも']]},
  {k:'like', q:'いちばん惹かれるのは？', two:true, a:[['🪴','自分で作る・育てる'],['🎭','観る・味わう'],['🔍','調べる・考える'],['👟','出かけて歩く']]},
  {k:'wa', q:'書道・茶道・お寺めぐりなど、「和のもの」に惹かれますか？', a:[['🎋','惹かれる'],['🙂','とくには']]}
@@ -223,19 +229,34 @@ function showQ(){
   var opts = q.a.map(function(a,i){ return [a,i]; });
   if(q.k === 'w2') opts = opts.filter(function(x){ return x[1] !== raw.w1; });
   $('qa').className = 'opts' + (q.two ? ' two' : '');
-  $('qa').innerHTML = opts.map(function(x){ return '<button class="opt'+(raw[q.k]===x[1]?' on':'')+'" data-i="'+x[1]+'"><span class="em">'+x[0][0]+'</span><span>'+x[0][1]+'</span></button>'; }).join('');
+  var sel = function(i){ return q.multi ? (raw[q.k] || []).indexOf(i) >= 0 : raw[q.k] === i; };
+  $('qa').innerHTML = opts.map(function(x){ return '<button class="opt'+(sel(x[1])?' on':'')+'" data-i="'+x[1]+'"><span class="em">'+x[0][0]+'</span><span>'+x[0][1]+'</span></button>'; }).join('');
+  $('mnext').style.display = q.multi ? 'block' : 'none';
+  if(q.multi) $('mnext').textContent = (raw[q.k] || []).length ? '次へ' : 'とくにないので、次へ';
 }
+function goNext(){ qi++; if(qi >= QS.length) finish(true); else { showQ(); window.scrollTo(0,0); } }
+$('mnext').addEventListener('click', goNext);
 $('qa').addEventListener('click', function(e){
   var b = e.target.closest('.opt'); if(!b) return;
+  var q = QS[qi], i = +b.getAttribute('data-i');
+  if(q.multi){
+    var arr = raw[q.k] || []; var p = arr.indexOf(i);
+    if(p >= 0) arr.splice(p,1); else arr.push(i);
+    raw[q.k] = arr; b.classList.toggle('on', p < 0);
+    $('mnext').textContent = arr.length ? '次へ' : 'とくにないので、次へ'; return;
+  }
   [].forEach.call($('qa').querySelectorAll('.opt'), function(x){ x.classList.remove('on'); }); b.classList.add('on');
-  raw[QS[qi].k] = +b.getAttribute('data-i');
-  setTimeout(function(){ qi++; if(qi >= QS.length) finish(true); else { showQ(); window.scrollTo(0,0); } }, 220);
+  raw[q.k] = i;
+  setTimeout(goNext, 220);
 });
 $('back').addEventListener('click', function(){ if(qi){ qi--; showQ(); } else show('s-start'); });
 function toAns(){
   ans = {};
-  ans.want = [raw.w1].concat(raw.w2 != null && raw.w2 < 6 ? [raw.w2] : []);
-  ['with','time','money','body','place','again','work','depth','mood','like','wa'].forEach(function(k){ ans[k] = raw[k]; });
+  var more = (raw.w2 || []).filter(function(i){ return i !== raw.w1; });
+  ans.want = [raw.w1, raw.w1].concat(more);   /* いちばんほしいものは重みを2倍に */
+  ans.wantShow = [raw.w1].concat(more).slice(0, 3);
+  ['with','time','money','body','place','again','depth','mood','like','wa'].forEach(function(k){ ans[k] = raw[k]; });
+  ans.again = (raw.again || []).filter(function(i){ return i < 6; });
 }
 /* ---- 点数づけ ---- */
 function score(){
@@ -269,7 +290,7 @@ function score(){
     if(ans.body===2){ if(L >= 3) f -= 3; else if(L === 2) f -= 0.4; }
     if(ans.body===1 && L === 4) f -= 0.6;
     if(ans.place===0 && h[4] >= 3) f -= 0.5; if(ans.place===1 && h[4] === 4) f -= 0.4; if(ans.place===2 && h[4] >= 2) f += 0.1;
-    var ad = AGAIN_DAI[ans.again]; if(ad && (h[1] === ad || (ad === '自然' && /栽培|菜園|飼育|盆栽|園芸|植物/.test(h[0])))) f += 0.25;
+    if((ans.again||[]).some(function(ai){ var ad = AGAIN_DAI[ai]; return ad && (h[1] === ad || (ad === '自然' && /栽培|菜園|飼育|盆栽|園芸|植物/.test(h[0]))); })) f += 0.25;
     if(ans.work===0){ f += 0.08*R; if(h[1]==='知・学び' || h[1]==='人・まち・貢献') f += 0.1; }
     if(ans.depth===0 && (h[8]===4 || h[9]>=3)) f += 0.15; if(ans.depth===1){ if(h[9]<=1) f += 0.2; if(h[9]>=3) f -= 0.2; }
     if(ans.wa===0 && h[10]===0) f += 0.3;
@@ -292,10 +313,10 @@ function startSteps(j){
   var n = h[0].replace(/\(.*?\)|（.*?）/g,''), tool = TN_TOOL[j] || (n + 'の道具');
   return t.map(function(x){ return x.replace(/\{n\}/g,n).replace(/\{t\}/g,tool); });
 }
-function encodeAns(){ return QS.map(function(q){ var v = raw[q.k]; return v==null ? 'x' : String(v); }).join('-'); }
+function encodeAns(){ return QS.map(function(q){ var v = raw[q.k]; if(q.multi) return (v && v.length) ? v.join('') : 'x'; return v==null ? 'x' : String(v); }).join('-'); }
 function decodeAns(str){
   var p = String(str).split('-'); if(p.length !== QS.length) return false;
-  var o = {}; for(var i=0;i<QS.length;i++){ var n = +p[i]; if(isNaN(n) || n >= QS[i].a.length) return false; o[QS[i].k] = n; }
+  var o = {}; for(var i=0;i<QS.length;i++){ if(QS[i].multi){ o[QS[i].k] = p[i]==='x' ? [] : p[i].split('').map(Number).filter(function(n){ return n < QS[i].a.length; }); continue; } var n = +p[i]; if(isNaN(n) || n >= QS[i].a.length) return false; o[QS[i].k] = n; }
   raw = o; return true;
 }
 function btn(cls, em, href, label, sub, ev){
@@ -330,7 +351,7 @@ function actions(j){
 function finish(fresh){
   toAns();
   $('bar').style.width = '100%';
-  var W = ans.want.map(function(i){ return PIL[i]; });
+  var W = ans.wantShow.map(function(i){ return PIL[i]; });
   $('r-type').innerHTML = W.map(function(p){ return '<span style="white-space:nowrap">' + PIL_EM[p] + ' ' + p + '</span>'; }).join(' ＋ ') + '<br><span style="font-size:20px">を大切にするタイプ</span>';
   $('r-desc').textContent = W.map(function(p){ return PH[p]; }).join('。そして、') + '。そんなあなたに合う趣味を選びました。';
   var picks = pick3(score()), LAB = ['いちばん合う趣味','別の方向から','少し珍しいけれど、おすすめ'];
@@ -340,14 +361,15 @@ function finish(fresh){
     var fufu = '';
     if(ans['with']===1){ var rs = []; if(a[1]>=3) rs.push('教室や会に、ふたりで通いやすい'); if(h[4]>=2) rs.push('ふたりで出かける理由になる'); if(h[9]<=1) rs.push('最初から楽しめて、上手下手の差が出にくい');
       fufu = '<p class="fufu">👫 ふたりで始めやすい理由：' + (rs.length ? rs.slice(0,2).join('、') : 'それぞれのペースで楽しめる') + '</p>'; }
-    var deep = dp ? '<details class="deep"><summary>続けると、こんなふうに深まります</summary><ol>' + dp.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('') + '</ol></details>' : '';
+    var deep = dp ? '<div class="deepbox"><h3>📈 続けると、こんなふうに深まります</h3><ol>' + dp.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('') + '</ol></div>' : '';
+    var vs = (typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null;
+    var vid = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="tn-video"><img loading="lazy" src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt="'+esc(h[0])+'の動画"><span class="vplay">▶</span><span class="vcap">動画で見る：'+esc(String(vs[0][1]).slice(0,40))+'</span></a>' : '';
     return '<div class="hcard"><div class="hband b'+k+'">'+(k+1)+'. '+LAB[k]+'</div><div class="hbody">'
       + '<div class="hhead"><div class="hem">'+(DAI_EM[h[1]]||'🌼')+'</div><div class="hname">'+esc(h[0])+'</div></div>'
-      + '<p class="hdesc">'+esc(h[11])+'</p>' + fufu + steps
+      + vid + '<p class="hdesc">'+esc(h[11])+'</p>' + fufu + steps + deep
       + '<div class="acts"><h3>さっそく始めるなら</h3>' + actions(j)
       + '<a class="abtn a-more" href="'+SITE+'/teinengo-hobby/'+id+'.html?p=458">この趣味について、くわしく見る →</a>'
-      + '<p class="adnote">※買い物・申し込みのボタンは紹介リンク（広告）です。診断の結果は、紹介料で変えていません。</p></div>'
-      + deep + '</div></div>';
+      + '</div></div></div>';
   }).join('');
   var url = SITE + '/teinengo.html?a=' + encodeAns();
   try { history.replaceState(null, '', 'teinengo.html?a=' + encodeAns()); } catch(e){}

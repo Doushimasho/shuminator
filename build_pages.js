@@ -2356,7 +2356,8 @@ fs.writeFileSync('sagasu.html', sagasuPage());
   const TNA = HOBBIES.map((h, i) => tnAttr(i + 1).join('')).join('');
   const TNT = HOBBIES.map(h => { const t = LINKS.kitMainTool ? LINKS.kitMainTool(h[6]) : (h[6] && h[6][0]); return (t && t[0]) || ''; });
   const TND = HOBBIES.map(h => (h[15] && h[15].length === 3) ? h[15] : null);
-  fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
+  const TNV = HOBBIES.map(h => (VIDEOS[h[0]] && VIDEOS[h[0]].v) ? VIDEOS[h[0]].v.slice(0, 3).map(v => [v.id, v.t]) : null);
+  fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_VID=' + JSON.stringify(TNV) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
 }
 fs.writeFileSync('about.html', aboutPage());
 fs.writeFileSync('llms.txt', llmsTxt());
@@ -2433,18 +2434,25 @@ function seniorDetailPage(id) {
   let s = seniorHead(`${h[0]}の始め方｜定年後の趣味｜シュミネーター`, String(h[5]).slice(0, 110), `${SITE}/hobby/${id}.html`);
   s += `\n<a class="brand" href="${SITE}/teinengo.html">← 定年後の趣味診断へ</a>`;
   s += `\n<div class="card"><div class="hhead" style="justify-content:center;flex-direction:column;text-align:center"><div class="hem" style="width:96px;height:96px;font-size:56px">${SENIOR_DAI_EM[h[1]] || '🌼'}</div><h1 style="margin:6px 0">${esc(h[0])}</h1></div>`;
-  s += `<p class="hdesc">${esc(h[5])}</p>`;
+  s += seniorVid(h, true) + `<p class="hdesc">${esc(h[5])}</p>`;
   s += `<div class="glance"><div class="gl"><b>💴 はじめる費用</b>${SN_COST[h[8]] || ''}</div><div class="gl"><b>🏠 場所</b>${SN_OUT[h[7]] || ''}</div><div class="gl"><b>⏱️ 1回の時間</b>${SN_SPAN[h[12]] || ''}</div><div class="gl"><b>📈 上達</b>${SN_CURVE[h[13]] || ''}</div></div></div>`;
   if (st) s += `\n<div class="card"><div class="steps" style="margin:0"><h3>🌱 はじめの一歩</h3>` + [['まずはここから', st[0]], ['慣れてきたら', st[1]], ['毎日の楽しみに', st[2]]].map((r, i) => `<div class="st"><b>${i + 1}</b><div><small>${r[0]}</small>${esc(r[1])}</div></div>`).join('') + `</div></div>`;
   s += `\n<div class="card"><div class="acts"><h3 style="margin-top:0">さっそく始めるなら</h3>${seniorActs(id)}`
     + `<a class="abtn a-book" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' 初心者 始め方')}" target="_blank" rel="noopener" data-goatcounter-click="sd-youtube"><span class="em">▶️</span><span>まずは動画で見てみる<small>YouTubeで検索します</small></span></a>`
-    + `<p class="adnote">※買い物・申し込みのボタンは紹介リンク（広告）です。</p></div></div>`;
+    + `</div></div>`;
   if (h[6] && h[6].length) s += `\n<div class="card"><h2>そろえるもの</h2>` + h[6].map(t => `<a class="tool" href="${esc(amazon(t[0].indexOf(name) >= 0 ? t[0] : name + ' ' + t[0]))}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="sd-tool"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><i>🛒 Amazonで見る</i></a>`).join('') + `</div>`;
   if (h[15] && h[15].length) s += `\n<div class="card"><h2>続けると、こう深まります</h2><ol class="dp">` + h[15].map(d => `<li>${esc(d)}</li>`).join('') + `</ol></div>`;
   s += `\n<div class="card" style="text-align:center"><p style="margin:0 0 8px;font-weight:700">ほかの趣味とも比べてみたいときは</p><a class="big go" href="${SITE}/teinengo.html?p=461">合う趣味を診断する<br><span style="font-size:17px;font-weight:700">質問に答えるだけ・約3分</span></a></div>`;
   s += `\n<div class="card"><h2>定年後の趣味を一覧で見る</h2><div class="tiles">` + SENIOR_LISTS.map(x => `<a class="tile" href="${SITE}/${x[2]}.html"><span>${x[0]}</span>${x[1]}</a>`).join('') + `</div></div>`;
+  s += `\n<p class="adnote" style="text-align:center">※このページの買い物・申し込みのボタンには、紹介リンク（広告）を含みます。</p>`;
   s += `\n<footer>監修：導師真ショウ（国家資格キャリアコンサルタント）<br><a href="${SITE}/hobby/${id}.html">この趣味の詳しいページ（図鑑）</a> ・ <a href="${SITE}/">シュミネーター</a></footer>\n</div></body></html>`;
   return s;
+}
+function seniorVid(h, big) {
+  const vs = (VIDEOS[h[0]] && VIDEOS[h[0]].v) ? VIDEOS[h[0]].v : [];
+  if (!vs.length) return '';
+  const v = vs[0];
+  return `<a class="vthumb" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="sn-video"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/${big ? 'hqdefault' : 'mqdefault'}.jpg" alt="${esc(h[0])}の動画"><span class="vplay">▶</span><span class="vcap">動画で見る：${esc(v.t.slice(0, 40))}</span></a>`;
 }
 function seniorListPage(cfg, items) {
   const url = `${SITE}/${cfg.slug}.html`, p = cfg.p || 440;
@@ -2479,7 +2487,7 @@ ${cta(0)}
     const st = tnStart(id);
     const acts = seniorActs(id);
     s += `\n<div class="hcard"><div class="hbody"><span class="num">${k + 1}</span><div class="hhead"><div class="hem">${SENIOR_DAI_EM[h[1]] || '🌼'}</div><div class="hname">${esc(h[0])}</div></div>`
-      + `<p class="hdesc">${esc(desc)}</p>` + (st ? `<p class="now"><b>🌱 まずはここから：</b>${esc(st[0])}</p>` : '')
+      + seniorVid(h) + `<p class="hdesc">${esc(desc)}</p>` + (st ? `<p class="now"><b>🌱 まずはここから：</b>${esc(st[0])}</p>` : '')
       + `<div class="acts"><h3>さっそく始めるなら</h3>${acts}<a class="abtn a-more" href="${SITE}/teinengo-hobby/${id}.html?p=${p}">この趣味について、くわしく見る →</a></div></div></div>`;
     if (k === 9) s += `\n<div class="card" style="text-align:center"><p style="margin:0 0 8px;font-weight:700">どれが自分に合うか迷ったら</p>${cta(1)}</div>`;
   });
