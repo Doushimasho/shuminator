@@ -35,6 +35,7 @@ var PARTNER_LINKS = {
   eys: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1KK78Y+3H64+5YJRM',        // A8 EYS音楽教室
   sanctuary: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+201GZ6+3BTW+5YJRM',  // A8 サンクチュアリゴルフ（東京）
   rizapcook: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1U34XE+CW6+CKIAMA',  // A8 RIZAP COOK
+  sharebatake: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1OQ8HE+3U16+60H7M',  // A8 シェア畑（サポート付き貸し農園・見学で成果）
   cotta: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772558&vc_url=https%3A%2F%2Fwww.cotta.jp%2F',  // バリューコマース cotta（お菓子・パン作り）
   tomiz: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772560&vc_url=https%3A%2F%2Ftomiz.com%2F',  // バリューコマース 富澤商店（製菓材料）
   nova: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772566',  // バリューコマース 駅前留学NOVA 無料体験
@@ -43,6 +44,7 @@ var PARTNER_LINKS = {
 };
 
 var PARTNERS = {
+  sharebatake: { name: 'シェア畑', what: 'サポート付きの貸し農園を見学する', area: '全国の農園', kind: 'trial' },
   cotta: { name: 'cotta', what: 'お菓子・パン作りの道具と材料をそろえる', area: '通販', kind: 'goods' },
   tomiz: { name: '富澤商店', what: '製菓・製パンの材料をそろえる', area: '通販', kind: 'goods' },
   nova: { name: '駅前留学NOVA', what: '英会話の無料体験レッスンを受けてみる', area: '全国の教室・オンライン', kind: 'trial' },
@@ -270,6 +272,7 @@ var HOBBY_PARTNERS = {
     naturum: [5, 8, 255, 541, 542, 251],
     sanctuary: [193],
     rizapcook: [65, 577, 579, 581, 736, 809, 941, 942],
+    sharebatake: [11, 1021, 1057, 987],
     cotta: [65, 86, 929, 864],
     tomiz: [65, 86, 929],
     nova: [537, 236, 775, 627, 237],

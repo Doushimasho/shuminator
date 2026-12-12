@@ -337,6 +337,12 @@ body.embed #embed-note{display:block}
 .stbtn{display:block;background:#fff;border:2px solid #d9c9a5;color:#7a4a86;text-decoration:none;font-size:15px;font-weight:700;padding:13px;border-radius:11px;margin-bottom:9px;text-align:center;box-shadow:0 3px 0 #d9c9a5}
 .stbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9c9a5}
 .snote{margin:0 0 10px;font-size:13px;color:var(--sumi);line-height:1.7}
+.menu{width:100%;max-width:440px;margin:14px auto 6px}
+.mttl{margin:0 0 8px;font-size:13px;color:#ffb7c5;font-weight:700;letter-spacing:.06em;text-align:center}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mitem{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 6px;text-decoration:none;color:#fff;text-align:center;min-height:92px;justify-content:center}
+.mitem span{font-size:22px;line-height:1}.mitem b{font-size:14.5px}.mitem small{font-size:11.5px;color:#d9d2ea;line-height:1.4}
+.counter{font-size:11px;color:rgba(236,233,244,.55);text-align:center;margin:6px 0 0;min-height:1em}
 </style>
 </head>
 <body>
@@ -363,9 +369,20 @@ body.embed #embed-note{display:block}
     </div>
     <button class="primary" onclick="startGame()">見抜いてもらう</button>
     <button class="omikuji-btn" onclick="showOmikuji()">⛩ 今日の趣味みくじを引く</button>
-    <a href="asobireki.html?p=434" style="display:block;margin:8px auto 4px;max-width:420px;text-align:center;background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:14px">⏱ 1分で遊ぶ：ハマった遊びで年齢を当てる診断</a>
-    <div class="subnav"><a href="zukan.html?p=410">📖 趣味図鑑</a><a href="sagasu.html?p=411">🔎 条件で探す</a><a href="random.html?p=412">🎲 ランダム</a></div>
-    <p class="small" style="color:var(--ink-dim)">全1000種以上の趣味から見抜きます|質問はふつう20〜30問<br>ゲーム配信・動画でのご利用は自由です(許可・連絡は不要)<br><a href="about.html" style="color:#ffb7c5;text-decoration:underline">このゲームについて</a></p>
+    <p class="small" style="color:var(--ink-dim);margin:6px 0 2px">全1000種以上の趣味から見抜きます｜質問はふつう20〜30問</p>
+    <div class="menu">
+      <p class="mttl">ほかの遊び方・探し方</p>
+      <div class="mgrid">
+        <a class="mitem" href="asobireki.html?p=434"><span>⏱</span><b>1分で遊ぶ</b><small>ハマった遊びで年齢と趣味を当てる</small></a>
+        <a class="mitem" href="teinengo.html?p=462"><span>🌸</span><b>定年後の趣味診断</b><small>大きな文字でやさしく</small></a>
+        <a class="mitem" href="zukan.html?p=410"><span>📖</span><b>趣味図鑑</b><small>全1060種を一覧で</small></a>
+        <a class="mitem" href="sagasu.html?p=411"><span>🔎</span><b>条件で探す</b><small>室内・予算・ひとりで など</small></a>
+        <a class="mitem" href="random.html?p=412"><span>🎲</span><b>ランダム</b><small>知らない趣味に出会う</small></a>
+        <a class="mitem" href="yattemita.html?p=463"><span>🎬</span><b>動画・配信で使う</b><small>「出た趣味をやってみた」企画に</small></a>
+      </div>
+    </div>
+    <p class="small" style="color:var(--ink-dim)">ゲーム配信・動画でのご利用は自由です（許可・連絡は不要）<br><a href="about.html" style="color:#ffb7c5;text-decoration:underline">このゲームについて</a> ・ <a href="en/?p=e9" style="color:#ffb7c5;text-decoration:underline">🌐 English</a></p>
+    <p class="counter" id="counter"></p>
   </section>
 
   <!-- 前提の確認(時間・お金) -->
@@ -1521,6 +1538,13 @@ function setGod(state){
   }
 })();
 setGod("normal");
+</script>
+<script>
+/* アクセス数（GoatCounterの公開カウンター。取れなければ何も出さない） */
+(function(){ var g = function(p){ return fetch('https://shuminator.goatcounter.com/counter/' + encodeURIComponent(p) + '.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+  Promise.all([g('TOTAL'), g('result')]).then(function(v){ var f = function(x){ return x && x.count ? String(x.count).replace(/\s/g, ',') : null; };
+    var t = f(v[0]), r = f(v[1]); var el = document.getElementById('counter'); if(!el || !t) return;
+    el.textContent = 'これまでのアクセス ' + t + ' 回' + (r ? ' ・ 趣味が見つかった回数 ' + r + ' 回' : ''); }); })();
 </script>
 </body>
 </html>
