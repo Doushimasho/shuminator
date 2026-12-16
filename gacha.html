@@ -350,7 +350,7 @@ function showResult(){
   var st1 = daiStats(), t1 = tierOf(st1.got[h[1]], st1.tot[h[1]]), r1 = rankOf(collCount());
   var gotb = (t1 > t0 ? '<div class="getb">'+TIER_EM[t1]+' '+esc(L.badgeGot(L.dai(h[1]), L.tiers[t1]))+'</div>' : '') + (r1 !== r0 ? '<div class="getb">🎖️ '+esc(r1)+'</div>' : '');
   if(gotb) setTimeout(function(){ [784,988,1175,1568].forEach(function(f,k){ setTimeout(function(){ tone(f, .3, 'square', .06); }, k*130); }); }, 900);
-  var vs = (L.vid && typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null;
+  var vs = L.vids ? L.vids(j) : ((L.vid && typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null);
   var vid = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b></a>' : '';
   var amzUrl = L.amzUrl(j), st = L.step(j);
   $('rescard').innerHTML = '<span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span>'

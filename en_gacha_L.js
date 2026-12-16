@@ -2,7 +2,7 @@
 var L = {
   t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Your answers shape your coin', cancel:'Cancel', again:'Spin again', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
   adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', key:'hobby-gacha-coll-en',
-  dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return EN_H[j] && EN_H[j][2] !== 1; }, vid:false, ads:false,
+  dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return EN_H[j] && EN_H[j][2] !== 1; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
   amzUrl:function(j){ var n = EN_H[j][0].replace(/\s*\(.*?\)/g,''), look = ['観る','旅・まち','人・まち・貢献','ふしぎ','知・学び','言葉・物語','整える'].indexOf(AH[j][1]) >= 0; return 'https://www.amazon.com/s?k=' + encodeURIComponent(n + (look ? ' book' : ' starter kit')) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : ''); },
   step:function(j){ return null; },
   make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'Tap the button or the machine to spin',
@@ -12,7 +12,7 @@ var L = {
     {k:'with', q:'With whom?', a:[['🙂','Alone'],['🙌','With others']]}],
   coins:{ '000':['🌙','Moon coin'], '001':['🎐','Wind chime coin'], '010':['🍃','Leaf coin'], '011':['🏕️','Campfire coin'], '100':['⭐','Star coin'], '101':['🎪','Festival coin'], '110':['⛰️','Mountain coin'], '111':['☀️','Sun coin'] },
   rar:['Mythic','Ultra rare','Rare','Common','Classic'], star:['★★★★★','★★★★','★★★','★★','★'],
-  more:'Learn more about this hobby', amz:'Find gear or a book on Amazon', vid:false, newt:'NEW',
+  more:'Learn more about this hobby', amz:'Find gear or a book on Amazon', vid:'Watch a video', newt:'NEW',
   share:'Share on X', shareText:function(r,n){ return 'I spun the Hobby Gacha and got [' + r + '] ' + n + '! #HobbyGacha'; },
   coll:function(n){ return 'Hobbies collected: ' + n; }, collNone:'Nothing yet. Spin the machine!',
   tiers:['Bronze','Silver','Gold','Complete'], badgeGot:function(d,t){ return t + ' badge unlocked: ' + d + '!'; },

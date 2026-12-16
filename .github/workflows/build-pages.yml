@@ -6,6 +6,7 @@
 #       全趣味の個別ページ・一覧・おすすめ・飽きた・季節・sitemap.xml を
 #       生成して自動コミットする。
 #
+# ★ 2026-12-16 追加：英語の動画データ（videos_en.js）を監視対象に。
 # ★ 2026-12 追加：変更したページを IndexNow で Bing 等に通知（indexnow.js）。
 # ★ 2026-12-11 追加：定年後向けの趣味ページ（teinengo-hobby/）を git add に。
 # ★ 2026-12-11 追加：英語版を全1060種に（hobbies_en_lite.js）、英語の簡易診断（en_quiz.html → en/quiz.html）を監視対象に。
@@ -31,6 +32,7 @@ on:
       - "en_quiz.html"
       - "gacha.html"
       - "en_gacha_L.js"
+      - "videos_en.js"
   workflow_dispatch:        # 手動実行ボタン
 
 permissions:

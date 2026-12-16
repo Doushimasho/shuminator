@@ -43,6 +43,9 @@ function loadVideos() {
 
 const HOBBIES = loadHobbies();
 const VIDEOS = loadVideos();
+// 英語の動画（bake_videos_en.js が作る videos_en.js、キー=番号）。無ければ英語ページは検索ボタンだけ
+const VIDEOS_EN = (() => { try { const t = fs.readFileSync('videos_en.js', 'utf8'); return eval('(' + t.slice(t.indexOf('{', t.indexOf('BAKED_VIDEOS_EN')), t.lastIndexOf('}') + 1) + ')') || {}; } catch (e) { return {}; } })();
+const enVids = id => (VIDEOS_EN[id] && VIDEOS_EN[id].v) || [];
 // つなぎ先（教室・講座・体験予約）。links.js に ASP のリンクを貼ると「最初の一歩」に出る
 function loadLinks() {
   try {
@@ -2247,7 +2250,7 @@ function enHobbyPage(id) {
   s += `\n<h2>What you need to start</h2>\n<div class="tools">`
     + enTools(id).map(t => `<a class="tool" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`).join('')
     + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
-  s += `\n<h2>See it first</h2><div class="exps"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
+  s += `\n<h2>See it first</h2>` + (enVids(id).length ? `<div class="vids">` + enVids(id).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="en-video"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>` : '') + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
   // related: compatible hobbies that have English pages, then same group
   const rel = [];
   mates(i).forEach(j => { if (EN[j + 1] && rel.length < 4) rel.push(j + 1); });
@@ -2326,7 +2329,7 @@ if (EN_IDS.length) {
   EN_IDS.forEach(id => { fs.writeFileSync(path.join('en', 'hobby', id + '.html'), enHobbyPage(id)); enUrls.push(`${EN_SITE}/hobby/${id}.html`); });
   fs.writeFileSync(path.join('en', 'index.html'), enHomePage());
   // 英語の簡易診断（en/quiz.html）と、そのデータ
-  fs.writeFileSync(path.join('en', 'en_data.js'), '/* build_pages.js が自動生成：英語版の趣味名とひとこと（番号順）、3つ目=日本でしかできない */\nvar EN_H=' + JSON.stringify(HOBBIES.map((h, i) => EN[i + 1] ? [EN[i + 1].n, EN[i + 1].d, jpFlag(i + 1)] : [h[0], '', 1])) + ';\n');
+  fs.writeFileSync(path.join('en', 'en_data.js'), '/* build_pages.js が自動生成：英語版の趣味名とひとこと（番号順）、3つ目=日本でしかできない */\nvar EN_H=' + JSON.stringify(HOBBIES.map((h, i) => EN[i + 1] ? [EN[i + 1].n, EN[i + 1].d, jpFlag(i + 1)] : [h[0], '', 1])) + ';\nvar EN_VID=' + JSON.stringify(Object.fromEntries(Object.keys(VIDEOS_EN).map(k => [k - 1, enVids(k).slice(0, 1).map(v => [v.id, v.t])]).filter(x => x[1].length))) + ';\n');
   try {
     const q = fs.readFileSync('en_quiz.html', 'utf8').replace(/<!--TPL-->[\s\S]*?<!--\/TPL-->\n?/, '').split('__EN_SITE__').join(EN_SITE).split('__SITE__').join(SITE)
       .replace('__TL__', JSON.stringify(EN_TL)).replace('__MORE__', JSON.stringify(EN_ROUNDUPS.slice(0, 8).map(r => [r.slug + '.html', r.short])));

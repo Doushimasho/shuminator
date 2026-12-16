@@ -1,0 +1,53 @@
+# =====================================================
+# Hobbinator（英語版）動画データ自動更新ワークフロー
+# 置き場所:リポジトリの .github/workflows/bake-videos-en.yml
+# 動き:毎日 日本時間 午前4時半に bake_videos_en.js を実行し、
+#       まだ動画が無い（または古い）趣味から150件ぶん英語の動画を集めて
+#       videos_en.js を更新 → そのまま build_pages.js で英語ページと
+#       英語ガチャを作り直してコミット（全1060種が約1週間で一巡）
+# キー:YouTube の検索ページを読む方式なのでキー不要。
+#       もし公式APIを使いたくなったら、Secrets に YT_API_KEY_EN を登録
+#       （日本語版の YT_API_KEY とは別にしておくと、1日の上限を取り合わない）
+# =====================================================
+name: bake-videos-en
+
+on:
+  schedule:
+    - cron: "30 19 * * *"   # UTC19:30 = 日本時間 午前4時半
+  workflow_dispatch:          # 手動実行ボタンも使える
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages          # ページ生成と同時に走らせない
+  cancel-in-progress: false
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 英語の動画データを更新
+        run: node bake_videos_en.js --max 150
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY_EN }}
+      - name: ページを作り直す
+        run: node build_pages.js
+      - name: コミット
+        run: |
+          git config user.name "shuminator-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add videos_en.js
+          git add -A hobby next bored en teinengo-hobby
+          git add *.html llms.txt sitemap.xml asobi_data.js teinengo_data.js
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "英語の動画データ自動更新"
+            git pull --rebase origin main
+            git push || (git pull --rebase origin main && git push)
+          fi
