@@ -18,8 +18,34 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#fff}
-#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#4a2c8a 0%,#24154f 55%,#140b30 100%)}
-#stage canvas{display:block;width:100%;height:100%}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 52%,#6a3fc0 0%,#36207a 45%,#170c38 100%)}
+.rays{position:absolute;left:50%;top:52%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg);animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#mwrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:120px 0 150px}
+#machine{position:relative;height:min(100%,calc((100vw - 24px)*1.333));aspect-ratio:3/4;transition:transform .2s}
+#machine img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#mimg{filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+#himg{transform-origin:50% 77%;cursor:pointer}
+#mplate{position:absolute;left:26%;width:48%;top:60.2%;height:6.4%;display:flex;align-items:center;justify-content:center;font-family:"M PLUS Rounded 1c",inherit;font-weight:900;color:#d9121c;font-size:min(4.2vh,6.6vw);letter-spacing:.06em;white-space:nowrap;pointer-events:none;text-shadow:0 2px 0 #fff}
+#slotglow{position:absolute;left:73.2%;top:76.5%;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:radial-gradient(circle,#fff6b0 0,rgba(255,220,80,.6) 35%,transparent 70%);opacity:0;pointer-events:none}
+.tapme{position:absolute;left:50%;top:77%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(255,240,150,.9);animation:ping 1.4s ease-out infinite;pointer-events:none;display:none}
+.tapme.on{display:block}
+@keyframes ping{0%{transform:translate(-50%,-50%) scale(.8);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.shake{animation:shk .12s linear infinite}
+@keyframes shk{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-.6deg)}50%{transform:translate(2px,-1px) rotate(.5deg)}75%{transform:translate(-2px,2px) rotate(-.3deg)}100%{transform:translate(0,0)}}
+/* 出てきたカプセル */
+#capw{position:fixed;left:0;top:0;width:var(--cs);height:var(--cs);z-index:7;display:none;cursor:pointer;will-change:transform}
+#capw img{position:absolute;inset:0;width:100%;height:100%}
+#capw .aura{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,var(--ac) 0,transparent 62%);opacity:0;transition:opacity .4s}
+#capw .aray{position:absolute;inset:-120%;background:repeating-conic-gradient(var(--ac) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);opacity:0;animation:spin 6s linear infinite}
+#capw.glow .aura{opacity:.9}#capw.glow .aray{opacity:.55}
+#dim{position:fixed;inset:0;background:radial-gradient(circle at 50% 47%,rgba(20,8,48,.35) 0,rgba(10,4,28,.82) 60%);opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
+#dim.on{opacity:1}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#tapcap{position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));text-align:center;font-weight:900;font-size:20px;color:#ffe36e;text-shadow:0 2px 0 #7a2a6a;z-index:7;display:none;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.coinfly{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff6b0,#f5c400 55%,#b08300);box-shadow:0 2px 0 #7a5a00,0 0 18px rgba(255,220,80,.8);z-index:7;pointer-events:none}
 .ui{position:fixed;left:0;right:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
 .top{top:0;padding:calc(10px + env(safe-area-inset-top)) 14px 0}
 .bottom{bottom:0;padding:0 14px calc(16px + env(safe-area-inset-bottom))}
@@ -59,6 +85,21 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 .act{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;margin:8px 0;text-decoration:none;font-weight:900;font-size:16px}
 .a-amz{background:#fff4e0;color:#7a4b12;border:2px solid #f3d39c}.a-try{background:#e8f3df;color:#2f5b24;border:2px solid #bcd9ad}.a-more{background:#f3eefc;color:#5a3a96;border:2px solid #d9cdf3}.a-x{background:#111;color:#fff}
 .small{font-size:12px;color:#a08a70;margin:8px 0 0}
+/* 趣味カード */
+.hcard{position:relative;border-radius:20px;padding:10px;background:var(--rc);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;text-align:left;animation:cardin .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardin{0%{transform:perspective(800px) rotateY(90deg) scale(.6)}100%{transform:none}}
+.hcard.r0{--rc:linear-gradient(135deg,#ff4fd8,#ffb800,#3be0ff,#8a5ad6)}.hcard.r1{--rc:linear-gradient(135deg,#ffe27a,#e0a400 60%,#fff1b0)}.hcard.r2{--rc:linear-gradient(135deg,#b48cff,#7b45e0)}.hcard.r3{--rc:linear-gradient(135deg,#7cc8ff,#2f86e0)}.hcard.r4{--rc:linear-gradient(135deg,#9be3a5,#4aa860)}
+.hc-in{background:#fffaf0;border-radius:13px;padding:10px 12px 12px;position:relative;z-index:1}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hc-no{font-size:12px;color:#a08a70;font-weight:700}
+.hc-art{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#fff1d6,#ffe0f0);display:flex;align-items:center;justify-content:center;font-size:72px}
+.hc-art a,.hc-art img{display:block;width:100%;height:100%;object-fit:cover}
+.hc-art b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(230,40,30,.92);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;padding-left:4px}
+.hc-em{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hc-name{font-size:24px;font-weight:900;margin:8px 0 0;color:#3a2a20;line-height:1.3}
+.hc-genre{font-size:13px;color:#7a6a58;font-weight:700;margin-top:2px}
+.holo{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,200,255,.35) 50%,rgba(160,240,255,.35) 55%,transparent 70%);background-size:250% 100%;mix-blend-mode:overlay;animation:holo 2.6s linear infinite}
+@keyframes holo{0%{background-position:150% 0}100%{background-position:-100% 0}}
 /* コレクション */
 .cbar{height:12px;border-radius:99px;background:#eee3cf;overflow:hidden;margin:6px 0 4px}.cbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb800,#ff4fd8)}
 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
@@ -77,12 +118,23 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 .adlabel{font-size:11px;color:#a08a70;letter-spacing:.1em}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-size:44px;font-weight:900;color:#fff;text-shadow:0 4px 0 #b8327a,0 0 24px #ffe36e;opacity:0;pointer-events:none;transition:all .35s;z-index:9}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#nogl{display:none;position:fixed;inset:0;align-items:center;justify-content:center;font-size:90px}
 </style>
 </head>
 <body>
-<div id="stage"></div>
-<div id="nogl">🎰</div>
+<div id="stage"><div class="rays"></div>
+  <div id="mwrap"><div id="machine">
+    <img id="mimg" alt="">
+    <div id="mplate" data-t="title">趣味ガチャ</div>
+    <div id="slotglow"></div>
+    <img id="himg" alt="">
+    <div class="tapme" id="tapme"></div>
+  </div></div>
+</div>
+<canvas id="fx"></canvas>
+<div id="capw"><div class="aray"></div><div class="aura"></div><img id="capimg" alt=""><img id="captop" alt="" style="display:none"><img id="capbot" alt="" style="display:none"></div>
+<div id="tapcap"></div>
+<div id="dim"></div>
+<div id="flash"></div>
 <div class="ui top">
   <a class="brand" href="./" id="brand">Hobbinator</a>
   <h1 data-t="title">趣味ガチャ</h1>
@@ -130,7 +182,6 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
   <button class="btn gold" id="adskip" style="min-width:0;width:100%;margin-top:10px" disabled>あと <span id="adsec">5</span> 秒</button>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../asobi_data.js"></script>
 <script src="en_data.js"></script>
 <script>var EN_AMZ_TAG = ""; var EN_DAI = {"自然":"Nature","体を動かす":"Active","暮らし":"Everyday life","旅・まち":"Travel and town walks","アート・美":"Art","食":"Food and drink","言葉・物語":"Words and stories","観る":"Watching","ものづくり":"Making things","盤上・卓上":"Tabletop games","音楽":"Music","テック":"Tech","ゲーム":"Video games","知・学び":"Learning","整える":"Wellbeing","乗り物":"Vehicles","装う":"Fashion","舞台・演芸":"Performing","人・まち・貢献":"Community and volunteering","ふしぎ":"Mysteries"};</script>
@@ -139,7 +190,7 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 /*L_START*/
 var L = {
   t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Your answers shape your coin', cancel:'Cancel', again:'Spin again', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
-  adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', key:'hobby-gacha-coll-en',
+  adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', img:'../gacha-', key:'hobby-gacha-coll-en',
   dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return EN_H[j] && EN_H[j][2] !== 1; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
   amzUrl:function(j){ var n = EN_H[j][0].replace(/\s*\(.*?\)/g,''), look = ['観る','旅・まち','人・まち・貢献','ふしぎ','知・学び','言葉・物語','整える'].indexOf(AH[j][1]) >= 0; return 'https://www.amazon.com/s?k=' + encodeURIComponent(n + (look ? ' book' : ' starter kit')) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : ''); },
   step:function(j){ return null; },
@@ -175,8 +226,8 @@ var coin = null, busy = false, ans = {}, qi = 0;
 function collCount(){ return Object.keys(coll).length; }
 function refreshUI(){
   $('ccount').textContent = collCount();
-  if(coin){ $('coinbox').style.display = 'flex'; $('coinicon').textContent = coin.em; $('coinname').textContent = coin.name; $('mainbtn').textContent = L.spin; $('mainbtn').className = 'btn gold'; $('hint').textContent = L.spinHint; }
-  else { $('coinbox').style.display = 'none'; $('mainbtn').textContent = L.make; $('mainbtn').className = 'btn'; $('hint').textContent = L.makeHint; }
+  if(coin){ $('coinbox').style.display = 'flex'; $('coinicon').textContent = coin.em; $('coinname').textContent = coin.name; $('mainbtn').textContent = L.spin; $('mainbtn').className = 'btn gold'; $('hint').textContent = L.spinHint; $('tapme').classList.add('on'); }
+  else { $('tapme').classList.remove('on'); $('coinbox').style.display = 'none'; $('mainbtn').textContent = L.make; $('mainbtn').className = 'btn'; $('hint').textContent = L.makeHint; }
 }
 
 /* ======================= コインづくり ======================= */
@@ -216,118 +267,108 @@ function pick(){
   return AH.length - 1;
 }
 
-/* ======================= 3D ガチャマシン ======================= */
-var R = null, scene, camera, machine, handle, dome, caps = [], drop = null, clock, pending = null, burst = [];
-function initGL(){
-  try{
-    var el = $('stage'), w = el.clientWidth, h = el.clientHeight;
-    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(w, h); el.appendChild(renderer.domElement);
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(38, w/h, .1, 100); camera.position.set(0, 1.2, 9.5); camera.lookAt(0, .6, 0);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x553388, .9));
-    var dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(3, 6, 5); scene.add(dl);
-    var pl = new THREE.PointLight(0xffc0f0, .8, 20); pl.position.set(-3, 2, 4); scene.add(pl);
-    machine = new THREE.Group(); scene.add(machine);
-    var red = new THREE.MeshStandardMaterial({ color: 0xe8333f, roughness: .35, metalness: .1 });
-    var white = new THREE.MeshStandardMaterial({ color: 0xfff6e8, roughness: .5 });
-    var dark = new THREE.MeshStandardMaterial({ color: 0x2a1a3a, roughness: .6 });
-    var gold = new THREE.MeshStandardMaterial({ color: 0xffc83d, roughness: .25, metalness: .6 });
-    var base = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.95, 2.3, 48), red); base.position.y = -1.15; machine.add(base);
-    var band = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, .22, 48), white); band.position.y = .02; machine.add(band);
-    var foot = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.15, .3, 48), dark); foot.position.y = -2.45; machine.add(foot);
-    dome = new THREE.Mesh(new THREE.SphereGeometry(1.7, 48, 32, 0, Math.PI*2, 0, Math.PI*.62), new THREE.MeshPhysicalMaterial({ color: 0xcfe9ff, transparent: true, opacity: .28, roughness: .05, metalness: 0, clearcoat: 1 }));
-    dome.position.y = .1; machine.add(dome);
-    var cap = new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 16), red); cap.position.y = 1.85; cap.scale.y = .55; machine.add(cap);
-    var knob = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 12), gold); knob.position.y = 2.15; machine.add(knob);
-    /* ハンドル */
-    handle = new THREE.Group(); handle.position.set(0, -.75, 1.86); machine.add(handle);
-    var disc = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .14, 40), white); disc.rotation.x = Math.PI/2; handle.add(disc);
-    var bar = new THREE.Mesh(new THREE.BoxGeometry(.95, .2, .22), gold); bar.position.z = .12; handle.add(bar);
-    /* コイン口と取り出し口 */
-    var slot = new THREE.Mesh(new THREE.BoxGeometry(.5, .08, .1), dark); slot.position.set(.95, -.2, 1.7); slot.rotation.y = -.5; machine.add(slot);
-    var chute = new THREE.Mesh(new THREE.BoxGeometry(1, .7, .3), dark); chute.position.set(0, -1.85, 1.78); machine.add(chute);
-    /* 中のカプセル */
-    for(var i = 0; i < 26; i++){
-      var g = new THREE.Group(), c1 = CAP_COL[(i*3) % 5];
-      var top = new THREE.Mesh(new THREE.SphereGeometry(.26, 18, 12, 0, Math.PI*2, 0, Math.PI/2), new THREE.MeshStandardMaterial({ color: c1, roughness: .3 }));
-      var bot = new THREE.Mesh(new THREE.SphereGeometry(.26, 18, 12, 0, Math.PI*2, Math.PI/2, Math.PI/2), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 }));
-      g.add(top); g.add(bot);
-      var a = Math.random()*Math.PI*2, rr = Math.random()*1.15, yy = .2 + Math.random()*.9;
-      g.position.set(Math.cos(a)*rr, yy, Math.sin(a)*rr*.8); g.rotation.set(Math.random()*3, Math.random()*3, 0);
-      g.userData = { a: a, rr: rr, y0: yy, sp: .4 + Math.random()*.6 }; machine.add(g); caps.push(g);
-    }
-    var floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22 }));
-    floor.rotation.x = -Math.PI/2; floor.position.y = -2.62; scene.add(floor);
-    machine.position.y = .35;
-    clock = new THREE.Clock();
-    renderer.domElement.addEventListener('click', onTap);
-    window.addEventListener('resize', function(){ var w2 = el.clientWidth, h2 = el.clientHeight; renderer.setSize(w2, h2); camera.aspect = w2/h2; camera.updateProjectionMatrix(); fit(); });
-    fit();
-    R = renderer; loop();
-  }catch(e){ $('nogl').style.display = 'flex'; }
+/* ======================= ガチャマシン（Blenderで描いた絵を2Dで動かす） ======================= */
+var IMG = L.img || 'gacha-', pending = null, capRar = 4, capState = 0;
+var P = { handle:[.5,.77], slot:[.732,.765], chute:[.5,.905], floor:.985 };
+function $m(){ return $('machine').getBoundingClientRect(); }
+function mpt(p){ var r = $m(); return { x: r.left + r.width*p[0], y: r.top + r.height*p[1] }; }
+function anim(el, kf, o){ return new Promise(function(res){ try{ var a = el.animate(kf, o); a.onfinish = res; }catch(e){ res(); } }); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* ---- パーティクル（キラキラ・煙） ---- */
+var fx = $('fx'), cx2 = fx.getContext('2d'), parts = [], DPR = Math.min(2, window.devicePixelRatio || 1);
+function fxSize(){ fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
+fxSize(); addEventListener('resize', fxSize);
+function spark(x, y, n, col, spd, life, size, kind){
+  for(var i = 0; i < n; i++){ var a = Math.random()*Math.PI*2, v = spd*(.3 + Math.random()*.7);
+    parts.push({ x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - (kind === 'smoke' ? spd*.25 : 0), t:0, life:life*(.6 + Math.random()*.6), s:size*(.5 + Math.random()), c:col[i % col.length], k:kind || 'star' }); }
 }
-function fit(){ var asp = camera.aspect; camera.position.z = asp < .7 ? 14.5 : 10; camera.position.y = asp < .7 ? .4 : 1.2; camera.lookAt(0, .1, 0); }
-var spinT = -1, shakeT = -1, T = 0, coinM = null, coinT = -1;
-function coinFly(){ sClink(); coinM = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .06, 32), new THREE.MeshStandardMaterial({ color: 0xffd34d, metalness: .7, roughness: .25 })); coinM.rotation.x = Math.PI/2; scene.add(coinM); coinT = 0; }
-function loop(){
-  requestAnimationFrame(loop);
-  var dt = Math.min(.05, clock.getDelta()); T += dt; var t = T;
-  machine.rotation.y = Math.sin(t*.4) * .18;
-  caps.forEach(function(c){ var u = c.userData; var k = shakeT >= 0 ? 6 : 1; c.position.y = u.y0 + Math.sin(t*u.sp*k + u.a) * (shakeT >= 0 ? .12 : .03); c.rotation.y += .005*k; });
-  if(coinT >= 0){ coinT += dt; var cq = Math.min(1, coinT/.55); var sx = .95*Math.cos(machine.rotation.y), sz = 1.7; coinM.position.set(sx*cq + (1-cq)*1.6, .15 + Math.sin(cq*Math.PI)*.9 + (1-cq)*-.4, sz*cq + (1-cq)*4.5); coinM.rotation.z += dt*14; if(cq >= 1){ scene.remove(coinM); coinM = null; coinT = -1; spinT = 0; shakeT = 0; sCrank(); } }
-  if(spinT >= 0){ spinT += dt; handle.rotation.z = -Math.min(1, spinT/1.1) * Math.PI*2; if(spinT > 1.2){ spinT = -1; shakeT = -1; dropCapsule(); } }
-  if(drop){
-    var d = drop.userData; d.t += dt;
-    if(d.phase === 0){ var p = Math.min(1, d.t/.9); drop.position.set(0, -1.5 - p*.5 + Math.sin(p*Math.PI)*.6, 1.9 + p*2.6); drop.rotation.x += .15; drop.scale.setScalar(1 + p*.9); if(p >= 1){ d.phase = 1; d.t = 0; } }
-    else if(d.phase === 1){ drop.rotation.z = Math.sin(d.t*8) * .18 * Math.max(0, 1 - d.t/3); drop.position.y = -2 + Math.abs(Math.sin(d.t*5))*.12*Math.max(0,1-d.t); }
-    else if(d.phase === 2){ var q = Math.min(1, d.t/.5); d.top.position.y = .02 + q*1.2; d.top.rotation.z = q*1.2; d.bot.position.y = -q*.5; d.bot.material.opacity = 1 - q; d.top.material.opacity = 1 - q; if(q >= 1){ scene.remove(drop); drop = null; showResult(); } }
-  }
-  burst.forEach(function(b){ b.userData.t += dt; var k = b.userData.t; b.position.addScaledVector(b.userData.v, dt); b.material.opacity = Math.max(0, .85 - k*.9); b.scale.setScalar(1 + k*2.5); });
-  burst = burst.filter(function(b){ if(b.material.opacity <= 0){ scene.remove(b); return false; } return true; });
-  R.render(scene, camera);
+var amb = 0;
+function fxLoop(){
+  requestAnimationFrame(fxLoop);
+  amb++; if(amb % 9 === 0 && parts.length < 140) parts.push({ x:Math.random()*innerWidth, y:innerHeight*(.25 + Math.random()*.6), vx:0, vy:-.25 - Math.random()*.4, t:0, life:160 + Math.random()*120, s:1.5 + Math.random()*2.5, c:'#fff4c0', k:'dot' });
+  cx2.setTransform(DPR,0,0,DPR,0,0); cx2.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(function(p){ p.t++; if(p.t > p.life) return false;
+    var q = p.t/p.life; p.x += p.vx; p.y += p.vy;
+    if(p.k === 'smoke'){ p.vx *= .93; p.vy *= .93; cx2.globalAlpha = .85*(1-q); cx2.fillStyle = p.c; cx2.beginPath(); cx2.arc(p.x, p.y, p.s*(1 + q*1.6), 0, 7); cx2.fill(); }
+    else if(p.k === 'dot'){ cx2.globalAlpha = Math.sin(q*Math.PI)*.7; cx2.fillStyle = p.c; cx2.beginPath(); cx2.arc(p.x, p.y, p.s, 0, 7); cx2.fill(); }
+    else { p.vy += .12; p.vx *= .98; cx2.globalAlpha = 1-q; cx2.fillStyle = p.c; star(p.x, p.y, p.s*(1-q*.5), p.t*.1); }
+    return true; });
+  cx2.globalAlpha = 1;
 }
+function star(x, y, r, rot){ cx2.beginPath(); for(var i = 0; i < 8; i++){ var a = rot + i*Math.PI/4, rr = i % 2 ? r*.38 : r; cx2.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); } cx2.closePath(); cx2.fill(); }
+requestAnimationFrame(fxLoop);
+function flash(ms, op){ return anim($('flash'), [{opacity:op||1},{opacity:0}], {duration:ms||500, easing:'ease-out'}); }
+
+/* ---- 回す ---- */
+var RCOL = ['#ff4fd8','#ffc21a','#8a4dff','#1f9dff','#35c26a'], RSPK = [['#ff4fd8','#ffe36e','#3be0ff','#fff'],['#ffe36e','#fff3b0','#ffb800'],['#c9a8ff','#fff'],['#9fd6ff','#fff'],['#bdf0c8','#fff']];
 function startSpin(){
   if(busy) return; if(!coin){ openCoin(); return; }
   spins++; store.set('shumi-gacha-spins', spins);
   if(spins > 1 && (spins-1) % AD_EVERY === 0){ adBreak(go); } else go();
-  function go(){
-    busy = true; track('gacha-spin'); pending = pick();
-    $('mainbtn').disabled = true; $('hint').textContent = '';
-    if(!R){ setTimeout(showResult, 600); return; }
-    coinFly();
-  }
+  function go(){ busy = true; track('gacha-spin'); pending = pick(); $('mainbtn').disabled = true; $('hint').textContent = ''; $('tapme').classList.remove('on'); run(); }
 }
-function dropCapsule(){
-  var rar = AH[pending][6], col = CAP_COL[rar];
-  var g = new THREE.Group();
-  var topM = new THREE.MeshStandardMaterial({ color: col, roughness: .25, transparent: true, metalness: rar === 0 ? .5 : .05, emissive: rar === 0 ? 0x552244 : 0x000000 });
-  var botM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .35, transparent: true });
-  var top = new THREE.Mesh(new THREE.SphereGeometry(.34, 24, 16, 0, Math.PI*2, 0, Math.PI/2), topM);
-  var bot = new THREE.Mesh(new THREE.SphereGeometry(.34, 24, 16, 0, Math.PI*2, Math.PI/2, Math.PI/2), botM);
-  g.add(top); g.add(bot); g.userData = { t: 0, phase: 0, top: top, bot: bot };
-  scene.add(g); drop = g; sDrop();
-  $('hint').textContent = L.open; coin = null; refreshUI(); $('mainbtn').style.visibility = 'hidden'; $('hint').textContent = L.open;
-  if(rar <= 1) toast(rar === 0 ? '✨✨✨' : '✨');
+async function run(){
+  var rar = AH[pending][6];
+  /* コインが飛んで入る */
+  var from = $('coinicon').getBoundingClientRect(), to = mpt(P.slot), c = document.createElement('div');
+  c.className = 'coinfly'; c.textContent = coin.em; document.body.appendChild(c);
+  var fx0 = from.left + from.width/2, fy0 = from.top + from.height/2, mx = (fx0 + to.x)/2, my = Math.min(fy0, to.y) - 120;
+  await anim(c, [{transform:'translate('+fx0+'px,'+fy0+'px) rotateY(0) scale(1)'},{transform:'translate('+mx+'px,'+my+'px) rotateY(540deg) scale(1.25)', offset:.5},{transform:'translate('+to.x+'px,'+to.y+'px) rotateY(1080deg) scale(.35)'}], {duration:700, easing:'ease-in'});
+  c.remove(); sClink(); anim($('slotglow'), [{opacity:1},{opacity:0}], {duration:600});
+  coin = null; refreshUI(); $('coinbox').style.display = 'none'; $('mainbtn').style.visibility = 'hidden'; $('hint').textContent = '';
+  await wait(250);
+  /* ハンドルを回す（ガチャ、ガチャ） */
+  $('machine').classList.add('shake'); sCrank();
+  await anim($('himg'), [{transform:'rotate(0)'},{transform:'rotate(200deg)', offset:.45},{transform:'rotate(180deg)', offset:.55},{transform:'rotate(380deg)', offset:.92},{transform:'rotate(360deg)'}], {duration:1500, easing:'ease-in-out'});
+  $('machine').classList.remove('shake');
+  if(rar <= 1){ flash(400, .6); spark(innerWidth/2, mpt([.5,.42]).y, 30, RSPK[rar], 7, 50, 7); }
+  /* カプセルが出てくる */
+  var seq = rar === 0 ? [3,2,1,0] : rar === 1 ? [3,2,1] : rar === 2 && Math.random() < .5 ? [3,2] : [rar];
+  await dropCap(seq[0]);
+  for(var k = 1; k < seq.length; k++){ await wait(650); await rankUp(seq[k]); }
+  capState = 1; $('tapcap').textContent = L.open; $('tapcap').style.display = 'block';
 }
-function onTap(e){
-  if(drop && drop.userData.phase === 1){ openCapsule(); return; }
-  if(!busy && coin){
-    var rect = R.domElement.getBoundingClientRect(), m = new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1, -((e.clientY-rect.top)/rect.height)*2+1);
-    var rc = new THREE.Raycaster(); rc.setFromCamera(m, camera);
-    if(rc.intersectObject(machine, true).length) startSpin();
-  }
+function setCap(r){ capRar = r; $('capimg').src = IMG + 'cap' + r + '.webp'; $('capw').style.setProperty('--ac', RCOL[r]); }
+function capT(x, y, s, rot){ var S = parseFloat(getComputedStyle($('capw')).width); return 'translate('+(x - S/2)+'px,'+(y - S/2)+'px) scale('+s+') rotate('+(rot||0)+'deg)'; }
+async function dropCap(r){
+  var w = $('capw'), cs = Math.min(innerWidth*.5, 230); w.style.setProperty('--cs', cs + 'px');
+  setCap(r); $('captop').style.display = $('capbot').style.display = 'none'; $('capimg').style.display = 'block';
+  w.classList.remove('glow'); w.style.display = 'block';
+  var mr = $m(), ch = mpt(P.chute), s0 = (mr.width*.2)/cs, fy = mr.top + mr.height*P.floor - mr.width*.1;
+  sDrop();
+  await anim(w, [{transform:capT(ch.x, ch.y, s0*.7, 0), opacity:0},{transform:capT(ch.x, ch.y + 10, s0, 40), opacity:1, offset:.2},{transform:capT(ch.x + 30, fy, s0, 160), offset:.55},{transform:capT(ch.x + 50, fy - 40, s0, 230), offset:.72},{transform:capT(ch.x + 60, fy, s0, 300), offset:.86},{transform:capT(ch.x + 64, fy - 8, s0, 330), offset:.93},{transform:capT(ch.x + 66, fy, s0, 360)}], {duration:1100, easing:'ease-in', fill:'forwards'});
+  setTimeout(function(){ tone(260, .08, 'sine', .12); }, 600); setTimeout(function(){ tone(300, .06, 'sine', .08); }, 950);
+  await wait(250); $('dim').classList.add('on');
+  var cx = innerWidth/2, cy = innerHeight*.47;
+  await anim(w, [{transform:capT(ch.x + 66, fy, s0, 360)},{transform:capT(cx, cy, 1.08, 350), offset:.8},{transform:capT(cx, cy, 1, 360)}], {duration:700, easing:'cubic-bezier(.3,1.3,.5,1)', fill:'forwards'});
+  w.style.transform = capT(cx, cy, 1, 0); w.getAnimations().forEach(function(a){ a.cancel(); });
+  w.classList.add('glow'); spark(cx, cy, 16, RSPK[r], 5, 40, 6);
+  w.animate([{transform:capT(cx, cy, 1, -4)},{transform:capT(cx, cy, 1.03, 4)},{transform:capT(cx, cy, 1, -4)}], {duration:1400, iterations:Infinity, easing:'ease-in-out'});
 }
-function openCapsule(){
-  drop.userData.phase = 2; drop.userData.t = 0; puff(); sPop(AH[pending][6]); toast(L.pop || 'ボワン！');
+async function rankUp(r){
+  var w = $('capw'), cx = innerWidth/2, cy = innerHeight*.47;
+  for(var i = 0; i < 3; i++){ tone(600 + i*200, .06, 'square', .06); await anim(w, [{filter:'brightness(1)'},{filter:'brightness(2.2)'},{filter:'brightness(1)'}], {duration:220}); }
+  flash(450, .9); setCap(r); spark(cx, cy, 34, RSPK[r], 9, 55, 8); tone(880 + (3-r)*220, .35, 'triangle', .14);
 }
-function puff(){
-  for(var i = 0; i < 18; i++){
-    var s = new THREE.Mesh(new THREE.SphereGeometry(.22 + Math.random()*.2, 12, 8), new THREE.MeshBasicMaterial({ color: i % 3 ? 0xffffff : 0xffe36e, transparent: true, opacity: .85 }));
-    s.position.copy(drop.position); s.userData = { t: 0, v: new THREE.Vector3((Math.random()-.5)*4, Math.random()*3, (Math.random()-.5)*2) };
-    scene.add(s); burst.push(s);
-  }
+async function openCapsule(){
+  if(capState !== 1) return; capState = 2; $('tapcap').style.display = 'none';
+  var w = $('capw'), cx = innerWidth/2, cy = innerHeight*.47, rar = AH[pending][6];
+  w.getAnimations().forEach(function(a){ a.cancel(); }); w.style.transform = capT(cx, cy, 1, 0);
+  for(var i = 0; i < 3; i++){ tone(320 + i*60, .05, 'square', .07); await anim(w, [{transform:capT(cx, cy, 1, 0)},{transform:capT(cx, cy, 1.04, -10)},{transform:capT(cx, cy, 1.04, 10)},{transform:capT(cx, cy, 1, 0)}], {duration:260}); await wait(rar <= 1 ? 260 : 120); }
+  /* パカッ → ボワン */
+  $('captop').src = IMG + 'cap' + capRar + '_top.webp'; $('capbot').src = IMG + 'cap' + capRar + '_bot.webp';
+  $('capimg').style.display = 'none'; $('captop').style.display = $('capbot').style.display = 'block';
+  sPop(rar); flash(500, .95); toast(L.pop || 'ボワン！');
+  spark(cx, cy, 26, ['#ffffff','#fff8e6','#f3ecff'], 6, 70, 26, 'smoke'); spark(cx, cy, 40, RSPK[rar], 10, 60, 9);
+  anim($('captop'), [{transform:'none', opacity:1},{transform:'translate(-40%,-90%) rotate(-50deg)', opacity:0}], {duration:600, easing:'ease-out', fill:'forwards'});
+  await anim($('capbot'), [{transform:'none', opacity:1},{transform:'translate(30%,70%) rotate(30deg)', opacity:0}], {duration:600, easing:'ease-out', fill:'forwards'});
+  w.style.display = 'none'; w.classList.remove('glow'); $('dim').classList.remove('on');
+  showResult(); capState = 0;
+  $('coinbox').style.display = ''; refreshUI();
 }
+$('capw').addEventListener('click', openCapsule);
+$('himg').addEventListener('click', function(){ ac(); if(!busy && coin) startSpin(); });
 /* ---- 効果音（WebAudio。最初のタップで有効になる） ---- */
 var AC = null;
 function ac(){ try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
@@ -354,11 +395,14 @@ function showResult(){
   var gotb = (t1 > t0 ? '<div class="getb">'+TIER_EM[t1]+' '+esc(L.badgeGot(L.dai(h[1]), L.tiers[t1]))+'</div>' : '') + (r1 !== r0 ? '<div class="getb">🎖️ '+esc(r1)+'</div>' : '');
   if(gotb) setTimeout(function(){ [784,988,1175,1568].forEach(function(f,k){ setTimeout(function(){ tone(f, .3, 'square', .06); }, k*130); }); }, 900);
   var vs = L.vids ? L.vids(j) : ((L.vid && typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null);
-  var vid = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b></a>' : '';
+  var vidUnused = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b></a>' : '';
   var amzUrl = L.amzUrl(j), st = L.step(j);
-  $('rescard').innerHTML = '<span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span>'
-    + '<div class="hem">'+(DAI_EM[h[1]]||'🎁')+'</div><div class="hname">'+esc(L.name(j))+(isNew?'<span class="newtag">'+L.newt+'</span>':'')+'</div>'
-    + gotb + vid + '<p class="hdesc">'+esc(L.desc(j))+'</p>'
+  var art = vs ? '<a href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""></a><b>▶</b><span class="hc-em">'+(DAI_EM[h[1]]||'🎁')+'</span>' : (DAI_EM[h[1]]||'🎁');
+  $('rescard').innerHTML = '<div class="hcard r'+rar+'">'+(rar <= 1 ? '<div class="holo"></div>' : '')+'<div class="hc-in"><div class="hc-top"><span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span><span class="hc-no">No.'+id+'</span></div>'
+    + '<div class="hc-art">'+art+'</div>'
+    + '<div class="hc-name">'+esc(L.name(j))+(isNew?'<span class="newtag">'+L.newt+'</span>':'')+'</div><div class="hc-genre">'+(DAI_EM[h[1]]||'')+' '+esc(L.dai(h[1]))+'</div>'
+    + '<p class="hdesc">'+esc(L.desc(j))+'</p></div></div>'
+    + gotb
     + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(st.what)+'</a>' : '')
     + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+L.amz+'</a>' : '')
     + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
@@ -441,7 +485,7 @@ $('mainbtn').addEventListener('click', function(){ ac(); coin ? startSpin() : op
 $('brand').setAttribute('href', L.home);
 $('ctotal').textContent = AH.filter(function(h, j){ return L.allow(j); }).length;
 refreshUI();
-if(typeof THREE !== 'undefined') initGL(); else $('nogl').style.display = 'flex';
+$('mimg').src = IMG + 'machine.webp'; $('himg').src = IMG + 'handle.webp';
 track('gacha-open');
 </script>
 </body>
