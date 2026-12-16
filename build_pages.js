@@ -2580,6 +2580,7 @@ const urls = [
   [`${SITE}/sagasu.html`, '0.9'],
   [`${SITE}/asobireki.html`, '0.9'],
   [`${SITE}/yattemita.html`, '0.6'],
+  [`${SITE}/gacha.html`, '0.9'],
   [`${SITE}/teinengo.html`, '0.9'],
   ...listUrls.map(u => [`${SITE}/${u}`, '0.8']),
   ...recUrls.map(u => [`${SITE}/${u}`, '0.7']),
