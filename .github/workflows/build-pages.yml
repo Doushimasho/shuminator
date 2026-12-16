@@ -29,6 +29,8 @@ on:
       - "teinengo_master.js"
       - "hobbies_en_lite.js"
       - "en_quiz.html"
+      - "gacha.html"
+      - "en_gacha_L.js"
   workflow_dispatch:        # 手動実行ボタン
 
 permissions:

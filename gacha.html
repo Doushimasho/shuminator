@@ -76,10 +76,10 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 <div id="stage"></div>
 <div id="nogl">🎰</div>
 <div class="ui top">
-  <a class="brand" href="./">シュミネーター</a>
-  <h1>趣味ガチャ</h1>
-  <p class="quote">人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。</p>
-  <button class="coll" id="collbtn">📖 コレクション <span id="ccount">0</span> / 1060</button>
+  <a class="brand" href="./" id="brand">シュミネーター</a>
+  <h1 data-t="title">趣味ガチャ</h1>
+  <p class="quote" data-t="quote">人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。</p>
+  <button class="coll" id="collbtn">📖 <span data-t="collection">コレクション</span> <span id="ccount">0</span> / <span id="ctotal">1060</span></button>
 </div>
 <div class="ui bottom">
   <div class="coinbox" id="coinbox" style="display:none"><span class="coin" id="coinicon">🪙</span><span id="coinname"></span></div>
@@ -91,28 +91,28 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 <div class="panel" id="p-coin"><div class="sheet">
   <p class="qstep" id="qstep"></p>
   <h2 id="qtitle"></h2>
-  <p class="sub">コインの形が決まります</p>
+  <p class="sub" data-t="coinSub">コインの形が決まります</p>
   <div class="opts" id="qopts"></div>
-  <button class="close" id="qclose">やめる</button>
+  <button class="close" id="qclose" data-t="cancel">やめる</button>
 </div></div>
 
 <div class="panel" id="p-res"><div class="sheet" style="padding:14px">
   <div class="card" id="rescard"></div>
-  <button class="btn" id="again" style="margin-top:12px;font-size:18px;min-width:0;width:100%">もう1回まわす</button>
-  <button class="close" id="rclose">ガチャにもどる</button>
+  <button class="btn" id="again" style="margin-top:12px;font-size:18px;min-width:0;width:100%" data-t="again">もう1回まわす</button>
+  <button class="close" id="rclose" data-t="back">ガチャにもどる</button>
 </div></div>
 
 <div class="panel" id="p-coll"><div class="sheet">
-  <h2>📖 コレクション</h2>
+  <h2>📖 <span data-t="collection">コレクション</span></h2>
   <p class="sub" id="ctext"></p>
   <div class="cbar"><i id="cbari" style="width:0"></i></div>
   <div id="cdai" style="margin-top:10px"></div>
   <div class="cgrid" id="cgrid"></div>
-  <button class="close" id="cclose">とじる</button>
+  <button class="close" id="cclose" data-t="close">とじる</button>
 </div></div>
 
 <div class="panel" id="p-ad"><div class="adbox">
-  <p class="adlabel">ちょっとひと休み・PR</p>
+  <p class="adlabel" data-t="adLabel">ちょっとひと休み・PR</p>
   <div id="adbody"></div>
   <button class="btn gold" id="adskip" style="min-width:0;width:100%;margin-top:10px" disabled>あと <span id="adsec">5</span> 秒</button>
 </div></div>
@@ -123,9 +123,15 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 <script src="links.js"></script>
 <script>
 /* ======================= 設定（英語版はここを差し替える） ======================= */
+/*L_START*/
 var L = {
+  t:{title:'趣味ガチャ', quote:'人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。', collection:'コレクション', coinSub:'コインの形が決まります', cancel:'やめる', again:'もう1回まわす', back:'ガチャにもどる', close:'とじる', adLabel:'ちょっとひと休み・PR'},
+  adWait:function(n){ return 'あと <span id="adsec">' + n + '</span> 秒'; }, adDone:'ガチャにもどる', home:'./',
+  dai:function(d){ return d; }, allow:function(j){ return true; }, vid:true, ads:true,
+  amzUrl:function(j){ var id = j+1, h = AH[j], k = (typeof kitInfo === 'function') ? kitInfo(id) : null; if(k) return k.view; if(typeof TN_TOOL !== 'undefined' && TN_TOOL[j]){ var nm = h[0].replace(/\(.*?\)|（.*?）/g,''), q = TN_TOOL[j].indexOf(nm) >= 0 ? TN_TOOL[j] : nm + ' ' + TN_TOOL[j], u = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG_JS; return (typeof amz === 'function') ? amz(u) : u; } return ''; },
+  step:function(j){ var ps = (typeof partnerSteps === 'function') ? partnerSteps(j+1) : []; return ps[0] || null; },
   make:'コインを作る', spin:'ガチャをまわす', makeHint:'3つの質問に答えて、あなたのコインを作ろう', spinHint:'ボタンか、ハンドルをタップしてまわそう',
-  open:'カプセルをタップ！', coinOf:'のコイン', step:'しつもん ', qs:[
+  open:'カプセルをタップ！', coinOf:'のコイン', stepLabel:'しつもん ', qs:[
     {k:'mood', q:'いまの気分は？', a:[['😌','のんびり'],['🤩','わくわく']]},
     {k:'place', q:'どこで楽しみたい？', a:[['🏠','家で'],['🌳','外で']]},
     {k:'with', q:'誰と？', a:[['🙂','ひとりで'],['🙌','みんなで']]}],
@@ -135,8 +141,10 @@ var L = {
   coll:function(n){ return 'あつめた趣味 ' + n + ' / 1060'; }, collNone:'まだ何もありません。ガチャをまわそう！',
   adTitle:'今日のおすすめ', adNote:'※紹介リンク（広告）です', site:'https://doushimasho.github.io/shuminator', hobbyPath:'/hobby/', name:function(j){ return AH[j][0]; }, desc:function(j){ return AH[j][11]; }
 };
+/*L_END*/
 var DAI_EM = {'自然':'🌿','体を動かす':'🏃','暮らし':'🏡','旅・まち':'🗺️','アート・美':'🎨','食':'🍳','言葉・物語':'📖','観る':'🎭','ものづくり':'🧶','盤上・卓上':'♟️','音楽':'🎵','テック':'💻','ゲーム':'🎮','知・学び':'📚','整える':'🍵','乗り物':'🚃','装う':'👘','舞台・演芸':'🎤','人・まち・貢献':'🤝','ふしぎ':'🔮'};
-var COINS = { '000':['🌙','月のコイン'], '001':['🎐','風鈴のコイン'], '010':['🍃','葉っぱのコイン'], '011':['🏕️','たき火のコイン'], '100':['⭐','星のコイン'], '101':['🎪','お祭りのコイン'], '110':['⛰️','山のコイン'], '111':['☀️','太陽のコイン'] };
+var COINS0 = { '000':['🌙','月のコイン'], '001':['🎐','風鈴のコイン'], '010':['🍃','葉っぱのコイン'], '011':['🏕️','たき火のコイン'], '100':['⭐','星のコイン'], '101':['🎪','お祭りのコイン'], '110':['⛰️','山のコイン'], '111':['☀️','太陽のコイン'] };
+var COINS = L.coins || COINS0;
 var CAP_COL = [0xff4fd8, 0xffb800, 0x8a5ad6, 0x3c8fd6, 0x6aa84f];
 var AD_EVERY = 3;   /* 何回まわすごとに「ひと休み」を出すか */
 
@@ -145,7 +153,7 @@ function $(id){ return document.getElementById(id); }
 function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
 var store = { get:function(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
-var KEY = 'shumi-gacha-coll', coll = store.get(KEY, {}), spins = store.get('shumi-gacha-spins', 0);
+var KEY = L.key || 'shumi-gacha-coll', coll = store.get(KEY, {}), spins = store.get('shumi-gacha-spins', 0);
 var coin = null, busy = false, ans = {}, qi = 0;
 function collCount(){ return Object.keys(coll).length; }
 function refreshUI(){
@@ -158,7 +166,7 @@ function refreshUI(){
 function openCoin(){ ans = {}; qi = 0; showQ(); $('p-coin').classList.add('on'); }
 function showQ(){
   var q = L.qs[qi];
-  $('qstep').textContent = L.step + (qi+1) + ' / ' + L.qs.length; $('qtitle').textContent = q.q;
+  $('qstep').textContent = L.stepLabel + (qi+1) + ' / ' + L.qs.length; $('qtitle').textContent = q.q;
   $('qopts').innerHTML = q.a.map(function(a,i){ return '<button class="opt" data-i="'+i+'"><span>'+a[0]+'</span>'+a[1]+'</button>'; }).join('');
 }
 $('qopts').addEventListener('click', function(e){
@@ -177,6 +185,7 @@ function pick(){
   var w = [], tot = 0;
   for(var j = 0; j < AH.length; j++){
     var h = AH[j], hv = h[2], s = 1, kz = h[3];
+    if(!L.allow(j)){ w.push(0); continue; }
     if(coin){
       if(coin.key[0] === '0'){ if(+hv[ci('静穏')] >= 2) s *= 1.8; } else { if(+hv[ci('高揚')] >= 2 || +hv[ci('躍動')] >= 2) s *= 1.8; }
       if(coin.key[1] === '0'){ if(h[4] <= 1) s *= 2; else if(h[4] >= 3) s *= .3; } else { if(h[4] >= 3) s *= 2; else if(h[4] <= 1) s *= .3; }
@@ -242,12 +251,14 @@ function initGL(){
   }catch(e){ $('nogl').style.display = 'flex'; }
 }
 function fit(){ var asp = camera.aspect; camera.position.z = asp < .7 ? 14.5 : 10; camera.position.y = asp < .7 ? .4 : 1.2; camera.lookAt(0, .1, 0); }
-var spinT = -1, shakeT = -1, T = 0;
+var spinT = -1, shakeT = -1, T = 0, coinM = null, coinT = -1;
+function coinFly(){ sClink(); coinM = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .06, 32), new THREE.MeshStandardMaterial({ color: 0xffd34d, metalness: .7, roughness: .25 })); coinM.rotation.x = Math.PI/2; scene.add(coinM); coinT = 0; }
 function loop(){
   requestAnimationFrame(loop);
   var dt = Math.min(.05, clock.getDelta()); T += dt; var t = T;
   machine.rotation.y = Math.sin(t*.4) * .18;
   caps.forEach(function(c){ var u = c.userData; var k = shakeT >= 0 ? 6 : 1; c.position.y = u.y0 + Math.sin(t*u.sp*k + u.a) * (shakeT >= 0 ? .12 : .03); c.rotation.y += .005*k; });
+  if(coinT >= 0){ coinT += dt; var cq = Math.min(1, coinT/.55); var sx = .95*Math.cos(machine.rotation.y), sz = 1.7; coinM.position.set(sx*cq + (1-cq)*1.6, .15 + Math.sin(cq*Math.PI)*.9 + (1-cq)*-.4, sz*cq + (1-cq)*4.5); coinM.rotation.z += dt*14; if(cq >= 1){ scene.remove(coinM); coinM = null; coinT = -1; spinT = 0; shakeT = 0; sCrank(); } }
   if(spinT >= 0){ spinT += dt; handle.rotation.z = -Math.min(1, spinT/1.1) * Math.PI*2; if(spinT > 1.2){ spinT = -1; shakeT = -1; dropCapsule(); } }
   if(drop){
     var d = drop.userData; d.t += dt;
@@ -267,7 +278,7 @@ function startSpin(){
     busy = true; track('gacha-spin'); pending = pick();
     $('mainbtn').disabled = true; $('hint').textContent = '';
     if(!R){ setTimeout(showResult, 600); return; }
-    spinT = 0; shakeT = 0;
+    coinFly();
   }
 }
 function dropCapsule(){
@@ -278,7 +289,7 @@ function dropCapsule(){
   var top = new THREE.Mesh(new THREE.SphereGeometry(.34, 24, 16, 0, Math.PI*2, 0, Math.PI/2), topM);
   var bot = new THREE.Mesh(new THREE.SphereGeometry(.34, 24, 16, 0, Math.PI*2, Math.PI/2, Math.PI/2), botM);
   g.add(top); g.add(bot); g.userData = { t: 0, phase: 0, top: top, bot: bot };
-  scene.add(g); drop = g;
+  scene.add(g); drop = g; sDrop();
   $('hint').textContent = L.open; coin = null; refreshUI(); $('mainbtn').style.visibility = 'hidden'; $('hint').textContent = L.open;
   if(rar <= 1) toast(rar === 0 ? '✨✨✨' : '✨');
 }
@@ -291,7 +302,7 @@ function onTap(e){
   }
 }
 function openCapsule(){
-  drop.userData.phase = 2; drop.userData.t = 0; puff(); toast('ボワン！');
+  drop.userData.phase = 2; drop.userData.t = 0; puff(); sPop(AH[pending][6]); toast(L.pop || 'ボワン！');
 }
 function puff(){
   for(var i = 0; i < 18; i++){
@@ -300,27 +311,33 @@ function puff(){
     scene.add(s); burst.push(s);
   }
 }
+/* ---- 効果音（WebAudio。最初のタップで有効になる） ---- */
+var AC = null;
+function ac(){ try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
+function tone(f, d, type, vol, slide){ var a = ac(); if(!a) return; var o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if(slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d); }
+function sClink(){ tone(1800, .12, 'triangle', .12); setTimeout(function(){ tone(2400, .18, 'triangle', .1); }, 70); }
+function sCrank(){ for(var i = 0; i < 6; i++) setTimeout(function(){ tone(220, .05, 'square', .06); }, i*170); }
+function sDrop(){ tone(500, .25, 'sine', .15, 140); setTimeout(function(){ tone(300, .12, 'sine', .1, 200); }, 260); }
+function sPop(rar){ var a = ac(); if(!a) return; var n = a.sampleRate * .35, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for(var i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2); var src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = .35; src.connect(g); g.connect(a.destination); src.start();
+  var notes = rar === 0 ? [523,659,784,1047,1319] : rar === 1 ? [523,659,784,1047] : [523,784]; notes.forEach(function(f, k){ setTimeout(function(){ tone(f, .25, 'triangle', .12); }, 120 + k*110); }); }
 function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 900); }
 
 /* ======================= 結果 ======================= */
 function showResult(){
   var j = pending, h = AH[j], id = j+1, rar = h[6], isNew = !coll[id];
   coll[id] = (coll[id] || 0) + 1; store.set(KEY, coll); refreshUI();
-  var vs = (typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null;
+  var vs = (L.vid && typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null;
   var vid = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b></a>' : '';
-  var amzUrl = '', k = (typeof kitInfo === 'function') ? kitInfo(id) : null;
-  if(k) amzUrl = k.view;
-  else if(typeof TN_TOOL !== 'undefined' && TN_TOOL[j]){ var nm = h[0].replace(/\(.*?\)|（.*?）/g,''), q = TN_TOOL[j].indexOf(nm) >= 0 ? TN_TOOL[j] : nm + ' ' + TN_TOOL[j]; amzUrl = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG_JS; if(typeof amz === 'function') amzUrl = amz(amzUrl); }
-  var ps = (typeof partnerSteps === 'function') ? partnerSteps(id) : [];
+  var amzUrl = L.amzUrl(j), st = L.step(j);
   $('rescard').innerHTML = '<span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span>'
     + '<div class="hem">'+(DAI_EM[h[1]]||'🎁')+'</div><div class="hname">'+esc(L.name(j))+(isNew?'<span class="newtag">'+L.newt+'</span>':'')+'</div>'
     + vid + '<p class="hdesc">'+esc(L.desc(j))+'</p>'
-    + (ps[0] ? '<a class="act a-try" href="'+esc(ps[0].url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(ps[0].what)+'</a>' : '')
+    + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(st.what)+'</a>' : '')
     + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+L.amz+'</a>' : '')
     + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
     + '<a class="act a-x" id="xshare" href="#" data-goatcounter-click="gacha-share">𝕏 '+L.share+'</a>'
     + '<p class="small">'+L.adNote+'</p>';
-  $('xshare').onclick = function(e){ e.preventDefault(); var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(L.shareText(L.rar[rar], L.name(j))) + '&url=' + encodeURIComponent(L.site + '/gacha.html'); var w = window.open(u, '_blank'); if(!w) location.href = u; };
+  $('xshare').onclick = function(e){ e.preventDefault(); var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(L.shareText(L.rar[rar], L.name(j))) + '&url=' + encodeURIComponent(L.site + '/gacha.html?p=gx'); var w = window.open(u, '_blank'); if(!w) location.href = u; };
   $('p-res').classList.add('on'); track('gacha-result'); busy = false; $('mainbtn').disabled = false; $('mainbtn').style.visibility = 'visible';
 }
 $('again').addEventListener('click', function(){ $('p-res').classList.remove('on'); openCoin(); });
@@ -331,8 +348,8 @@ function openColl(){
   var ids = Object.keys(coll).map(Number).sort(function(a,b){ return AH[a-1][6] - AH[b-1][6]; }), n = ids.length;
   $('ctext').textContent = L.coll(n); $('cbari').style.width = (n*100/AH.length) + '%';
   var byDai = {}, tot = {};
-  AH.forEach(function(h, j){ tot[h[1]] = (tot[h[1]]||0) + 1; if(coll[j+1]) byDai[h[1]] = (byDai[h[1]]||0) + 1; });
-  $('cdai').innerHTML = Object.keys(tot).map(function(d){ return '<div class="dai"><span>'+(DAI_EM[d]||'')+' '+d+'</span><b>'+(byDai[d]||0)+' / '+tot[d]+'</b></div>'; }).join('');
+  AH.forEach(function(h, j){ if(!L.allow(j)) return; tot[h[1]] = (tot[h[1]]||0) + 1; if(coll[j+1]) byDai[h[1]] = (byDai[h[1]]||0) + 1; });
+  $('cdai').innerHTML = Object.keys(tot).map(function(d){ return '<div class="dai"><span>'+(DAI_EM[d]||'')+' '+L.dai(d)+'</span><b>'+(byDai[d]||0)+' / '+tot[d]+'</b></div>'; }).join('');
   $('cgrid').innerHTML = n ? ids.map(function(id){ var h = AH[id-1]; return '<a class="citem r'+h[6]+'" href="'+L.site+L.hobbyPath+id+'.html?p=471"><span>'+(DAI_EM[h[1]]||'🎁')+'</span>'+esc(L.name(id-1))+'<br><small style="color:#a08a70">'+L.star[h[6]]+'</small></a>'; }).join('') : '<p class="sub" style="grid-column:1/-1">'+L.collNone+'</p>';
   $('p-coll').classList.add('on'); track('gacha-coll');
 }
@@ -343,18 +360,22 @@ $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('
    Google の H5 ゲーム広告（Ad Placement API）が承認されたら、ここで adBreak() を呼ぶ。
    それまでは、自分のおすすめ（紹介リンク）を5秒見せる。 */
 function adBreak(done){
+  if(!L.ads){ done(); return; }
   if(typeof window.adBreak === 'function' && window.__h5ads){ window.adBreak({ type: 'next', name: 'gacha-break', afterAd: done, adBreakDone: function(){ done(); } }); return; }
   var ids = Object.keys(typeof STARTER_KITS !== 'undefined' ? STARTER_KITS : {}).map(Number).filter(function(i){ return i <= AH.length; });
   var id = ids[Math.floor(Math.random()*ids.length)], k = id && kitInfo(id);
   $('adbody').innerHTML = k ? '<h2 style="margin:6px 0;color:#6b3fb0;font-size:19px">'+L.adTitle+'</h2><div style="font-size:44px">'+(DAI_EM[AH[id-1][1]]||'🎁')+'</div><b style="font-size:18px">'+esc(k.t)+'</b><p style="font-size:14px;margin:6px 0">'+esc(k.why)+'</p><a class="act a-amz" href="'+esc(k.view)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-adclick">🛒 '+L.amz+'</a><p class="small">'+L.adNote+'</p>' : '';
   if(!k){ done(); return; }
-  var sec = 5; $('adskip').disabled = true; $('adskip').innerHTML = 'あと <span id="adsec">5</span> 秒';
+  var sec = 5; $('adskip').disabled = true; $('adskip').innerHTML = L.adWait(5);
   $('p-ad').classList.add('on'); track('gacha-adbreak');
-  var iv = setInterval(function(){ sec--; if(sec > 0){ $('adsec').textContent = sec; } else { clearInterval(iv); $('adskip').disabled = false; $('adskip').textContent = 'ガチャにもどる'; } }, 1000);
+  var iv = setInterval(function(){ sec--; if(sec > 0){ $('adsec').textContent = sec; } else { clearInterval(iv); $('adskip').disabled = false; $('adskip').textContent = L.adDone; } }, 1000);
   $('adskip').onclick = function(){ $('p-ad').classList.remove('on'); done(); };
 }
 
-$('mainbtn').addEventListener('click', function(){ coin ? startSpin() : openCoin(); });
+$('mainbtn').addEventListener('click', function(){ ac(); coin ? startSpin() : openCoin(); });
+[].forEach.call(document.querySelectorAll('[data-t]'), function(el){ var k = el.getAttribute('data-t'); if(L.t[k]) el.innerHTML = L.t[k]; });
+$('brand').setAttribute('href', L.home);
+$('ctotal').textContent = AH.filter(function(h, j){ return L.allow(j); }).length;
 refreshUI();
 if(typeof THREE !== 'undefined') initGL(); else $('nogl').style.display = 'flex';
 track('gacha-open');

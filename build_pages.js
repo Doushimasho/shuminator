@@ -2286,6 +2286,7 @@ function enHomePage() {
   s += `\n<div class="card"><h1>Find a hobby you didn't know existed</h1><div class="rule"></div>`;
   s += `\n<p class="desc">Most people can name twenty or thirty hobbies. There are well over a thousand. Hobbinator comes from Japan's hobby finder <b>Shuminator</b>, with ${N} hobbies and how each one deepens if you keep going.</p>`;
   s += `\n<a class="bigcta" href="${EN_SITE}/quiz.html?p=e0" data-goatcounter-click="en-home-quiz">Take the 1-minute hobby quiz →</a>`;
+  s += `\n<a class="bigcta" href="${EN_SITE}/gacha.html?p=e0g" data-goatcounter-click="en-home-gacha" style="background:linear-gradient(180deg,#ffe36e,#f5b500);color:#5a3a00">🎰 Spin the Hobby Gacha</a>`;
   s += `\n<p style="font-size:13px;color:#7d726a;text-align:center;margin:0 0 6px">Tap what you've always loved and get three hobbies that fit you. Free, no sign-up.</p>`;
   s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a></div>`;
   // よく知られた趣味をジャンルごとに1つずつ
@@ -2331,6 +2332,33 @@ if (EN_IDS.length) {
       .replace('__TL__', JSON.stringify(EN_TL)).replace('__MORE__', JSON.stringify(EN_ROUNDUPS.slice(0, 8).map(r => [r.slug + '.html', r.short])));
     fs.writeFileSync(path.join('en', 'quiz.html'), q); enUrls.push(`${EN_SITE}/quiz.html`);
   } catch (e) { console.warn('en_quiz.html がないので英語の簡易診断は作りません'); }
+  // 英語の趣味ガチャ（gacha.html の文言・データの部分を英語に差し替えて en/gacha.html を作る）
+  try {
+    let g = fs.readFileSync('gacha.html', 'utf8');
+    const enL = fs.readFileSync('en_gacha_L.js', 'utf8');
+    g = g.slice(0, g.indexOf('/*L_START*/')) + enL + g.slice(g.indexOf('/*L_END*/') + '/*L_END*/'.length);
+    const head = `<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hobby Gacha｜Make a coin, spin the machine, get a new hobby｜Hobbinator</title>
+<meta name="description" content="Answer 3 quick questions to make a coin, spin the gacha machine, and a capsule pops out with a hobby you might love. Collect over 1,000 hobbies, including rare ones. Free, no sign-up.">
+<link rel="canonical" href="${EN_SITE}/gacha.html">
+<link rel="alternate" hreflang="en" href="${EN_SITE}/gacha.html">
+<link rel="alternate" hreflang="ja" href="${SITE}/gacha.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hobby Gacha: spin the machine, get a new hobby">
+<meta property="og:description" content="Make a coin, spin, and collect hobbies from over 1,000.">
+<meta property="og:image" content="${SITE}/ogp.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="${SITE}/favicon-32.png">
+`;
+    g = g.slice(0, g.indexOf('<html lang="ja">')) + head + g.slice(g.indexOf('<script data-goatcounter'));
+    g = g.replace('<script src="asobi_data.js"></script>\n<script src="teinengo_data.js"></script>\n<script src="links.js"></script>',
+      '<script src="../asobi_data.js"></script>\n<script src="en_data.js"></script>\n<script>var EN_AMZ_TAG = ' + JSON.stringify(AMAZON_US_TAG) + '; var EN_DAI = ' + JSON.stringify(DAI_EN) + ';</script>');
+    g = g.replace('id="brand">シュミネーター</a>', 'id="brand">Hobbinator</a>');
+    fs.writeFileSync(path.join('en', 'gacha.html'), g); enUrls.push(`${EN_SITE}/gacha.html`);
+  } catch (e) { console.warn('英語の趣味ガチャを作れませんでした:', e.message); }
   fs.writeFileSync(path.join('en', 'japanese-hobbies.html'), enJapanesePage());
   enUrls.unshift(`${EN_SITE}/`, `${EN_SITE}/japanese-hobbies.html`);
   console.log('英語版:', EN_IDS.length, '種 + トップ・一覧');
