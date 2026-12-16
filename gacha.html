@@ -64,6 +64,12 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 .citem span{display:block;font-size:26px}
 .citem.r0{border-color:#ff4fd8}.citem.r1{border-color:#e0a400}
 .dai{display:flex;justify-content:space-between;font-size:13.5px;border-bottom:1px dashed #eadfc8;padding:5px 2px;text-align:left}
+.badge{display:inline-block;min-width:1.4em}
+.rank{display:inline-block;background:#6b3fb0;color:#fff;border-radius:999px;padding:3px 14px;font-weight:900;font-size:15px;margin:2px 0 6px}
+.rrow{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12.5px;margin:6px 0}
+.rrow span{background:#f3eefc;border-radius:8px;padding:2px 8px;color:#5a3a96;font-weight:700}
+.getb{background:linear-gradient(90deg,#fff1b8,#ffe0f4);border:2px solid #f5c400;border-radius:14px;padding:10px;margin:8px 0;font-weight:900;font-size:15.5px;color:#7a4b12}
+#cimg{width:100%;border-radius:14px;margin-top:10px;display:none}
 /* 広告休憩 */
 .adbox{background:#fff;color:#3a2a20;border-radius:20px;max-width:380px;width:100%;padding:18px;text-align:center}
 .adlabel{font-size:11px;color:#a08a70;letter-spacing:.1em}
@@ -104,8 +110,13 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 
 <div class="panel" id="p-coll"><div class="sheet">
   <h2>📖 <span data-t="collection">コレクション</span></h2>
+  <div id="crank"></div>
   <p class="sub" id="ctext"></p>
   <div class="cbar"><i id="cbari" style="width:0"></i></div>
+  <div class="rrow" id="crar"></div>
+  <button class="btn gold" id="cshot" style="min-width:0;width:100%;font-size:16px;padding:12px;margin:6px 0">📸 <span data-t="img">画像にして保存・シェア</span></button>
+  <img id="cimg" alt="">
+  <p class="small" id="cimghint" style="display:none" data-t="imgHint">画像を長押しでも保存できます</p>
   <div id="cdai" style="margin-top:10px"></div>
   <div class="cgrid" id="cgrid"></div>
   <button class="close" id="cclose" data-t="close">とじる</button>
@@ -125,7 +136,7 @@ h1{margin:2px 0 0;font-size:30px;letter-spacing:.08em;text-shadow:0 3px 0 #b8327
 /* ======================= 設定（英語版はここを差し替える） ======================= */
 /*L_START*/
 var L = {
-  t:{title:'趣味ガチャ', quote:'人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。', collection:'コレクション', coinSub:'コインの形が決まります', cancel:'やめる', again:'もう1回まわす', back:'ガチャにもどる', close:'とじる', adLabel:'ちょっとひと休み・PR'},
+  t:{title:'趣味ガチャ', quote:'人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。', collection:'コレクション', coinSub:'コインの形が決まります', cancel:'やめる', again:'もう1回まわす', back:'ガチャにもどる', close:'とじる', adLabel:'ちょっとひと休み・PR', img:'画像にして保存・シェア', imgHint:'画像を長押しでも保存できます'},
   adWait:function(n){ return 'あと <span id="adsec">' + n + '</span> 秒'; }, adDone:'ガチャにもどる', home:'./',
   dai:function(d){ return d; }, allow:function(j){ return true; }, vid:true, ads:true,
   amzUrl:function(j){ var id = j+1, h = AH[j], k = (typeof kitInfo === 'function') ? kitInfo(id) : null; if(k) return k.view; if(typeof TN_TOOL !== 'undefined' && TN_TOOL[j]){ var nm = h[0].replace(/\(.*?\)|（.*?）/g,''), q = TN_TOOL[j].indexOf(nm) >= 0 ? TN_TOOL[j] : nm + ' ' + TN_TOOL[j], u = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG_JS; return (typeof amz === 'function') ? amz(u) : u; } return ''; },
@@ -139,6 +150,9 @@ var L = {
   more:'この趣味をくわしく見る', amz:'道具をAmazonで見る', vid:'動画で見る', newt:'NEW',
   share:'Xでシェア', shareText:function(r,n){ return '趣味ガチャを回したら【' + r + '】「' + n + '」が出た！ #趣味ガチャ #シュミネーター'; },
   coll:function(n){ return 'あつめた趣味 ' + n + ' / 1060'; }, collNone:'まだ何もありません。ガチャをまわそう！',
+  tiers:['ブロンズ','シルバー','ゴールド','コンプリート'], badgeGot:function(d,t){ return '「' + d + '」の' + t + 'バッジを手に入れた！'; },
+  ranks:[[0,'趣味の見習い'],[10,'趣味さがし人'],[30,'趣味コレクター'],[100,'趣味マスター'],[300,'趣味博士'],[600,'趣味仙人'],[1000,'趣味の神']],
+  imgTitle:'趣味ガチャ コレクション', imgRare:'レアな趣味', imgShareText:function(n,r){ return '趣味ガチャで ' + n + ' 種の趣味をあつめて【' + r + '】になった！ #趣味ガチャ #シュミネーター'; }, imgFile:'shumi-gacha.png',
   adTitle:'今日のおすすめ', adNote:'※紹介リンク（広告）です', site:'https://doushimasho.github.io/shuminator', hobbyPath:'/hobby/', name:function(j){ return AH[j][0]; }, desc:function(j){ return AH[j][11]; }
 };
 /*L_END*/
@@ -322,16 +336,26 @@ function sPop(rar){ var a = ac(); if(!a) return; var n = a.sampleRate * .35, buf
   var notes = rar === 0 ? [523,659,784,1047,1319] : rar === 1 ? [523,659,784,1047] : [523,784]; notes.forEach(function(f, k){ setTimeout(function(){ tone(f, .25, 'triangle', .12); }, 120 + k*110); }); }
 function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 900); }
 
+/* ======================= バッジ・称号 ======================= */
+var TIER_N = [3, 10, 25], TIER_EM = ['🥉','🥈','🥇','👑'];
+function daiStats(){ var got = {}, tot = {}; AH.forEach(function(h, j){ if(!L.allow(j)) return; tot[h[1]] = (tot[h[1]]||0) + 1; if(coll[j+1]) got[h[1]] = (got[h[1]]||0) + 1; }); return {got:got, tot:tot}; }
+function tierOf(g, t){ if(!g) return -1; if(g >= t) return 3; for(var k = 2; k >= 0; k--) if(g >= Math.min(TIER_N[k], t)) return k; return -1; }
+function rankOf(n){ var r = L.ranks[0][1]; L.ranks.forEach(function(x){ if(n >= x[0]) r = x[1]; }); return r; }
+
 /* ======================= 結果 ======================= */
 function showResult(){
   var j = pending, h = AH[j], id = j+1, rar = h[6], isNew = !coll[id];
+  var st0 = daiStats(), t0 = tierOf(st0.got[h[1]], st0.tot[h[1]]), r0 = rankOf(collCount());
   coll[id] = (coll[id] || 0) + 1; store.set(KEY, coll); refreshUI();
+  var st1 = daiStats(), t1 = tierOf(st1.got[h[1]], st1.tot[h[1]]), r1 = rankOf(collCount());
+  var gotb = (t1 > t0 ? '<div class="getb">'+TIER_EM[t1]+' '+esc(L.badgeGot(L.dai(h[1]), L.tiers[t1]))+'</div>' : '') + (r1 !== r0 ? '<div class="getb">🎖️ '+esc(r1)+'</div>' : '');
+  if(gotb) setTimeout(function(){ [784,988,1175,1568].forEach(function(f,k){ setTimeout(function(){ tone(f, .3, 'square', .06); }, k*130); }); }, 900);
   var vs = (L.vid && typeof TN_VID !== 'undefined' && TN_VID[j]) ? TN_VID[j] : null;
   var vid = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b></a>' : '';
   var amzUrl = L.amzUrl(j), st = L.step(j);
   $('rescard').innerHTML = '<span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span>'
     + '<div class="hem">'+(DAI_EM[h[1]]||'🎁')+'</div><div class="hname">'+esc(L.name(j))+(isNew?'<span class="newtag">'+L.newt+'</span>':'')+'</div>'
-    + vid + '<p class="hdesc">'+esc(L.desc(j))+'</p>'
+    + gotb + vid + '<p class="hdesc">'+esc(L.desc(j))+'</p>'
     + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(st.what)+'</a>' : '')
     + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+L.amz+'</a>' : '')
     + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
@@ -345,14 +369,51 @@ $('rclose').addEventListener('click', function(){ $('p-res').classList.remove('o
 
 /* ======================= コレクション ======================= */
 function openColl(){
-  var ids = Object.keys(coll).map(Number).sort(function(a,b){ return AH[a-1][6] - AH[b-1][6]; }), n = ids.length;
-  $('ctext').textContent = L.coll(n); $('cbari').style.width = (n*100/AH.length) + '%';
-  var byDai = {}, tot = {};
-  AH.forEach(function(h, j){ if(!L.allow(j)) return; tot[h[1]] = (tot[h[1]]||0) + 1; if(coll[j+1]) byDai[h[1]] = (byDai[h[1]]||0) + 1; });
-  $('cdai').innerHTML = Object.keys(tot).map(function(d){ return '<div class="dai"><span>'+(DAI_EM[d]||'')+' '+L.dai(d)+'</span><b>'+(byDai[d]||0)+' / '+tot[d]+'</b></div>'; }).join('');
+  var ids = Object.keys(coll).map(Number).sort(function(a,b){ return AH[a-1][6] - AH[b-1][6]; }), n = ids.length, all = +$('ctotal').textContent;
+  $('crank').innerHTML = '<span class="rank">🎖️ '+esc(rankOf(n))+'</span>';
+  $('ctext').textContent = L.coll(n); $('cbari').style.width = (n*100/all) + '%';
+  var rc = [0,0,0,0,0]; ids.forEach(function(id){ rc[AH[id-1][6]]++; });
+  $('crar').innerHTML = rc.map(function(c, r){ return '<span>'+L.rar[r]+' '+c+'</span>'; }).join('');
+  var st = daiStats();
+  $('cdai').innerHTML = Object.keys(st.tot).map(function(d){ var t = tierOf(st.got[d], st.tot[d]); return '<div class="dai"><span>'+(DAI_EM[d]||'')+' '+L.dai(d)+' <span class="badge">'+(t >= 0 ? TIER_EM[t] : '')+'</span></span><b>'+(st.got[d]||0)+' / '+st.tot[d]+'</b></div>'; }).join('');
   $('cgrid').innerHTML = n ? ids.map(function(id){ var h = AH[id-1]; return '<a class="citem r'+h[6]+'" href="'+L.site+L.hobbyPath+id+'.html?p=471"><span>'+(DAI_EM[h[1]]||'🎁')+'</span>'+esc(L.name(id-1))+'<br><small style="color:#a08a70">'+L.star[h[6]]+'</small></a>'; }).join('') : '<p class="sub" style="grid-column:1/-1">'+L.collNone+'</p>';
+  $('cshot').style.display = n ? 'block' : 'none'; $('cimg').style.display = 'none'; $('cimghint').style.display = 'none';
   $('p-coll').classList.add('on'); track('gacha-coll');
 }
+/* コレクションを1枚の画像にする */
+function collImage(){
+  var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  var F = '"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif';
+  function fit(t, px, maxW, wt){ for(; px > 18; px -= 2){ x.font = wt + ' ' + px + 'px ' + F; if(x.measureText(t).width <= maxW) return t; } while(t.length > 2 && x.measureText(t + '…').width > maxW) t = t.slice(0, -1); return t + '…'; }
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1660'); g.addColorStop(1, '#5b2a8c'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center'; x.fillStyle = '#ffe36e'; x.font = '900 64px ' + F; x.fillText('🎰 ' + L.imgTitle, W/2, 110);
+  var ids = Object.keys(coll).map(Number), n = ids.length, all = +$('ctotal').textContent;
+  x.fillStyle = '#fff'; x.font = '900 120px ' + F; x.fillText(n + ' / ' + all, W/2, 260);
+  x.fillStyle = '#6b3fb0'; x.beginPath(); x.roundRect ? x.roundRect(W/2-260, 290, 520, 76, 38) : x.rect(W/2-260, 290, 520, 76); x.fill();
+  x.fillStyle = '#fff'; x.font = '900 44px ' + F; x.fillText('🎖️ ' + rankOf(n), W/2, 344);
+  var st = daiStats(), ds = Object.keys(st.tot), cw = W/4, ch = 118, y0 = 400;
+  ds.forEach(function(d, k){ var cx = (k%4)*cw + cw/2, cy = y0 + Math.floor(k/4)*ch, t = tierOf(st.got[d], st.tot[d]);
+    x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(cx - cw/2 + 8, cy, cw - 16, ch - 12);
+    x.font = '44px ' + F; x.fillStyle = '#fff'; x.fillText((DAI_EM[d]||'') + (t >= 0 ? TIER_EM[t] : ''), cx, cy + 50);
+    x.fillStyle = '#e7dcff'; x.fillText(fit(L.dai(d) + ' ' + (st.got[d]||0) + '/' + st.tot[d], 26, cw - 28, '700'), cx, cy + 92); });
+  var yr = y0 + Math.ceil(ds.length/4)*ch + 40;
+  var top = ids.sort(function(a,b){ return AH[a-1][6] - AH[b-1][6]; }).slice(0, 6);
+  x.fillStyle = '#ffe36e'; x.font = '900 40px ' + F; x.fillText('★ ' + L.imgRare + ' ★', W/2, yr);
+  x.fillStyle = '#fff';
+  top.forEach(function(id, k){ x.fillText(fit(L.star[AH[id-1][6]] + ' ' + L.name(id-1), 34, W/2 - 40, '700'), (k%2 ? W*3/4 : W/4), yr + 60 + Math.floor(k/2)*52); });
+  x.fillStyle = '#cdbdf5'; x.fillText(fit(L.t.quote.replace(/<br>/g, ' '), 30, W - 60, '700'), W/2, H - 90); x.font = '700 30px ' + F;
+  x.fillText(L.site.replace('https://', '') + '/' + (L.home === './' ? 'gacha.html' : ''), W/2, H - 44);
+  return c;
+}
+$('cshot').addEventListener('click', function(){
+  var c = collImage(), n = collCount(), txt = L.imgShareText(n, rankOf(n)) + ' ' + L.site + '/gacha.html?p=gc';
+  $('cimg').src = c.toDataURL('image/png'); $('cimg').style.display = 'block'; $('cimghint').style.display = 'block'; track('gacha-collimg');
+  c.toBlob(function(b){
+    var f = b && window.File ? new File([b], L.imgFile, {type:'image/png'}) : null;
+    if(f && navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f], text:txt}).catch(function(){}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = L.imgFile; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+});
 $('collbtn').addEventListener('click', openColl);
 $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
 
