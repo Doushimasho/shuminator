@@ -2109,7 +2109,7 @@ document.getElementById('saq').addEventListener('keydown',function(e){ if((e.met
 //  hobbies_en.js に訳がある趣味だけ en/hobby/N.html を作る（N は日本語版と同じ番号）。
 //  日本語版の個別ページとは hreflang で相互に結ぶ。
 // ============================================================
-const AMAZON_US_TAG = '';   // Amazon.com アソシエイト（米国）に登録したら、トラッキングIDをここに入れる
+const AMAZON_US_TAG = 'hobbinator-20';   // Amazon.com アソシエイト（米国）に登録したら、トラッキングIDをここに入れる
 function loadHobbiesEn() {
   try {
     const t = fs.readFileSync('hobbies_en.js', 'utf8');

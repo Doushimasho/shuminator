@@ -27,6 +27,6 @@ var L = {
   tiers:['Bronze','Silver','Gold','Complete'], badgeGot:function(d,t){ return t + ' badge unlocked: ' + d + '!'; },
   ranks:[[0,'Hobby Rookie'],[10,'Hobby Seeker'],[30,'Hobby Collector'],[100,'Hobby Master'],[300,'Hobby Professor'],[600,'Hobby Sage'],[1000,'Hobby Legend']],
   imgTitle:'Hobby Gacha Collection', imgRare:'Rarest finds', imgShareText:function(n,r){ return 'I have collected ' + n + ' hobbies on the Hobby Gacha and reached ' + r + '! #HobbyGacha'; }, imgFile:'hobby-gacha.png',
-  adTitle:'', adNote:'Some links are affiliate links.', site:'https://doushimasho.github.io/shuminator/en', hobbyPath:'/hobby/', name:function(j){ return EN_H[j][0]; }, desc:function(j){ return EN_H[j][1]; }
+  adTitle:'', adNote:'As an Amazon Associate, Hobbinator earns from qualifying purchases.', site:'https://doushimasho.github.io/shuminator/en', hobbyPath:'/hobby/', name:function(j){ return EN_H[j][0]; }, desc:function(j){ return EN_H[j][1]; }
 };
 /*L_END*/
