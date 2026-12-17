@@ -21,7 +21,7 @@ var L = {
     {k:'find', q:'What makes you happy?', a:[['🔍','New discoveries'],['📈','Getting better']]}],
   coins:{ '000':['🌙','Moon coin'], '001':['🎐','Wind chime coin'], '010':['🍃','Leaf coin'], '011':['🏕️','Campfire coin'], '100':['⭐','Star coin'], '101':['🎪','Festival coin'], '110':['⛰️','Mountain coin'], '111':['☀️','Sun coin'] },
   rar:['Mythic','Ultra rare','Rare','Common','Classic'], star:['★★★★★','★★★★','★★★','★★','★'],
-  vlabel:'Watch a video first', deep:'Take the full Hobby Quiz to find your hidden hobby', deepUrl:'quiz.html?p=e21', others:'More hobbies you might like', recent:'Recent pulls', more:'How to get started', amz:'Find gear or a book on Amazon', vid:'Watch a video', newt:'NEW',
+  vlabel:'Watch a video first', deepNote:'The gacha is pure luck. The Hobby Quiz reads your tastes and your daily life, and picks hobbies that actually fit you from over 1,000.', deep:'Take the Hobby Quiz to find hobbies that fit you (free)', deepUrl:'quiz.html?p=e21', others:'More hobbies you might like', recent:'Recent pulls', more:'How to get started', amz:'Find gear or a book on Amazon', vid:'Watch a video', newt:'NEW',
   share:'Share on X', shareText:function(r,n){ return 'I spun the Hobby Gacha and got [' + r + '] ' + n + '! #HobbyGacha'; },
   coll:function(n){ return 'Hobbies collected: ' + n; }, collNone:'Nothing yet. Spin the machine!',
   tiers:['Bronze','Silver','Gold','Complete'], badgeGot:function(d,t){ return t + ' badge unlocked: ' + d + '!'; },
