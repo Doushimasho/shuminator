@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="2t_jYbV7BGn_y59pKTI4hIXxJJtO_QwigzLAIRFgzhE" />
+<title>Hobbinator | No hobby? You called? Find the hobby hiding in you</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png">
+<meta name="description" content="Just answer yes or no. The hobby god Doushimasho reads you and finds the hobby hiding in you, out of more than 1,000 hobbies. Free, no sign-up.">
+<!-- ✓ 本番URL設定済み(https://doushimasho.github.io/shuminator/)。リポジトリ名を変えた場合のみ og:image / og:url / twitter:image と SITE_URL を修正 -->
+<!-- OGP(FacebookやLINE等) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hobbinator | No hobby? You called?">
+<meta property="og:description" content="Answer a few questions and the hobby god finds the hobby hiding in you, out of more than 1,000.">
+<meta property="og:image" content="https://doushimasho.github.io/shuminator/ogp.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://doushimasho.github.io/shuminator/en/game.html">
+<link rel="canonical" href="https://doushimasho.github.io/shuminator/en/game.html">
+<link rel="alternate" hreflang="en" href="https://doushimasho.github.io/shuminator/en/game.html">
+<link rel="alternate" hreflang="ja" href="https://doushimasho.github.io/shuminator/">
+<meta property="og:site_name" content="Hobbinator">
+<meta property="og:locale" content="en_US">
+<!-- Twitter(X)カード -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hobbinator | No hobby? You called?">
+<meta name="twitter:description" content="The hobby god reads you and finds your hidden hobby. What will yours be?">
+<meta name="twitter:image" content="https://doushimasho.github.io/shuminator/ogp.png?v=3">
+<!-- アクセス解析(GoatCounter)。登録コードを変えた場合は下の shuminator を差し替え -->
+<script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#171b33;       /* 夜空(背景) */
+  --night-2:#232849;
+  --washi:#faf4e6;       /* 和紙(カード) */
+  --washi-2:#f1e8d2;
+  --sumi:#37302a;        /* 墨(カード上の文字) */
+  --sumi-dim:#7d726a;
+  --ink:#f4f4f8;         /* 夜空上の文字 */
+  --ink-dim:#aab0d0;
+  --yes:#e8590c;         /* はい:朱 */
+  --yes-soft:#f8c89b;
+  --no:#3d4a8f;          /* いいえ:藍 */
+  --no-soft:#c3c9ec;
+  --mid:#e6dfd0;         /* わからない */
+  --gold:#f2cc8f;
+  --sakura:#ffb7c5;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Zen Maru Gothic",sans-serif;
+  background:
+    radial-gradient(1000px 500px at 85% -5%, #2d3260 0%, transparent 55%),
+    radial-gradient(700px 450px at 5% 105%, #262a52 0%, transparent 50%),
+    var(--night);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  transition:background 1.4s ease;
+}
+/* 進行の可視化:質問が進むほど宇宙が開いていく(data-stage 0→4→finale) */
+body[data-stage="1"]{background:
+  radial-gradient(1100px 560px at 80% -8%, #343a72 0%, transparent 56%),
+  radial-gradient(760px 480px at 8% 106%, #2b2f60 0%, transparent 52%), #191d3c;}
+body[data-stage="2"]{background:
+  radial-gradient(1200px 620px at 78% -10%, #3d3f86 0%, transparent 58%),
+  radial-gradient(820px 520px at 10% 108%, #34306e 0%, transparent 54%), #1c1a44;}
+body[data-stage="3"]{background:
+  radial-gradient(1300px 700px at 76% -12%, #55408f 0%, transparent 60%),
+  radial-gradient(900px 560px at 12% 110%, #45307e 0%, transparent 56%), #211a4c;}
+body.act2,body[data-stage="4"]{background:
+  radial-gradient(1300px 680px at 82% -8%, #6b2f4a 0%, transparent 58%),
+  radial-gradient(820px 520px at 6% 106%, #43214a 0%, transparent 54%),
+  radial-gradient(700px 700px at 50% 120%, #7a3a2a 0%, transparent 60%), #2a1230;}
+/* 結果:宇宙の神秘が開かれ、後光が差す */
+body.finale{background:
+  radial-gradient(900px 900px at 50% 32%, #fff3c4 0%, #f0b866 14%, #b5642e 30%, #5a2a4e 52%, transparent 72%),
+  radial-gradient(1200px 700px at 50% 120%, #3a1c52 0%, transparent 60%), #1a1030;}
+body.finale .halo{opacity:1}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.4;animation:tw 3.5s infinite alternate;transition:opacity 1.4s}
+body[data-stage="2"] .stars i{opacity:.6}
+body[data-stage="3"] .stars i{opacity:.8}
+body.act2 .stars i,body[data-stage="4"] .stars i{opacity:.9}
+body.finale .stars i{opacity:.35}
+.halo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  background:conic-gradient(from 0deg at 50% 34%, transparent 0deg, rgba(255,240,190,.16) 12deg, transparent 24deg, rgba(255,240,190,.16) 36deg, transparent 48deg, rgba(255,240,190,.16) 60deg, transparent 72deg, rgba(255,240,190,.16) 84deg, transparent 96deg, rgba(255,240,190,.16) 108deg, transparent 120deg, rgba(255,240,190,.16) 132deg, transparent 144deg, rgba(255,240,190,.16) 156deg, transparent 168deg, rgba(255,240,190,.16) 180deg, transparent 192deg);
+  animation:halospin 40s linear infinite}
+@keyframes halospin{to{transform:rotate(360deg)}}
+@keyframes tw{from{opacity:.1}to{opacity:.65}}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+
+.wrap{width:100%;max-width:520px;padding:16px 14px 50px;position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh}
+header{text-align:center;margin:4px 0 12px}
+/* プレイ中はヘッダーを小さくたたみ、回答ボタンを画面上部に寄せる */
+body.playing header{margin:2px 0 4px}
+body.playing .title-sub,body.playing .tagline{display:none}
+body.playing .logo{font-size:22px;-webkit-text-stroke:1px #6a3a12;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
+@media(max-width:480px){
+  .wrap{padding:8px 12px 44px}
+  .god{width:164px;height:194px;margin-bottom:-44px}
+  header{margin:2px 0 8px}
+  /* プレイ中はさらに圧縮:ヘッダーを消し、回答4択が1画面に収まる高さへ */
+  body.playing header{display:none}
+  body.playing .wrap{padding-top:6px}
+  body.playing .god{width:126px;height:149px;margin-bottom:-34px}
+  body.playing .qcard{padding:18px 14px 14px}
+  body.playing .qtext{font-size:18.5px;line-height:1.65;min-height:0}
+  body.playing .mutter{min-height:0}
+  body.playing .choice{margin-top:12px;gap:8px}
+  body.playing .ans{min-height:50px;font-size:16.5px}
+}
+.logo{
+  font-family:"RocknRoll One",sans-serif;font-size:clamp(34px,9vw,52px);letter-spacing:.03em;line-height:1.15;
+  background:linear-gradient(180deg,#fff8dc 0%,#ffe680 30%,#f7be46 52%,#ffdd76 74%,#e79a2b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.6px #6a3a12;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.5)) drop-shadow(0 1px 0 #8a5016);
+}
+.tagline{color:var(--ink-dim);font-size:13px;margin-top:4px}
+
+/* キャラクター */
+.stage{display:flex;flex-direction:column;align-items:center}
+.god{width:210px;height:249px;position:relative;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:float 4s ease-in-out infinite;margin-bottom:-58px;z-index:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.god img{width:100%;height:100%;object-fit:contain}
+.godlink{display:block;width:100%;height:100%;position:relative;cursor:pointer;transition:transform .18s}
+.godlink:hover{transform:scale(1.05)}
+.godtip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) translateY(8px);
+  background:#ff0000;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:5}
+.godlink:hover .godtip{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 和紙カード(質問・結果):夜空との明確なコントラスト ===== */
+.qcard{
+  background:var(--washi);color:var(--sumi);
+  border-radius:var(--radius);width:100%;
+  padding:26px 18px 18px;
+  box-shadow:0 10px 0 rgba(0,0,0,.3), inset 0 0 0 1px #e5d9bd;
+  position:relative;z-index:1;
+}
+.qcard::before{ /* 吹き出しのしっぽ */
+  content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  border:12px solid transparent;border-bottom-color:var(--washi);border-top:0;
+}
+.qchip{
+  display:inline-block;background:var(--night);color:var(--gold);
+  font-family:"RocknRoll One",sans-serif;font-size:13px;
+  padding:4px 14px;border-radius:999px;margin-bottom:10px;letter-spacing:.08em;
+}
+.qtext{font-size:20px;font-weight:700;line-height:1.6;min-height:70px;white-space:normal}
+.qtext.long{font-size:17.5px;line-height:1.8}
+
+/* ===== 回答5段階(はい/いいえを上段に大きく横並び) ===== */
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.answers .a-yes,.answers .a-no{min-height:68px;font-size:20px}
+.answers .a-idk{grid-column:1/-1;min-height:44px;font-size:15px}
+.nameplate{
+  background:var(--night-2);border:1px solid #4a5090;border-radius:999px;
+  padding:7px 24px;text-align:center;color:var(--gold);
+  font-size:15px;font-weight:700;letter-spacing:.06em;margin-bottom:12px;
+}
+.nameplate small{display:block;color:var(--ink-dim);font-size:11px;font-weight:500;letter-spacing:0}
+.title-sub{text-align:center;color:#ffe1ec;font-size:15px;font-weight:700;letter-spacing:.1em;text-shadow:0 2px 6px rgba(0,0,0,.45);margin-bottom:2px}
+.mutter{color:#b0691f;font-size:13px;font-weight:700;min-height:18px;margin-bottom:4px}
+/* 運営者情報・プライバシーポリシーのモーダル */
+.policy-wrap{position:fixed;inset:0;background:rgba(10,8,20,.74);z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.policy-wrap.hidden{display:none}
+.policy-card{background:var(--washi);color:var(--sumi);border-radius:18px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:22px 20px 18px;font-size:13px;line-height:1.85;text-align:left;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.policy-card h2{font-size:15px;margin:16px 0 6px;color:#7a4a86;border-left:4px solid #f0b64e;padding-left:8px}
+.policy-card h2:first-child{margin-top:0}
+.policy-card a{color:#b9557d}
+.policy-close{display:block;margin:14px auto 0}
+/* 今日の趣味みくじ */
+.omikuji-btn{
+  display:block;margin:10px auto 0;padding:10px 22px;border-radius:999px;border:1.5px solid rgba(255,214,140,.55);
+  background:rgba(255,214,140,.10);color:var(--gold);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+  transition:transform .07s, background .15s;
+}
+.omikuji-btn:hover{transform:translateY(-1px);background:rgba(255,214,140,.18)}
+.omk-date{color:#b9557d;font-weight:700;font-size:14px;text-align:center;margin:0 0 6px}
+.omk-name{font-family:"RocknRoll One",sans-serif;font-size:clamp(30px,8vw,44px);color:#453058;text-align:center;margin:4px 0 10px;line-height:1.3}
+.omk-desc{font-size:14.5px;line-height:1.9;color:#5c5148;text-align:center;margin:0 0 4px}
+.guess-desc{font-size:14.5px;line-height:1.85;color:var(--sumi);background:#fff;border:1.5px solid #e2d6b8;border-radius:12px;padding:12px 14px;margin:4px 0 10px;text-align:left}
+.more{
+  display:block;width:100%;max-width:420px;margin:14px auto 0;
+  background:#fff;color:var(--yes);border:2.5px solid var(--yes);
+  border-radius:14px;padding:16px;font-size:17px;font-weight:700;
+  box-shadow:0 4px 0 #c9903f;
+}
+.more:hover{background:#fff4e8;transform:translateY(-1px)}
+.r-reason{text-align:center;color:var(--sumi);font-size:14px;line-height:1.9;margin:8px 0 2px;font-weight:700}
+.core-wrap{margin:14px 0 4px;text-align:center}
+.yt{display:block;background:#fff;border:1.5px solid #e2d6b8;border-radius:12px;padding:11px 14px;margin-bottom:9px;color:#c4302b;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 2px 0 #e2d6b8}
+.yt:hover{border-color:#c4302b}
+.yt img{width:100%;border-radius:8px;margin-bottom:6px;display:block}
+.core{display:inline-block;background:linear-gradient(180deg,#5b3f78,#40295c);color:#ffd45e;font-size:14px;font-weight:700;border-radius:999px;padding:8px 17px;margin:4px;letter-spacing:.03em;border:1.5px solid rgba(255,212,94,.45);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+/* 第二幕:夜明け前の空へ */
+.opt{
+  background:#fff;border:2px solid #e2d6b8;color:var(--sumi);
+  border-radius:13px;padding:15px;text-align:center;font-size:16px;font-weight:700;
+  box-shadow:0 3px 0 #e2d6b8;
+}
+.opt:hover{border-color:var(--yes)}
+button{font-family:inherit;cursor:pointer;border:none}
+.ans{
+  width:100%;min-height:54px;border-radius:13px;
+  font-size:17px;font-weight:700;letter-spacing:.02em;
+  transition:transform .07s, filter .12s;
+  border:2px solid transparent;
+}
+.ans small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:1px}
+.ans:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.ans:active{transform:translateY(1px)}
+.ans:focus-visible{outline:3px solid var(--sumi);outline-offset:2px}
+.a-yes {background:var(--yes);color:#fff;box-shadow:0 4px 0 #a63d05}
+.a-pyes{background:var(--yes-soft);color:#7c3703;box-shadow:0 4px 0 #d8a26a}
+.a-idk {background:var(--mid);color:var(--sumi-dim);box-shadow:0 4px 0 #c7bda6}
+.a-pno {background:var(--no-soft);color:#2a336b;box-shadow:0 4px 0 #9299c9}
+.a-no  {background:var(--no);color:#fff;box-shadow:0 4px 0 #232b5e}
+
+.undo{background:none;color:var(--sumi-dim);font-size:13px;margin-top:12px;text-decoration:underline;width:100%}
+.undo:disabled{opacity:.35;text-decoration:none;cursor:default}
+
+/* 主要ボタン(夜空側) */
+.primary{
+  background:var(--yes);color:#fff;font-family:"RocknRoll One",sans-serif;
+  font-size:18px;padding:16px 30px;border-radius:999px;letter-spacing:.05em;
+  box-shadow:0 6px 0 #a63d05;transition:transform .08s;margin-top:18px;
+}
+.primary:hover{transform:translateY(-2px)}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #a63d05}
+.primary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ghost{background:transparent;color:var(--ink-dim);text-decoration:underline;font-size:14px;margin-top:14px}
+
+/* 推測・分岐ボタン */
+.choice{display:flex;flex-direction:column;gap:9px;margin-top:16px;width:100%}
+.guess-name{font-family:"RocknRoll One",sans-serif;font-size:clamp(24px,6.4vw,30px);color:var(--yes);display:block;margin:8px 0;text-align:center}
+
+/* 結果カード */
+.hobby-name{font-family:"RocknRoll One",sans-serif;font-size:clamp(25px,6.6vw,33px);color:var(--yes);text-align:center;margin:6px 0 12px}
+.hobby-desc{font-size:15.5px;line-height:1.95}
+.tools{margin-top:18px;border-top:2px dashed #d9cba6;padding-top:14px}
+.tools h3{font-size:14px;color:#b0691f;margin-bottom:10px}
+.tool{
+  display:block;background:#fff;color:var(--sumi);text-decoration:none;
+  padding:12px 14px;border-radius:12px;margin-bottom:9px;
+  border:1.5px solid #e2d6b8;box-shadow:0 2px 0 #e2d6b8;
+}
+.tool:hover{border-color:var(--yes)}
+.tool b{font-size:15px}
+.tool b::before{content:"🛒 "}
+.tool small{display:block;font-size:12.5px;color:var(--sumi-dim);margin-top:3px;line-height:1.6;font-weight:400}
+.subnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.subnav a{color:#f3e9ff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px}
+.qprog{height:5px;background:#eadfca;border-radius:9px;margin:8px auto 0;max-width:220px;overflow:hidden}
+.qprog i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#f7be46,#e8641c);border-radius:9px;transition:width .4s}
+body:not(.playing):not(.act2) #toplink-reset{display:none}
+.tool span{display:block;font-size:12.5px;color:var(--sumi-dim);margin-top:3px;line-height:1.6}
+.small{font-size:11px;color:var(--sumi-dim);margin-top:2px}
+
+/* 候補一覧・近縁趣味 */
+.list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.cand{
+  background:#fff;border:2px solid #e2d6b8;color:var(--sumi);
+  border-radius:13px;padding:13px 14px;text-align:left;font-size:15.5px;font-weight:700;
+  box-shadow:0 3px 0 #e2d6b8;
+}
+.cand:hover{border-color:var(--yes)}
+.cand small{display:block;font-weight:400;color:var(--sumi-dim);font-size:12.5px;margin-top:3px;line-height:1.55}
+.cand-more{
+  background:linear-gradient(180deg,#ffd98a,#f5b94e);border:none;color:#5a3a12;
+  border-radius:13px;padding:15px 14px;text-align:center;font-size:15.5px;font-weight:800;
+  box-shadow:0 4px 0 #d99a2e;margin-top:6px;width:100%;line-height:1.5;cursor:pointer;
+}
+.cand-more:hover{filter:brightness(1.05)}
+.cand-more small{display:block;font-weight:600;color:#6b4a18;font-size:12px;margin-top:3px}
+
+.share{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.share .primary{font-size:15px;padding:13px 20px;margin-top:0}
+.share .x-btn{background:#0f1419;box-shadow:0 6px 0 #000}
+
+@media(min-width:700px){
+  .wrap{max-width:660px}
+  .god{width:300px;height:356px;margin-bottom:-92px}
+  .qtext{font-size:22px}
+  .ans{font-size:18px;min-height:58px}
+  .answers .a-yes,.answers .a-no{min-height:76px;font-size:22px}
+  .logo{font-size:48px}
+  .hobby-name{font-size:36px}
+}
+footer{margin-top:auto;padding:22px 0 30px;text-align:center;color:var(--ink-dim);font-size:12px;position:relative;z-index:2}
+.toplink{display:inline-block;margin-bottom:10px;background:rgba(255,255,255,.1);color:#e8dff5;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:8px 20px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.toplink:hover{background:rgba(255,255,255,.18)}
+.hidden{display:none!important}
+.center{text-align:center}
+
+/* ===== 埋め込み表示(PLiCy等のiframe内)専用 =====
+   外側のページがスクロールできない環境でも、内側の .wrap を
+   スクロール領域にすることで全体を見られるようにする。
+   あわせて余白・キャラ・ボタンを詰めて、1画面に収まる量を増やす。 */
+html.embed,body.embed{height:100%;max-height:100%;overflow:hidden}
+body.embed .wrap{
+  height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:6px 12px 28px;scrollbar-width:thin;
+}
+body.embed .wrap::-webkit-scrollbar{width:8px}
+body.embed .wrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:4px}
+body.embed header{margin:2px 0 6px}
+body.embed .god{width:132px;height:156px;margin-bottom:-32px}
+body.embed h1{font-size:clamp(26px,7vw,38px)}
+body.embed .qcard{padding:16px 14px 12px}
+body.embed .qtext{font-size:17.5px;line-height:1.6;min-height:0}
+body.embed .mutter{min-height:0;margin-bottom:2px}
+body.embed .choice{gap:7px;margin-top:10px}
+body.embed .ans{min-height:48px;font-size:16px}
+body.embed footer{margin-top:14px;padding-bottom:8px}
+/* 埋め込み時は「全画面で開く」案内を出す */
+body.embed #embed-note{display:block}
+#embed-note{display:none;text-align:center;font-size:12px;margin:8px 0 0}
+#embed-note a{color:#ffb7c5;text-decoration:underline}
+.why{background:rgba(255,255,255,.06);border-radius:12px;padding:11px 13px;margin:10px 0 4px;text-align:left}
+.wlead{margin:0 0 8px;font-size:13px;line-height:1.7;color:#ffd45e;font-weight:700}
+.wrow{display:flex;gap:10px;align-items:baseline;padding:3px 0}
+.wk{font-size:11.5px;color:#b0a3c9;white-space:nowrap;min-width:76px}
+.wv{font-size:13.5px;color:#ece9f4;font-weight:700}
+.deep{list-style:none;margin:0;padding:0;counter-reset:d}
+.deep li{position:relative;padding:9px 0 9px 30px;font-size:14px;line-height:1.85;color:var(--sumi);border-bottom:1px dashed #e5d9bd}
+.deep li:last-child{border-bottom:none}
+.deep li::before{counter-increment:d;content:counter(d);position:absolute;left:0;top:11px;width:21px;height:21px;border-radius:50%;background:#7a4a86;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.startbox{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 13px;margin:12px 0 0;text-align:left}
+.sttl{margin:0 0 8px;font-size:12px;color:#ffb7c5;font-weight:700;letter-spacing:.06em}
+.stbtn{display:block;background:#fff;border:2px solid #d9c9a5;color:#7a4a86;text-decoration:none;font-size:15px;font-weight:700;padding:13px;border-radius:11px;margin-bottom:9px;text-align:center;box-shadow:0 3px 0 #d9c9a5}
+.stbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9c9a5}
+.snote{margin:0 0 10px;font-size:13px;color:var(--sumi);line-height:1.7}
+.gachabtn{display:block;max-width:420px;width:100%;margin:10px auto 2px;text-align:center;text-decoration:none;color:#5a3a00;font-weight:900;font-size:18px;background:linear-gradient(180deg,#ffe36e,#f5b500);border-radius:18px;padding:12px 10px;box-shadow:0 5px 0 #b07c00}
+.gachabtn small{display:block;font-size:12px;font-weight:700;color:#7a5200}
+.menu{width:100%;max-width:440px;margin:14px auto 6px}
+.mttl{margin:0 0 8px;font-size:13px;color:#ffb7c5;font-weight:700;letter-spacing:.06em;text-align:center}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mitem{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 6px;text-decoration:none;color:#fff;text-align:center;min-height:92px;justify-content:center}
+.mitem span{font-size:22px;line-height:1}.mitem b{font-size:14.5px}.mitem small{font-size:11.5px;color:#d9d2ea;line-height:1.4}
+.counter{font-size:11px;color:rgba(236,233,244,.55);text-align:center;margin:6px 0 0;min-height:1em}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+  <div class="halo"></div>
+
+<div class="wrap">
+  <header>
+    <div class="title-sub">Find your next hobby</div>
+    <div class="logo">Hobbinator</div>
+    <div class="tagline">"I have no hobbies…" You called?</div>
+  </header>
+
+  <!-- スタート -->
+  <section id="scr-start" class="stage">
+    <div class="nameplate">Doushimasho<small>Special skill: steering lives in a good direction</small></div>
+    <div class="god"></div>
+    <div class="qcard center">
+      <p style="font-size:17px;font-weight:700;line-height:2.1">
+        "I don't have any hobbies…"<br>You just said that, didn't you?<br>
+        Well, I am the <b style="color:var(--yes)">Hobbinator</b>.<br>
+        Let me find the hobby<br>sleeping inside you.
+      </p>
+    </div>
+    <button class="primary" onclick="startGame()">Read me</button>
+    <a href="gacha.html?p=e30" class="gachabtn">🎰 Spin the Hobby Gacha<small>Make a coin, spin, and collect hobbies</small></a>
+    <p class="small" style="color:var(--ink-dim);margin:6px 0 2px">Picks from over 1,000 hobbies | Usually 20–30 questions</p>
+    <div class="menu">
+      <p class="mttl">More ways to find a hobby</p>
+      <div class="mgrid">
+        <a class="mitem" href="quiz.html?p=e31"><span>⏱</span><b>1-minute quiz</b><small>Quick picks from what you loved</small></a>
+        <a class="mitem" href="./?p=e32"><span>📖</span><b>Hobby guide</b><small>Hobbies by theme</small></a>
+        <a class="mitem" href="japanese-hobbies.html?p=e33"><span>🎎</span><b>Japanese hobbies</b><small>Kintsugi, shodo, bonsai…</small></a>
+        <a class="mitem" href="../?p=e34"><span>🇯🇵</span><b>日本語版</b><small>Japanese edition</small></a>
+      </div>
+    </div>
+    <p class="small" style="color:var(--ink-dim)">Feel free to use this game in streams and videos (no permission needed).</p>
+    <p class="counter" id="counter"></p>
+  </section>
+
+  <!-- 前提の確認(時間・お金) -->
+  <section id="scr-profile" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard">
+      <div class="center"><span class="qchip">Before I begin</span></div>
+      <p class="qtext center" id="ptext"></p>
+      <div class="list" id="popts"></div>
+    </div>
+  </section>
+
+  <!-- 質問 -->
+  <section id="scr-q" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard">
+      <div class="center"><span class="qchip" id="qnum">Q1</span></div>
+      <div class="qprog" aria-hidden="true"><i id="qprog-bar"></i></div>
+      <p class="mutter center" id="mutter"></p>
+      <p class="qtext center" id="qtext"></p>
+      <div class="answers">
+        <button class="ans a-yes"  onclick="answer(1)">Yes</button>
+        <button class="ans a-no"   onclick="answer(0)">No</button>
+        <button class="ans a-pyes" onclick="answer(0.75)">Probably<small>Partly yes</small></button>
+        <button class="ans a-pno"  onclick="answer(0.25)">Probably not<small>Not really</small></button>
+        <button class="ans a-idk"  onclick="answer(0.5)">Neither</button>
+      </div>
+      <button class="undo" id="undoBtn" onclick="undo()">← Back to the previous question</button>
+    </div>
+  </section>
+
+  <!-- 推測 -->
+  <section id="scr-guess" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard center">
+      <p style="font-size:17px;font-weight:700" id="guess-lead">I see it now. The hobby sleeping in you is…</p>
+      <span class="guess-name" id="guess-name"></span>
+      <p class="guess-desc" id="guess-desc"></p>
+      <p style="font-size:16px;font-weight:700">…am I right?</p>
+      <div class="choice">
+        <button class="ans a-yes" onclick="correct()">That's it! (I'm curious)</button>
+        <button class="ans a-pyes" onclick="alreadyDoing()">I already do it</button>
+        <button class="ans a-pno" onclick="closeGuess()">Close, but not quite</button>
+        <button class="ans a-no" onclick="wrongGuess()">Not even close…</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 続けますか? -->
+  <section id="scr-continue" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard center">
+      <p style="font-size:17px;font-weight:700;line-height:2">Oh, I missed…<br>Shall we keep going?</p>
+      <div class="choice">
+        <button class="ans a-yes" onclick="continueGame()">Keep going</button>
+        <button class="ans a-idk" onclick="showCandidates()">Pick from the list</button>
+        <button class="ans a-no" onclick="location.reload()">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 候補一覧 -->
+  <section id="scr-cands" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard">
+      <p class="center" style="font-size:16.5px;font-weight:700">These are the hobbies I see around you.<br>Does any of them ring a bell?</p>
+      <div class="list" id="cand-list"></div>
+      <button class="cand-more" onclick="giveUp()">None of these<small>Find a hobby that fits me better</small></button>
+    </div>
+  </section>
+
+  <!-- 降参→でも合う趣味は提案する -->
+  <section id="scr-giveup" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard center">
+      <p style="font-size:16px;font-weight:700;line-height:1.9">I couldn't pin it down exactly.<br>But from what you told me,<br>I can see <b style="color:var(--yes)">hobbies that would suit you</b>.</p>
+      <div class="list" id="giveup-list" style="text-align:left;margin-top:6px"></div>
+      <button class="ghost" onclick="location.reload()">Start over</button>
+    </div>
+  </section>
+
+  <!-- 第二幕への入口 -->
+  <section id="scr-act2" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard center">
+      <p style="font-size:17px;font-weight:700;line-height:2.05">
+        Of course, I knew it.<br>
+        I knew you already do "<span id="act2-known" style="color:var(--yes)"></span>".<br>
+        <b style="color:var(--yes)">Now the real reading begins.</b><br>
+        Let me find your <b>next hobby</b>,<br>one you have not met yet.
+      </p>
+      <button class="primary" onclick="startAct2()" style="box-shadow:0 6px 0 #a63d05">Let's begin</button>
+    </div>
+  </section>
+
+  <!-- 第二幕:根幹抽出の問い -->
+  <section id="scr-core" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard">
+      <div class="center"><span class="qchip">First real question</span></div>
+      <p class="qtext center">What do you love <b>most</b> about<br>"<span id="core-known" style="color:var(--yes)"></span>"?</p>
+      <div class="list" id="core-opts"></div>
+    </div>
+  </section>
+
+  <!-- 隣の世界線 -->
+  <section id="scr-related" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard">
+      <p class="center" style="font-size:16.5px;font-weight:700;line-height:1.9">Oh, you do that too? Good taste.<br>Then how about these, from <b style="color:var(--yes)">a world next door</b>?</p>
+      <div class="list" id="rel-list"></div>
+      <button class="cand-more" onclick="resumeQuestions()">None of them feel right<small>Keep looking for a better fit</small></button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="scr-result" class="stage hidden">
+    <div class="god"></div>
+    <div class="qcard">
+      <p class="center" style="color:#b0691f;font-size:13px;font-weight:700" id="r-label">The hobby sleeping in you</p>
+      <h2 class="hobby-name" id="r-name"></h2>
+      <div class="core-wrap" id="r-core"></div>
+      <p class="hobby-desc" id="r-desc"></p>
+      <div class="tools" id="r-deep-box">
+        <h3>▼ How this hobby deepens</h3>
+        <ol class="deep" id="r-deep"></ol>
+      </div>
+      <div class="tools">
+        <h3>▼ Your first step</h3>
+        <div id="r-start"></div>
+      </div>
+      <div class="tools">
+        <h3>▼ What you need to start</h3>
+        <div id="r-kit"></div>
+        <p class="small" id="r-tools-lead" style="display:none;margin-top:12px">Or pick one by one</p>
+        <div id="r-tools"></div>
+        <p class="small" id="r-rakuten"></p>
+        <p class="small" id="r-amznote">Check prices and reviews at the link. Some links are affiliate links.</p>
+      </div>
+      <div class="tools">
+        <h3>▼ Watch a video first</h3>
+        <div id="r-videos"></div>
+      </div>
+      <div class="tools">
+        <h3>▼ People who love this also get along with</h3>
+        <div class="list" id="r-mates"></div>
+      </div>
+    </div>
+    <div class="share">
+      <button class="primary" onclick="downloadShareImage()">Save share image</button>
+      <button class="primary x-btn" onclick="shareX()">Share on X</button>
+    </div>
+    <p id="share-hint" style="text-align:center;font-size:12px;color:var(--ink-dim);min-height:16px;margin:6px 0 0"></p>
+    <p style="text-align:center;margin:10px 0 0"><a id="zukan-link" href="zukan.html" style="color:#ffb7c5;font-size:13.5px;text-decoration:underline">▶ Read the full guide to this hobby</a></p>
+    <p style="text-align:center;margin:14px 0 0"><button class="toplink" onclick="notThisOne()">Not feeling it… show me another</button></p>
+    <button class="more" onclick="searchMore()">Keep this one! Find me another hobby too</button>
+    <button class="ghost" onclick="location.reload()">Start over</button>
+  </section>
+</div>
+
+<p id="embed-note"><a href="https://doushimasho.github.io/shuminator/?p=401" target="_blank" rel="noopener">Too cramped? Open in a new tab →</a></p>
+<footer>
+  <button class="toplink" id="toplink-reset" onclick="if(confirm('Start over?'))location.reload()">↑ Back to top</button>
+  <div>Your guide: Doushimasho</div>
+  <div style="margin-top:8px"><a href="https://www.youtube.com/@doushimasho" target="_blank" rel="noopener" style="color:#ffb7c5;text-decoration:underline">Doushimasho on YouTube</a></div>
+  <div style="margin-top:6px"><button class="toplink" onclick="togglePolicy(true)">About & privacy policy</button></div>
+  <div style="margin-top:10px;font-size:10.5px;color:var(--ink-dim);line-height:1.6;max-width:460px;margin-left:auto;margin-right:auto">
+    Free to use in streams, videos and social posts (no permission needed).<br>As an Amazon Associate, Hobbinator earns from qualifying purchases.<br>The gear shown is just an example for each hobby.
+  </div>
+</footer>
+
+<!-- 今日の趣味みくじ -->
+<div id="omikuji-modal" class="policy-wrap hidden" onclick="if(event.target===this)toggleOmikuji(false)">
+  <div class="policy-card" style="max-width:440px;text-align:center">
+    <p class="omk-date" id="omk-date"></p>
+    <p style="margin:0;color:#7a4a86;font-weight:700">Your hobby of the day is…</p>
+    <p class="omk-name" id="omk-name"></p>
+    <p class="omk-desc" id="omk-desc"></p>
+    <p style="font-size:12px;color:var(--sumi-dim);margin:8px 0 0">A new one every day</p>
+    <button class="primary" style="margin:14px auto 0;display:block" onclick="shareOmikuji()">Share on X</button>
+    <button class="toplink" style="margin:10px auto 0;display:block" onclick="toggleOmikuji(false)">Close</button>
+  </div>
+</div>
+
+<!-- 運営者情報・プライバシーポリシー -->
+<div id="policy-modal" class="policy-wrap hidden" onclick="if(event.target===this)togglePolicy(false)">
+  <div class="policy-card">
+    <h2>About</h2>
+<p>Run by Doushimasho (導師真ショウ), a nationally certified career consultant and VTuber in Japan.<br>
+Hobbinator is a free, independently run game that helps people meet a new hobby.<br>
+Contact: DM on X (<a href="https://x.com/doushima_sho" target="_blank" rel="noopener">@doushima_sho</a>) or a comment on the <a href="https://www.youtube.com/@doushimasho" target="_blank" rel="noopener">YouTube channel</a>.</p>
+<h2>Privacy</h2>
+<p>Everything runs in your browser. Your answers and results are never sent to or stored on our server, and we never ask for your name or email.<br>
+To show fonts and video thumbnails we load outside services (Google Fonts, YouTube, Amazon), which may receive access information. We use GoatCounter for anonymous page counts, without cookies.</p>
+<h2>Affiliate links</h2>
+<p>As an Amazon Associate, Hobbinator earns from qualifying purchases. The gear shown is only an example; check the latest price and details at the link.</p>
+<h2>Disclaimer</h2>
+<p>Results are for fun and for finding a hobby. We do not guarantee their accuracy or any outcome.</p>
+<button class="primary policy-close" onclick="togglePolicy(false)">Close</button>
+  </div>
+</div>
+
+<canvas id="share-canvas" width="1080" height="1080" class="hidden"></canvas>
+
+<script src="game_data.js"></script>
+<script>var EN_AMZ_TAG = "__EN_AMZ_TAG__";</script>
+<script>
+// videos.jsは毎日自動更新されるため、1時間単位でキャッシュを更新して最新のサムネイルを反映
+
+</script>
+<script>
+/* ============================================================
+   ▼▼ 設定エリア(ショウさんが編集する場所) ▼▼
+============================================================ */
+// ① 立ち絵:表情ごとに画像URLを入れると差し替わる(空なら仮キャラ)
+// ============================================================
+// 【差し替え可能な素材ファイル一覧】同じファイル名で上書きすれば絵が入れ替わります
+//   立ち絵8種: normal / thinking / idea / happy / sorry / serious / gyafun / serioushappy .png
+//   OGP画像:  ogp.png(SNSリンクカード)
+//   ※新しい絵に差し替えるときは、上記と同じ名前で保存して同じフォルダに置くだけ
+// ============================================================
+// ① 立ち絵:シュミネーター.htmlと同じフォルダにPNGを置く前提のファイル名指定
+//    serioushappy は第二幕(本番)専用のドヤ顔として自動で切り替わります
+const CHARACTER_IMAGES = {
+  normal:"../normal.png", thinking:"../thinking.png", idea:"../idea.png",
+  happy:"../happy.png", sorry:"../sorry.png",
+  serious:"../serious.png", gyafun:"../gyafun.png", serioushappy:"../serioushappy.png"
+};
+// ② Amazonアソシエイトのタグ
+const AMAZON_TAG = "doushimasho44-22";
+// ③ YouTube Data API v3 のキー(入れると結果画面が「検索上位3本のサムネイル表示」に切り替わる。空なら検索リンク表示)
+const YOUTUBE_API_KEY = "";
+// ④ 公開URLとハッシュタグ
+const SITE_URL = "https://doushimasho.github.io/shuminator/en/game.html";
+const HASHTAG  = "Hobbinator";
+// ⑤ YouTubeチャンネル(立ち絵クリックで飛ぶ導線)
+const YOUTUBE_URL = "https://www.youtube.com/@doushimasho";
+
+/* 趣味データベース(HOBBIES)とタグ質問(TAG_Q)は hobbies.js に分離 */
+
+/* ============================================================
+   ▼▼ 診断エンジン(核・領域モデル / 二幕構成)▼▼
+   質問4クラス: 核(CORE_Q) / 大領域(DAI_Q) / 細領域(SAI_Q)
+              / 認知(HOBBIESの認知キーから動的生成)+心理(PSY_Q)
+   データは hobbies.js:
+     h[0]名前 h[1]大領域 h[2]細領域 h[3]{核:0-4} h[4]認知キー
+     h[5]説明 h[6]道具 h[7]屋外0-4 h[8]費用0-4
+============================================================ */
+const CORES=["上達","攻略","達成","競う","組む","表現","模倣","発見","深掘","繋がる","披露","育てる","推す","収集","愛でる","記録","高揚","静穏","躍動","物語"];
+const CORE_IDX={}; CORES.forEach((c,i)=>CORE_IDX[c]=i);
+
+// 認知キー(複数趣味で共有されるものを質問化)
+const NIN_MAP={};
+HOBBIES.forEach((h,i)=>{ if(h[4]){ (NIN_MAP[h[4]]=NIN_MAP[h[4]]||[]).push(i); } });
+
+// 全質問を統一形式に:{id,kind,text, vec(核ベクトル) or dai/sai/nin}
+// 第1層:気質(kizu) h[9]=[io,solo,calm,make,keep,sns] 各-2..+2。はい=+側
+const KIZU_Q=[
+ {id:"k1",axis:1,text:"Do you want to enjoy your hobby\nwith other people?"},
+ {id:"k2",axis:2,text:"Do you prefer excitement\nover calm?"},
+ {id:"k3",axis:3,text:"Would you rather do things with your hands\nthan watch and enjoy?"},
+ {id:"k4",axis:4,text:"Do you want to dig deep\ninto one thing?"},
+ {id:"k5",axis:5,text:"When you make something,\ndo you want to post it online?"}
+];
+// 尖り度(niche)を測る質問。答えに応じて nicheScore を動かし、珍しい趣味へ寄せる/離す
+const NICHE_Q=[
+ {id:"z0",text:"Are you not that drawn to\nwhat everyone else is doing?"},
+ {id:"z1",text:"Do you want to explore a world\nhardly anyone knows?"},
+ {id:"z2",text:"Are you drawn to slightly unusual things\nmore than the classics?"}
+];
+const QUESTIONS=[];
+KIZU_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"kizu",axis:q.axis,text:q.text}));
+NICHE_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"niche",text:q.text}));
+CORE_Q.forEach(([c,t])=>QUESTIONS.push({id:"c_"+c,kind:"core",core:c,text:t}));
+DAI_Q.forEach(([d,t])=>QUESTIONS.push({id:"d_"+d,kind:"dai",dai:d,text:t}));
+SAI_Q.forEach(([s,t])=>QUESTIONS.push({id:"s_"+s,kind:"sai",sai:s,text:t}));
+PSY_Q.forEach((q,i)=>QUESTIONS.push({id:"p"+i,kind:"psy",mix:q[0],text:q[1]}));
+GAIN_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"gain",mode:q.mode,peak:q.peak,text:q.text}));
+SPAN_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"span",mode:q.mode,peak:q.peak,text:q.text}));
+CURVE_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"curve",mode:q.mode,peak:q.peak,text:q.text}));
+CULT_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"cult",map:q.map,text:q.text}));
+// 認知質問は「複数趣味を束ねるキー」だけ(1趣味だけのキーは指名になり絞り込みを歪めるので除外)
+// 聞き方を豊かに変える(テンプレ感をなくす)
+const NIN_PHRASE={};
+const NIN_FALLBACK=["Are you curious about\n◯◯?","Are you drawn to the world of\n◯◯?","Do you like\n◯◯?"];
+Object.keys(NIN_MAP).forEach((k,idx)=>{
+  if(NIN_MAP[k].length<2) return; // 共有キーのみ採用
+  const tpl=NIN_PHRASE[k]||NIN_FALLBACK[idx%NIN_FALLBACK.length].replace("◯◯",((typeof NIN_EN!=="undefined"&&NIN_EN[k])||k).toLowerCase());
+  QUESTIONS.push({id:"n_"+k,kind:"nin",nin:k,text:tpl});
+});
+
+// 各趣味の「その質問に対する当てはまり度」0..1
+function val(h,q){
+  if(q.kind==="kizu") return ((h[9]?h[9][q.axis]:0)+2)/4;
+  if(q.kind==="niche") return (4-(h[10]!==undefined?h[10]:2))/4;  // 珍しい趣味ほど1に近い
+  if(q.kind==="core") return (h[3][q.core]||0)/4;
+  if(q.kind==="dai")  return h[1]===q.dai?1:0;
+  if(q.kind==="sai")  return h[2]===q.sai?1:0;
+  if(q.kind==="nin")  return h[4]===q.nin?1:0;
+  if(q.kind==="psy"){ let v=0.5; for(const[c,w]of q.mix) v+=w*(((h[3][c]||0)/4)-0.5); return Math.max(0,Math.min(1,v)); }
+  // 追加レイヤー:成果のかたち / 時間の単位 / 習得曲線 / 文化の色
+  if(q.kind==="gain"||q.kind==="span"||q.kind==="curve"){
+    const idx=q.kind==="gain"?11:(q.kind==="span"?12:13);
+    const x=(h[idx]!==undefined?h[idx]:2);
+    if(q.mode==="high") return x/4;
+    if(q.mode==="low")  return 1-x/4;
+    return 1-Math.abs(x-q.peak)/2.5;   // peak型:特定の値に近いほど1
+  }
+  if(q.kind==="cult"){ const x=(h[14]!==undefined?h[14]:3); return q.map[x]; }
+  return 0;
+}
+// 趣味の核ベクトル(0..1 ×20)
+function coreVec(h){ return CORES.map(c=>(h[3][c]||0)/4); }
+function coreDist(a,b){ let d=0; for(let k=0;k<20;k++){const df=a[k]-b[k];d+=df*df;} return Math.sqrt(d); }
+function simTo(baseIdx,i){
+  const sim=1-Math.min(1,coreDist(coreVec(HOBBIES[baseIdx]),coreVec(HOBBIES[i]))/2.4);
+  const sameDai=HOBBIES[i][1]===HOBBIES[baseIdx][1];
+  const sameSai=HOBBIES[i][2]===HOBBIES[baseIdx][2];
+  return {sim,sameDai,sameSai};
+}
+
+// 前提質問(制約なしを第一選択肢に)
+const PROFILE_Q=[
+ {key:"time", text:"First, tell me: what kind of time do you have for a hobby?",
+  opts:[["Any time, any shape","both"],["A little on weekdays","daily"],["Big chunks on weekends","weekend"]]},
+ {key:"money", text:"How much would you be comfortable spending to start?",
+  opts:[["Doesn't matter","any"],["Around $20–70","1"],["Close to nothing","0"]]},
+ {key:"place", text:"For a new hobby, indoors or outdoors?",
+  opts:[["Either","both"],["Relaxing at home","home"],["Out and moving","out"]]}
+];
+
+let answers=[], prevAsked=new Set(), assertActive=false;
+let weights=[], excluded=new Set(), asked=new Set(), qCount=0, currentQ=null,
+    currentGuess=-1, wrongCount=0, lastGuessAt=0, history=[],
+    act=1, knownIdx=-1, knownCore=null, profile={}, profileIdx=0, resultIdx=-1, act2Start=0, noteText="",
+    nicheScore=0, shareBlob=null;  // shareBlob=結果表示時に先読みするシェア画像
+
+// 珍しい趣味を押し上げる/抑えるリフト係数。nicheScore>0で珍しい趣味が有利
+function liftFactor(i){
+  const pop=(HOBBIES[i][10]!==undefined?HOBBIES[i][10]:2);
+  const popNorm=(pop+1)/5;              // 0.2(珍)〜1.0(定番)
+  const exp=Math.max(-0.9,Math.min(0.9,nicheScore*0.55));
+  return Math.pow(1/popNorm, exp);       // exp>0で珍しい趣味を増幅、<0で定番を増幅
+}
+function isNiche(i){ return (HOBBIES[i][10]!==undefined?HOBBIES[i][10]:2)<=1; }
+
+// イベント計測(GoatCounter)。訪問→開始→完走→シェアの歩留まりを見る
+document.addEventListener("click",function(e){ const a=e.target.closest&&e.target.closest(".kitcard a[data-goatcounter-click],.rkitem"); if(a) track(a.getAttribute("data-goatcounter-click")); });
+function track(ev){
+  try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){}
+}
+function startGame(){
+  track("play-start");
+  document.body.classList.add("playing");  // ヘッダーを小さくたたみ回答を上へ
+  weights=HOBBIES.map(()=>1);
+  excluded.clear(); asked.clear();
+  qCount=0; wrongCount=0; lastGuessAt=0; history=[];
+  act=1; knownIdx=-1; knownCore=null; profile={}; profileIdx=0; resultIdx=-1; act2Start=0;
+  answers=[]; assertActive=false; nicheScore=0;
+  try{ prevAsked=new Set(JSON.parse(localStorage.getItem("shu_prevq")||"[]")); }catch(e){ prevAsked=new Set(); }
+  document.body.className="";
+  setStage(0);
+  showProfileQ();
+}
+
+/* ---- 前提の確認 ---- */
+function showProfileQ(){
+  const p=PROFILE_Q[profileIdx];
+  if(!p){ applyProfile(); show("scr-q"); setGod("thinking"); nextQuestion(); return; }
+  document.getElementById("ptext").textContent=p.text;
+  const box=document.getElementById("popts"); box.innerHTML="";
+  p.opts.forEach(([label,v])=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.textContent=label;
+    b.onclick=()=>{ profile[p.key]=v; profileIdx++; showProfileQ(); };
+    box.appendChild(b);
+  });
+  show("scr-profile"); setGod("normal");
+}
+function applyProfile(){
+  HOBBIES.forEach((h,i)=>{
+    const cost=h[8]/4, out=h[7]/4;
+    if(profile.time==="daily" && out>=0.75) weights[i]*=0.5;
+    if(profile.money==="0"){ if(cost>=0.75) weights[i]*=0.15; else if(cost>=0.5) weights[i]*=0.45; }
+    if(profile.money==="1" && cost>=0.9) weights[i]*=0.4;
+    if(profile.place==="home"){ if(out>=0.9) weights[i]*=0.25; else if(out>=0.6) weights[i]*=0.6; }
+    if(profile.place==="out" && out<=0.15) weights[i]*=0.55;
+  });
+}
+
+function totalW(){ return weights.reduce((a,b,i)=>excluded.has(i)?a:a+b,0); }
+// 表示用の重み:第二幕(新しい趣味を探す)では珍しさ嗜好のリフトを効かせる
+function dispW(i){ return weights[i]*(act===2?liftFactor(i):1); }
+function topTwo(){ const idx=[...HOBBIES.keys()].filter(i=>!excluded.has(i)).sort((a,b)=>dispW(b)-dispW(a)); return [idx[0],idx[1]]; }
+function topShare(){ const [t]=topTwo(); const tw=totalW(); return tw>0?weights[t]/tw:0; }
+
+// 残り候補数(重みが生きている趣味の数)
+function aliveCount(){ const tw=totalW(); if(tw<=0)return 0; let n=0; HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)&&weights[i]/tw>0.002) n++; }); return n; }
+
+// どの階層の質問を許可するか:広い層から始め、絞れたら次の層を開放
+// 「まず気質で大きく割る→核で動機→大領域→細領域→認知は最後の確認だけ」という規律
+function allowedKinds(){
+  const alive=aliveCount();
+  const askedKizu=[...asked].filter(id=>id[0]==="k").length;
+  const askedCore=[...asked].filter(id=>id.startsWith("c_")).length;
+  const askedDai=[...asked].filter(id=>id.startsWith("d_")).length;
+  const askedSai=[...asked].filter(id=>id.startsWith("s_")).length;
+  const askedNiche=[...asked].filter(id=>id[0]==="z").length;
+  // 第1層:気質+尖り度(最初の数問で大きく割る)
+  if(askedKizu<4) return {kinds:["kizu","niche","psy"], phase:"気質"};
+  // 尖り度をまだ聞いていなければ、ここで必ず聞く
+  if(askedNiche<3) return {kinds:["niche","kizu","psy"], phase:"嗜好"};
+  // 序盤:心理テスト風の問いで人物像を厚く作る(納得度アップ)
+  const askedPsy=[...asked].filter(id=>id[0]==="p").length;
+  if(askedPsy<5 && qCount<13) return {kinds:["psy","core"], phase:"深層"};
+  // 第2層:核・動機(候補が多いうちに動機像をしっかり作る)
+  if(askedCore<7 && alive>50) return {kinds:["core","psy"], phase:"動機"};
+  // 第3層:分野(大領域+共有認知キーで「どの世界か」を必ず特定)
+  if(askedDai<4 || alive>20) return {kinds:["dai","nin","core"], phase:"分野"};
+  // 第4層:細分(細領域が主役。認知キーと核で補助)
+  if(askedSai<5 || alive>7) return {kinds:["sai","nin","core"], phase:"細分"};
+  // 第5層:決め(同じ分野内を核の微差と認知で割る)
+  return {kinds:["core","sai","nin","psy"], phase:"決め"};
+}
+
+function pickQuestion(){
+  const total=totalW();
+  if(total<=0) return null;
+  const {kinds}=allowedKinds();
+  let cands=[];
+  for(const q of QUESTIONS){
+    if(asked.has(q.id)) continue;
+    if(!kinds.includes(q.kind)) continue;         // ← 階層の規律:許可された層だけ
+    let mean=0;
+    HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)) mean+=weights[i]/total*val(h,q); });
+    let v=0;
+    HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)){ const d=val(h,q)-mean; v+=weights[i]/total*d*d; } });
+    let score=v;
+    // 同じ層の中での優先:その層で主役の種を少し持ち上げる
+    if(q.kind===kinds[0]) score*=1.3;
+    if(prevAsked.has(q.id)) score*=0.6;
+    if(score>0.0003) cands.push({q,score});
+  }
+  // その層に有効な質問が尽きたら、次善の層へフォールバック
+  if(!cands.length){
+    for(const q of QUESTIONS){
+      if(asked.has(q.id)) continue;
+      let mean=0; HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)) mean+=weights[i]/total*val(h,q); });
+      let v=0; HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)){ const d=val(h,q)-mean; v+=weights[i]/total*d*d; } });
+      if(v>0.0003) cands.push({q,score:v});
+    }
+  }
+  if(!cands.length) return null;
+  cands.sort((a,b)=>b.score-a.score);
+  const top=cands.slice(0,3);                       // 揺らぎは上位3から
+  const tot=top.reduce((a,c)=>a+c.score,0);
+  let r=Math.random()*tot;
+  for(const c of top){ r-=c.score; if(r<=0) return c.q; }
+  return top[0].q;
+}
+
+function nextQuestion(){
+  const q=pickQuestion();
+  if(!q){ makeGuess(); return; }
+  currentQ=q; qCount++;
+  renderQuestion(q);
+}
+// 質問の描画だけを行う(「戻る」の時は再抽選せず、この関数で同じ質問を出し直す)
+function renderQuestion(q){
+  updateStage();
+  document.getElementById("qnum").textContent=(act===2?"Real Q":"Q")+qCount;
+  { const pb=document.getElementById("qprog-bar"); if(pb){ const base=(act===2?Math.max(0,qCount-act2Start):qCount); pb.style.width=Math.min(95,Math.round(base/(act===2?12:22)*100))+"%"; } }
+  // 確信型:候補の大半が該当するなら断定形に
+  assertActive=false;
+  let disp=q.text;
+  const tw=totalW();
+  if(tw>0 && qCount>=5){
+    let m=0; HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)) m+=weights[i]/tw*val(h,q); });
+    if(false){
+      disp="……"+q.text.replace(/(です|ます)か\?$/,"$1よね?");
+      assertActive=true;
+    }
+  }
+  const qt=document.getElementById("qtext");
+  qt.textContent=disp; qt.classList.toggle("long",disp.length>=34);
+  document.getElementById("mutter").textContent=mutter(q);
+  document.getElementById("undoBtn").disabled=history.length===0;
+}
+
+function mutter(q){
+  if(noteText){ const t=noteText; noteText=""; return t; }
+  const share=topShare();
+  if(act===2){
+    if(share>0.4) return "…I can see it. Your next one.";
+    if(share>0.2) return "I see, so that is what draws you.";
+    return "I am looking beneath your current hobby.";
+  }
+  if(share>0.45) return "…I can almost see it. Just a little more.";
+  if(share>0.28) return "Hmm, I am narrowing it down.";
+  if(share>0.12) return "…A shape is starting to appear.";
+  if(qCount<=1) return "Answer honestly, please.";
+  return "";
+}
+
+function answer(a){
+  history.push({w:[...weights], asked:new Set(asked), q:qCount, ex:new Set(excluded), ans:answers.length, cq:currentQ});
+  asked.add(currentQ.id);
+  if(a>=0) answers.push({q:currentQ,a});
+  try{ localStorage.setItem("shu_prevq",JSON.stringify([...asked])); }catch(e){}
+  if(a>=0){
+    const isSharp=(currentQ.kind==="sai"||currentQ.kind==="nin"||currentQ.kind==="dai");
+    const alive=aliveCount();
+    // 終盤で候補が少ない時だけ核をやや鋭く(似た者同士を軽く分ける程度。当てすぎない)
+    const lateBoost=(currentQ.kind==="core"&&alive<=8)?1.2:1;
+    const slope=((a===0.5)?(isSharp?0.3:0.4):(a===1||a===0)?(isSharp?0.85:1.15):(isSharp?0.6:0.85))*lateBoost;
+    const floor=isSharp?0.12:0.06;
+    HOBBIES.forEach((h,i)=>{ if(!excluded.has(i)) weights[i]*=Math.max(floor,1-Math.abs(val(h,currentQ)-a)*slope); });
+    // 認知質問で「はい」なら、その認知キーの趣味を押し上げる/「いいえ」で下げる
+    if(currentQ.kind==="nin"){
+      (NIN_MAP[currentQ.nin]||[]).forEach(i=>{ if(!excluded.has(i)) weights[i]*= a>=0.75?1.6 : a<=0.25?0.3:1; });
+    }
+    // 尖り度の質問は、珍しい趣味への嗜好スコアを動かす(はい=珍しい好き)
+    if(currentQ.kind==="niche"){ nicheScore += (a-0.5)*1.6; }
+  }
+  if(assertActive){
+    if(a===1) noteText="…Just as I thought.";
+    else if(a===0) noteText="Oh, I misread you… This is getting interesting.";
+    assertActive=false;
+  }
+  maybeGuessOrContinue();
+}
+function undo(){
+  if(!history.length) return;
+  const st=history.pop();
+  weights=st.w; asked=st.asked; excluded=st.ex; qCount=st.q; answers=answers.slice(0,st.ans);
+  if(st.cq){ currentQ=st.cq; renderQuestion(currentQ); }  // 同じ質問を同じ番号で出し直す(再抽選しない)
+  else nextQuestion();
+}
+
+function maybeGuessOrContinue(){
+  const [top,second]=topTwo();
+  const share=topShare();
+  const sg=qCount-lastGuessAt;
+  const need=3+wrongCount;
+  const alive=aliveCount();
+  const confident=(weights[top]>weights[second]*5 || share>0.55);
+  // 階層を最後まで降りて候補が十分絞れてから当てにいく(質問数は多めに)
+  const narrow=(alive<=5 || share>0.55);
+  let guess=false;
+  if(act===2){
+    const aq=qCount-act2Start;
+    guess=(aq>=10 && sg>=need && confident && narrow) || sg>=16+wrongCount*2;
+  }else{
+    guess=(qCount>=16 && sg>=need && confident && narrow) || (qCount>=32 && sg>=5+wrongCount*2);
+  }
+  if(guess){ tryGuess(); } else { nextQuestion(); }
+}
+function tryGuess(){
+  makeGuess();
+}
+
+function makeGuess(){
+  const [top]=topTwo();
+  if(top===undefined){ giveUp(); return; }
+  currentGuess=top; lastGuessAt=qCount;
+  document.getElementById("guess-lead").textContent = act===2
+    ? "I see it now. Your next world is…"
+    : "I see it now. The hobby sleeping in you is…";
+  document.getElementById("guess-name").textContent=HOBBIES[top][0];
+  document.getElementById("guess-desc").textContent=HOBBIES[top][5];
+  show("scr-guess"); setGod("idea");
+}
+
+/* ---- 推測への4択 ---- */
+function correct(){ showResult(currentGuess); }
+function alreadyDoing(){
+  excluded.add(currentGuess); weights[currentGuess]=0;
+  if(act===1){
+    knownIdx=currentGuess;
+    knownCore=coreVec(HOBBIES[knownIdx]);
+    document.getElementById("act2-known").textContent=HOBBIES[knownIdx][0];
+    show("scr-act2"); setGod("serioushappy");
+  }else{
+    showRelated(currentGuess);
+  }
+}
+// 惜しい!:近傍を照らす
+function closeGuess(){
+  const g=currentGuess;
+  excluded.add(g); weights[g]=0;
+  HOBBIES.forEach((h,i)=>{ if(excluded.has(i))return; const {sim,sameSai,sameDai}=simTo(g,i);
+    weights[i]*=(0.45+0.8*sim)*(sameSai?1.5:sameDai?1.15:1); });
+  lastGuessAt=qCount-1;
+  noteText="Close, you say…! Then the answer is nearby.";
+  show("scr-q"); setGod(act===2?"serious":"thinking"); nextQuestion();
+}
+// 全然違う:一帯から離れる
+function wrongGuess(){
+  const g=currentGuess;
+  excluded.add(g); weights[g]=0; wrongCount++;
+  if(wrongCount>=4){ showCandidates(); return; }
+  HOBBIES.forEach((h,i)=>{ if(excluded.has(i))return; const {sim}=simTo(g,i); weights[i]*=(0.4+0.6*(1-sim)); });
+  noteText="Hmm, way off… I will change direction.";
+  show("scr-q"); setGod("sorry"); nextQuestion();
+}
+function continueGame(){ show("scr-q"); setGod("thinking"); nextQuestion(); }
+
+/* ---- 第二幕:選択UIなしで核を保ち領域をずらす ---- */
+function startAct2(){
+  act=2; wrongCount=0; history=[]; act2Start=qCount;
+  document.body.classList.add("act2"); setStage(4);
+  // 第一幕で見抜いた「核」は真実として保持。領域の思い込みだけをほぐす
+  HOBBIES.forEach((h,i)=>{
+    if(excluded.has(i)) return;
+    const {sim,sameDai,sameSai}=simTo(knownIdx,i);
+    // 核が近い(その人に合う)ものは残しつつ、同じ領域からは離す
+    let w=Math.pow(weights[i],0.3);          // 第一幕の絞り込みを大きくほぐす
+    w*=(0.35+0.9*sim);                        // 核が近いほど有利(その人の真実)
+    if(sameSai) w*=0.25; else if(sameDai) w*=0.5; // 同じフィールドを避ける
+    weights[i]=w;
+  });
+  lastGuessAt=qCount;
+  noteText="I can see the core of what you enjoy. Now for worlds you do not know yet.";
+  show("scr-q"); setGod("serious"); nextQuestion();
+}
+
+function showRelated(baseIdx){
+  const scored=HOBBIES.map((h,i)=>{
+    if(i===baseIdx||excluded.has(i))return{i,s:-1,niche:false};
+    const {sim,sameDai}=simTo(baseIdx,i);
+    let s=(sim+(sameDai?0.15:0))*liftFactor(i);       // 相性×珍しさ嗜好
+    return{i,s,niche:isNiche(i)};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  const pick=[];
+  const nichePool=scored.slice(0,25).filter(x=>x.niche);
+  if(nichePool.length) pick.push(nichePool[0].i);       // 尖り枠を1つ確保
+  for(const x of scored){ if(pick.length>=3)break; if(!pick.includes(x.i)) pick.push(x.i); }
+  const list=document.getElementById("rel-list"); list.innerHTML="";
+  pick.forEach(i=>{
+    const b=document.createElement("button");
+    b.className="cand";
+    const tag=isNiche(i)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
+    b.innerHTML="<b>"+HOBBIES[i][0]+tag+"</b><small>"+HOBBIES[i][5]+"</small>";
+    b.onclick=()=>showResult(i);
+    list.appendChild(b);
+  });
+  show("scr-related"); setGod("idea");
+}
+function resumeQuestions(){ show("scr-q"); setGod(act===2?"serious":"thinking"); nextQuestion(); }
+
+/* ---- 候補一覧・降参 ---- */
+function showCandidates(){
+  const idx=[...HOBBIES.keys()].filter(i=>!excluded.has(i)).sort((a,b)=>dispW(b)-dispW(a)).slice(0,6);
+  const list=document.getElementById("cand-list"); list.innerHTML="";
+  idx.forEach(i=>{
+    const b=document.createElement("button");
+    b.className="cand";
+    const tag=isNiche(i)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
+    b.innerHTML="<b>"+HOBBIES[i][0]+tag+"</b><small>"+HOBBIES[i][5]+"</small>";
+    b.onclick=()=>showResult(i);
+    list.appendChild(b);
+  });
+  show("scr-cands"); setGod("serious");
+}
+function giveUp(){
+  // 当てられなくても「合いそうな趣味」を提示する(それがこの診断の目的)
+  const idx=[...HOBBIES.keys()].filter(i=>!excluded.has(i)).sort((a,b)=>dispW(b)-dispW(a)).slice(0,3);
+  const list=document.getElementById("giveup-list"); list.innerHTML="";
+  idx.forEach(i=>{
+    const b=document.createElement("button");
+    b.className="cand";
+    const tag=isNiche(i)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
+    b.innerHTML="<b>"+HOBBIES[i][0]+tag+"</b><small>"+HOBBIES[i][5]+"</small>";
+    b.onclick=()=>showResult(i);
+    list.appendChild(b);
+  });
+  show("scr-giveup"); setGod("gyafun");
+}
+
+/* ---- 読み上げ(断言回答のみ・短文) ---- */
+const CORE_READ={
+ "上達":"上達する手応えを、心から味わえる人","攻略":"仕組みを解き明かすのが好きな人","達成":"やり切ることに喜びを感じる人",
+ "競う":"勝負ごとに、つい燃えてしまう人","組む":"ゼロから何かを組み上げたい人","表現":"内側にあるものを、形にしたい人",
+ "模倣":"見本を再現することに長けた人","発見":"知らないものとの出会いを愛する人","深掘":"一つを深く掘り下げたくなる人",
+ "繋がる":"誰かと分かち合ってこそ、の人","披露":"作ったものを見せたくなる人","育てる":"何かを育て、見守るのが好きな人",
+ "推す":"誰かを応援せずにいられない人","収集":"集めて揃える癖を持つ人","愛でる":"美しいものを、ただ眺めていたい人",
+ "記録":"記録が貯まることに喜びを感じる人","高揚":"スリルを、ごちそうにできる人","静穏":"整う時間を、何より求める人",
+ "躍動":"体を動かす爽快が好きな人","物語":"物語の世界に、深く浸れる人"};
+const DAI_READ={"自然":"自然に癒される","食":"食への探究心が強い","音楽":"音楽が生活に欠かせない","ゲーム":"ゲームの世界を愛する","ものづくり":"手を動かして作りたい","アート・美":"美しいものに惹かれる","言葉・物語":"物語や言葉の世界が好きな","知・学び":"知ることが好きな","体を動かす":"体を動かすのが好きな","旅・まち":"知らない場所に惹かれる","盤上・卓上":"卓を囲む遊びが好きな","観る":"観て熱くなるのが好きな","暮らし":"暮らしにこだわる","テック":"新しい技術にワクワクする"};
+async function renderVideos(h){
+  const box=document.getElementById("r-videos");
+  const fixed=h[5];
+  // データ側で動画を固定指定している場合(将来の厳選用)
+  if(Array.isArray(fixed)&&fixed.length&&typeof fixed[0]==="object"){
+    box.innerHTML=fixed.slice(0,3).map(v=>`<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
+    return;
+  }
+  // 焼き込み済みデータ(videos.js:GitHub Actionsで自動更新)があればサムネイル表示
+  const bk=(typeof BAKED_VIDEOS!=="undefined")&&BAKED_VIDEOS[h[0]];
+  const bkArr=bk?(Array.isArray(bk)?bk:bk.v):null;
+  if(bkArr&&bkArr.length){
+    box.innerHTML=bkArr.slice(0,3).map(v=>`<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
+    return;
+  }
+  const themes=ytThemes(h);
+  // まず検索リンクを表示(APIキー未設定・通信失敗時はこのまま)
+  box.innerHTML=themes.map(([q,l])=>`<a class="yt yt-s" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span>▶ ${l}: search "${esc(q)}" on YouTube</span></a>`).join("");
+  if(!YOUTUBE_API_KEY) return;
+  try{
+    let vids=null;
+    try{ vids=JSON.parse(localStorage.getItem("yt2:"+h[0])||"null"); }catch(e){}
+    if(!vids){
+      vids=[];
+      for(const [q,l] of themes){
+        const r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&relevanceLanguage=en&regionCode=US&q=${encodeURIComponent(q)}&key=${YOUTUBE_API_KEY}`);
+        if(!r.ok) throw new Error("api");
+        const j=await r.json();
+        const it=j.items&&j.items[0];
+        if(it&&it.id&&it.id.videoId) vids.push({id:it.id.videoId,t:it.snippet.title,th:it.snippet.thumbnails.medium.url,l});
+      }
+      try{ localStorage.setItem("yt2:"+h[0],JSON.stringify(vids)); }catch(e){}
+    }
+    if(vids&&vids.length){
+      box.innerHTML=vids.map(v=>`<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="${v.th}" alt="" loading="lazy"><span>▶ ${v.l}|${esc(v.t)}</span></a>`).join("");
+    }
+  }catch(e){ /* 失敗時は検索リンクのまま(静かに劣化) */ }
+}
+
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function ytThemes(h){ return [[h[0]+" how to start","How to start"],[h[0]+" for beginners","For beginners"],[h[0]+" why I love it","Why people love it"]]; }
+
+/* ---- 結果 ---- */
+/* ---- 「なぜこの趣味が出たのか」を言語化する ---- */
+
+/* ---- 「ピンとこない」:この結果を除外して次の候補へ ---- */
+function notThisOne(){
+  track("not-this");
+  excluded.add(resultIdx); weights[resultIdx]=0;
+  let best=-1, bs=-1;
+  for(let k=0;k<HOBBIES.length;k++){
+    if(excluded.has(k)) continue;
+    const sc=weights[k]*liftFactor(k);
+    if(sc>bs){ bs=sc; best=k; }
+  }
+  if(best<0){ alert("I have run out of candidates. Please try again from the start."); return; }
+  showResult(best);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showResult(i){
+  track("result");
+  { const zl=document.getElementById("zukan-link"); if(zl) zl.href="hobby/"+(i+1)+".html?p=e35"; }
+  resultIdx=i; const h=HOBBIES[i];
+  document.body.className=""; document.body.classList.add("finale");
+  document.getElementById("r-label").textContent = act===2 ? "Your next world" : "The hobby sleeping in you";
+  document.getElementById("r-name").textContent=h[0];
+  // 魅力の核チップ(強い核 上位3)
+  const topCores=Object.entries(h[3]).filter(([c,v])=>v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c])=>c);
+  document.getElementById("r-core").innerHTML="<span style='color:#b9a;font-size:12px'>What makes it fun: </span>"+topCores.map(c=>"<span class='core'>"+((typeof CORE_EN!=="undefined"&&CORE_EN[c])||c)+"</span>").join("");
+  // 理由演出:あなたの断言核 ∩ この趣味の強い核
+  {
+    const dbox=document.getElementById("r-deep-box"), dl=document.getElementById("r-deep");
+    const dp=h[15];
+    if(dp && dp.length===3){
+      dl.innerHTML = dp.map(t=>"<li>"+t+"</li>").join("");
+      dbox.style.display="";
+    }else{ dbox.style.display="none"; }
+  }
+  {
+    const hbn=HOBBIES[i][0].split(/\s*\(/)[0];
+    const steps=(typeof partnerSteps==="function")?partnerSteps(i+1):[];
+    const esc2=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+    document.getElementById("r-start").innerHTML =
+      '<p class="snote">Curious? Take just one small step.</p>'
+      + steps.map(st=>'<a class="stbtn" style="background:#fbeef3" href="'+esc2(st.url)+'" target="_blank" rel="noopener nofollow sponsored" onclick="track(\'step-'+st.key+'\')">'+esc2(st.what)+'<small style="display:block;font-weight:400;font-size:12px;color:#8a7a90;margin-top:2px">'+esc2(st.name)+'・'+esc2(st.area)+'</small></a>').join("")
+      + '<a class="stbtn" href="https://www.google.com/search?q='+encodeURIComponent(hbn+" beginner class near me")+'" target="_blank" rel="noopener nofollow">Find a class or a trial near you</a>'
+      + '<a class="stbtn" href="https://www.google.com/search?q='+encodeURIComponent(hbn+" how to get started")+'" target="_blank" rel="noopener nofollow">Look up how to get started</a>'
+      + (steps.length?'<p class="small">Includes affiliate links. They never change your result.</p>':'');
+  }
+  document.getElementById("r-desc").textContent=h[5];
+  // 道具(Amazon:趣味名を文脈に前置)
+  const tools=document.getElementById("r-tools"); tools.innerHTML="";
+  const hb=h[0].split(/\s*\(/)[0];
+  h[6].forEach(([q,note])=>{
+    if(!q) return;
+    const a=document.createElement("a"); a.className="tool";
+    const kw=q;
+    a.href="https://www.amazon.com/s?k="+encodeURIComponent(kw)+(EN_AMZ_TAG?"&tag="+EN_AMZ_TAG:"");
+    a.target="_blank"; a.rel="noopener nofollow sponsored"; a.onclick=()=>track("shop-amazon");
+    a.innerHTML="<b>"+q+"</b><small>"+note+"</small>";
+    tools.appendChild(a);
+  });
+  // はじめての一式（具体的な商品をカートに入れる）と楽天
+  {
+    const hasKit=(typeof STARTER_KITS==="object")&&!!STARTER_KITS[i+1];
+    const kit=(typeof kitCardHtml==="function")?kitCardHtml(i+1,h[0],h[6]):"";
+    if(kit && !document.getElementById("kitcss")){ const st=document.createElement("style"); st.id="kitcss"; st.textContent=KIT_CSS+(typeof RK_CSS==="string"?RK_CSS:""); document.head.appendChild(st); }
+    document.getElementById("r-kit").innerHTML = kit ? '<p class="snote">'+(hasKit?'Not sure what to buy? Start with this set.':'Not sure what to buy? Start with this one.')+'</p>'+kit : "";
+    if(typeof rakutenReady==="function" && rakutenReady() && h[6] && h[6].length){
+      const q=h[6][0][0].includes(hb)?h[6][0][0]:hb+" "+h[6][0][0];
+      const rk=document.createElement("div"); rk.className="rkstrip"; rk.setAttribute("data-q",q); rk.setAttribute("data-h",h[0]);
+      document.getElementById("r-kit").appendChild(rk); rakutenFill(rk);
+    }
+    document.getElementById("r-tools-lead").style.display = kit ? "block" : "none";
+    const rk=(typeof rakutenSearch==="function")?rakutenSearch(hb+" 初心者"):"";
+    document.getElementById("r-rakuten").innerHTML = rk ? '<a href="'+rk.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener nofollow sponsored" onclick="track(\'shop-rakuten\')" style="font-weight:700">楽天で「'+hb.replace(/</g,"&lt;")+'」の道具を探す →</a>' : "";
+  }
+  renderVideos(h);
+  renderMates(i);
+  shareBlob=null; getShareBlob(b=>{ shareBlob=b; });   // 先読みしてキャッシュ
+  show("scr-result"); setGod(act===2?"serioushappy":"happy");
+}
+function searchMore(){
+  excluded.add(resultIdx); weights[resultIdx]=0;
+  HOBBIES.forEach((h,i)=>{ if(excluded.has(i))return; const {sim,sameDai}=simTo(resultIdx,i);
+    weights[i]=Math.pow(weights[i],0.4)*(0.4+0.6*(1-sim))*(sameDai?0.6:1); });
+  lastGuessAt=qCount; wrongCount=0;
+  if(act!==2){ act=2; act2Start=qCount; document.body.className=""; document.body.classList.add("act2"); setStage(4); }
+  else { document.body.className=""; document.body.classList.add("act2"); setStage(4); }
+  noteText="Then, one more world you do not know yet.";
+  show("scr-q"); setGod("serious"); nextQuestion();
+}
+
+// 相性趣味:核が近く(その人向き)領域が違う趣味を3つ。
+// リフト(珍しさ嗜好で重みづけ)+尖り枠(必ず1つは珍しい趣味)で、王道収束を防ぐ
+function renderMates(ri){
+  const base=coreVec(HOBBIES[ri]);
+  const scored=HOBBIES.map((h,j)=>{
+    if(j===ri) return {j,sc:-1,niche:false};
+    const cd=coreDist(base,coreVec(h));
+    if(cd<0.35) return {j,sc:-1,niche:false};           // 核までそっくり=同類は出さない
+    const sim=1-Math.min(1,cd/2.4);
+    const sameDai=h[1]===HOBBIES[ri][1], sameSai=h[2]===HOBBIES[ri][2];
+    let sc=sim*2;
+    if(sameSai) sc*=0.25; else if(sameDai) sc*=0.6;     // 別フィールドを優遇
+    sc*=liftFactor(j);                                   // 珍しさ嗜好で重みづけ
+    return {j,sc,niche:isNiche(j)};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+
+  const pick=[];
+  // 尖り枠:上位30件のうち最も相性の良い「珍しい趣味」を1つ必ず確保
+  const nichePool=scored.slice(0,30).filter(x=>x.niche);
+  if(nichePool.length) pick.push(nichePool[0].j);
+  // 残りを上位から(重複を避けて)埋める
+  for(const x of scored){ if(pick.length>=3)break; if(!pick.includes(x.j)) pick.push(x.j); }
+
+  const box=document.getElementById("r-mates"); box.innerHTML="";
+  pick.forEach(j=>{
+    const b=document.createElement("button");
+    b.className="cand";
+    const tag=isNiche(j)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
+    b.innerHTML="<b>"+HOBBIES[j][0]+tag+"</b><small>"+HOBBIES[j][5]+"</small>";
+    b.onclick=()=>showResult(j);
+    box.appendChild(b);
+  });
+}
+
+/* ---- 進行の可視化:宇宙が段階的に開く ---- */
+function setStage(n){ document.body.setAttribute("data-stage",n); }
+function updateStage(){
+  // 第一幕:確信度で0→3、第二幕:4、結果:finale
+  if(act===2){ setStage(4); return; }
+  const s=topShare();
+  setStage(s>0.4?3:s>0.22?2:s>0.1?1:0);
+}
+
+
+/* ===== シェア ===== */
+// 立ち絵を背景に透かした結果カードを描く。毎回まっさらなcanvasを新規生成(汚染の持ち越しを防ぐ)
+// file://(ローカル)では立ち絵を描くとcanvasが汚染され保存不可になるため、その場合はエンブレム版にする
+function renderShareCanvas(withPortrait, done){
+  const c=document.createElement("canvas"); c.width=1080; c.height=1080;
+  const x=c.getContext("2d");
+  const h=HOBBIES[resultIdx];
+  const drawAll=(portrait)=>{
+    /* ===== 夜空の背景 ===== */
+    const g=x.createLinearGradient(0,0,0,1080);
+    g.addColorStop(0,"#1c1638");g.addColorStop(.5,"#2c1e52");g.addColorStop(1,"#463063");
+    x.fillStyle=g;x.fillRect(0,0,1080,1080);
+    // キャラ背後のやわらかな光
+    const glow=x.createRadialGradient(540,290,40,540,290,470);
+    glow.addColorStop(0,"rgba(255,233,190,.30)");glow.addColorStop(1,"rgba(255,233,190,0)");
+    x.fillStyle=glow;x.fillRect(0,0,1080,720);
+    // 星(上部のみ・控えめ)
+    for(let i=0;i<42;i++){const sx=Math.random()*1080,sy=Math.random()*300,sr=Math.random()*1.8+.5;
+      x.beginPath();x.arc(sx,sy,sr,0,7);x.fillStyle="rgba(255,255,255,"+(Math.random()*.35+.3).toFixed(2)+")";x.fill();}
+
+    x.textAlign="center";
+    /* ===== タイトル(サイトと同じ金の意匠) ===== */
+    x.fillStyle="#ffd9e6";x.font="700 26px 'Zen Maru Gothic',sans-serif";
+    x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=6;x.fillText("Find your next hobby",540,52);x.restore();
+    x.save();x.lineJoin="round";
+    x.font="400 76px 'RocknRoll One',sans-serif";
+    x.strokeStyle="#6a3a12";x.lineWidth=10;x.strokeText("Hobbinator",540,134);
+    const tg=x.createLinearGradient(0,84,0,154);
+    tg.addColorStop(0,"#fff8dc");tg.addColorStop(.35,"#ffe680");tg.addColorStop(.6,"#f7be46");tg.addColorStop(1,"#e79a2b");
+    x.fillStyle=tg;x.fillText("Hobbinator",540,134);x.restore();
+
+    /* ===== どうしましょう(カードの上から顔をのぞかせる) ===== */
+    if(portrait){
+      const pw=440, ph=pw*portrait.height/portrait.width;
+      x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=16;
+      x.drawImage(portrait,540-pw/2,152,pw,ph);x.restore();
+    }
+
+    /* ===== 和紙の結果カード ===== */
+    x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=30;x.shadowOffsetY=12;
+    x.fillStyle="#faf4e6";roundRect(x,64,400,952,566,46);x.fill();x.restore();
+
+    // ラベル
+    x.fillStyle="#b9557d";x.font="700 27px 'Zen Maru Gothic',sans-serif";
+    x.fillText(act===2?"Your next world":"The hobby sleeping in you",540,458);
+    // 趣味名(主役)
+    let name=h[0],size=94;x.font=`400 ${size}px 'RocknRoll One',sans-serif`;
+    while(x.measureText(name).width>860&&size>46){size-=6;x.font=`400 ${size}px 'RocknRoll One',sans-serif`;}
+    x.fillStyle="#453058";x.fillText(name,540,544);
+    // 金の飾り罫
+    const rg=x.createLinearGradient(340,0,740,0);
+    rg.addColorStop(0,"rgba(240,182,78,0)");rg.addColorStop(.5,"#f0b64e");rg.addColorStop(1,"rgba(240,182,78,0)");
+    x.fillStyle=rg;x.fillRect(340,574,400,4);
+    // 魅力の核チップ
+    const cores=Object.entries(h[3]).filter(([c,v])=>v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c])=>c);
+    x.font="700 26px 'Zen Maru Gothic',sans-serif";
+    let cw=cores.map(c=>x.measureText(c).width+46),tot=cw.reduce((a,b)=>a+b,0)+(cores.length-1)*14,sx2=540-tot/2;
+    cores.forEach((c,i)=>{ x.fillStyle="#7a4a86";roundRect(x,sx2,602,cw[i],46,23);x.fill();
+      x.fillStyle="#fff";x.fillText(c,sx2+cw[i]/2,634);sx2+=cw[i]+14; });
+    // 説明(最大2行)
+    x.fillStyle="#6d6258";x.font="400 27px 'Zen Maru Gothic',sans-serif";
+    wrapText(x,h[5],540,702,800,42,2);
+    // 区切り線
+    x.fillStyle="#e6dcc6";x.fillRect(200,784,680,2);
+    // 相性のいい趣味
+    x.fillStyle="#b9557d";x.font="700 24px 'Zen Maru Gothic',sans-serif";
+    x.fillText("Goes well with",540,830);
+    const mates=mateNames(resultIdx);
+    x.fillStyle="#4c4258";x.font="500 27px 'Zen Maru Gothic',sans-serif";
+    wrapText(x,mates.join("　/　"),540,874,820,42,2);
+
+    /* ===== フッター(拡散用) ===== */
+    x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=6;
+    x.fillStyle="#ffd45e";x.font="400 34px 'RocknRoll One',sans-serif";
+    x.fillText("#Hobbinator",540,1022);x.restore();
+    x.fillStyle="#b7a6d6";x.font="500 19px 'Zen Maru Gothic',sans-serif";
+    x.fillText("doushimasho.github.io/shuminator",540,1058);
+    done(c);
+  };
+  // file://ではPNGを描くと汚染され保存できないので、その時は画像を使わず文字版にする
+  const canImg = withPortrait && location.protocol!=="file:";
+  if(canImg){
+    let fin=false;
+    const go=p=>{ if(!fin){fin=true; drawAll(p);} };
+    const pi=new Image(); pi.onload=()=>go(pi); pi.onerror=()=>go(null);
+    pi.src=(act===2?CHARACTER_IMAGES.serioushappy:CHARACTER_IMAGES.happy)||"../happy.png";
+    setTimeout(()=>go(null),2000);
+  }else drawAll(null);
+}
+// canvasをBlob化。まっさらなcanvasなので汚染は起きないが、保険で二重に握る
+function getShareBlob(cb){
+  renderShareCanvas(true, c=>{
+    try{ c.toBlob(b=>{ if(b){cb(b);} else { renderShareCanvas(false,c2=>{ try{c2.toBlob(x=>cb(x||null),"image/png");}catch(e){cb(null);} }); } },"image/png"); }
+    catch(e){ renderShareCanvas(false,c2=>{ try{c2.toBlob(x=>cb(x||null),"image/png");}catch(e2){cb(null);} }); }
+  });
+}
+function saveBlob(blob,fname){
+  const objURL=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=objURL; a.download=fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objURL),3000);
+}
+function mateNames(ri){
+  const base=coreVec(HOBBIES[ri]);
+  return HOBBIES.map((h,j)=>{
+    if(j===ri)return{j,sc:-1};
+    const cd=coreDist(base,coreVec(h)); if(cd<0.35)return{j,sc:-1};
+    const sim=1-Math.min(1,cd/2.4);
+    let sc=sim*2; if(h[2]===HOBBIES[ri][2])sc*=0.25; else if(h[1]===HOBBIES[ri][1])sc*=0.6;
+    sc*=liftFactor(j);
+    return{j,sc};
+  }).sort((a,b)=>b.sc-a.sc).slice(0,3).map(x=>HOBBIES[x.j][0]);
+}
+function wrapText(x,text,cx,cy,maxW,lh,maxLines){
+  const chars=[...text]; let line="",lines=[];
+  for(const ch of chars){ if(x.measureText(line+ch).width>maxW){ lines.push(line); line=ch; if(lines.length>=maxLines-1)break; } else line+=ch; }
+  if(line&&lines.length<maxLines)lines.push(line);
+  if(lines.length===maxLines){ let last=lines[maxLines-1]; while(x.measureText(last+"…").width>maxW&&last.length>1)last=last.slice(0,-1); if(x.measureText(lines[maxLines-1]).width>maxW)lines[maxLines-1]=last+"…"; }
+  lines.forEach((l,i)=>x.fillText(l,cx,cy+i*lh));
+}
+function downloadShareImage(){
+  track("share-image");
+  if(shareBlob){ saveBlob(shareBlob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); return; }
+  getShareBlob(blob=>{ if(blob) saveBlob(blob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); else alert("Could not make the image. Please reload and try again."); });
+}
+function shareX(){
+  track("share-x");
+  const hobby=HOBBIES[resultIdx][0];
+  const text=`Apparently the hobby sleeping in me is "${hobby}".\n#Hobbinator #HobbyQuiz`;
+  // Xはカードを「共有URL単位」で数日キャッシュするため、日替わりの目印を付けて常に最新カードを取得させる
+  const shareUrl=SITE_URL+"?d="+Math.floor(Date.now()/86400000);
+  const url=`https://twitter.com/intent/tweet?text=${encodeURIComponent(text+"\n"+shareUrl)}`;
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    // スマホ:ページ遷移で直接Xへ(Xアプリが入っていればアプリが開く)。最も確実な一本道
+    location.href=url;
+    return;
+  }
+  // PC:X投稿画面を新規タブで開く+画像を自動保存(投稿画面へドラッグ&ドロップで添付)
+  window.open(url,"_blank","noopener");
+  if(shareBlob) saveBlob(shareBlob,`hobbinator_${hobby}.png`);
+  else getShareBlob(blob=>{ if(blob) saveBlob(blob,`hobbinator_${hobby}.png`); });
+  const hint=document.getElementById("share-hint");
+  if(hint) hint.textContent="Image saved. Drag it into your X post to attach it.";
+}
+
+function roundRect(x,px,py,w,h,r){
+  x.beginPath();
+  x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);
+  x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();
+}
+
+/* ===== 画面・キャラ ===== */
+function show(id){
+  ["scr-start","scr-profile","scr-q","scr-guess","scr-continue","scr-cands","scr-giveup","scr-act2","scr-core","scr-related","scr-result"]
+    .forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));
+  window.scrollTo({top:0});
+}
+const FACE={
+  normal:{m:"M60 78 Q70 86 80 78",e:"open"},
+  thinking:{m:"M62 80 Q70 78 78 80",e:"look"},
+  idea:{m:"M58 76 Q70 92 82 76",e:"wide"},
+  happy:{m:"M56 74 Q70 94 84 74",e:"smile"},
+  sorry:{m:"M60 84 Q70 76 80 84",e:"down"},
+  serious:{m:"M62 82 L78 82",e:"look"},
+  gyafun:{m:"M58 86 Q70 78 82 86",e:"down"}
+};
+const FALLBACK={serious:"thinking",gyafun:"sorry",serioushappy:"happy"};
+function godSVG(state){
+  const f=FACE[state]||FACE.normal;
+  let eyes="";
+  if(f.e==="smile") eyes=`<path d="M46 60 Q52 54 58 60 M82 60 Q88 54 94 60" stroke="#3a2402" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  else if(f.e==="down") eyes=`<path d="M46 58 Q52 64 58 58 M82 58 Q88 64 94 58" stroke="#3a2402" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  else{
+    const r=f.e==="wide"?7:5, dx=f.e==="look"?4:0;
+    eyes=`<circle cx="${52+dx}" cy="58" r="${r}" fill="#3a2402"/><circle cx="${88+dx}" cy="58" r="${r}" fill="#3a2402"/>`;
+  }
+  return `<svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Doushimasho">
+    <ellipse cx="70" cy="16" rx="34" ry="9" fill="none" stroke="#f2cc8f" stroke-width="5"/>
+    <path d="M70 28 C110 28 122 66 118 100 C114 132 96 142 70 142 C44 142 26 132 22 100 C18 66 30 28 70 28 Z" fill="#fdf6ec" stroke="#e8d5b5" stroke-width="3"/>
+    <circle cx="40" cy="74" r="7" fill="#ffb7c5" opacity=".7"/>
+    <circle cx="100" cy="74" r="7" fill="#ffb7c5" opacity=".7"/>
+    ${eyes}
+    <path d="${f.m}" stroke="#3a2402" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+/* iframe内(PLiCy等)で開かれているかを判定し、専用レイアウトに切り替える */
+(function(){
+  try{
+    if(window.self!==window.top){
+      document.documentElement.classList.add("embed");
+      document.body.classList.add("embed");
+    }
+  }catch(e){
+    /* クロスオリジンで参照できない場合も埋め込みとみなす */
+    document.documentElement.classList.add("embed");
+    document.body.classList.add("embed");
+  }
+})();
+function togglePolicy(on){
+  document.getElementById("policy-modal").classList.toggle("hidden",!on);
+}
+/* ===== 今日の趣味みくじ:1日1回・人ごとに違う趣味(日付+個人ソルトで決定) ===== */
+function todaysOmikujiIndex(){
+  const d=new Date();
+  const key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  let salt=parseInt(localStorage.getItem("omikujiSalt")||"0",10);
+  if(!salt){ salt=(Math.floor(Math.random()*90000)+10000); localStorage.setItem("omikujiSalt",String(salt)); }
+  let x=(key+salt)>>>0;
+  x=(x*9301+49297)%233280;
+  return x%HOBBIES.length;
+}
+function todaysOmikuji(){
+  const d=new Date();
+  const key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  let salt=parseInt(localStorage.getItem("omikujiSalt")||"0",10);
+  if(!salt){ salt=(Math.floor(Math.random()*90000)+10000); localStorage.setItem("omikujiSalt",String(salt)); }
+  let x=(key+salt)>>>0;
+  x=(x*9301+49297)%233280;           // 簡易シャッフル(同日同人=同結果)
+  return HOBBIES[x%HOBBIES.length];
+}
+function showOmikuji(){
+  track("omikuji");
+  // 図鑑の個別ページへ飛ばす(情報量が多く、そのまま読み物になる)
+  location.href="hobby/"+(todaysOmikujiIndex()+1)+".html?p=301";
+}
+function toggleOmikuji(on){
+  document.getElementById("omikuji-modal").classList.toggle("hidden",!on);
+}
+function shareOmikuji(){
+  track("omikuji-share");
+  const h=todaysOmikuji();
+  const text=`My hobby of the day: "${h[0]}"\n#Hobbinator`;
+  const url=`https://twitter.com/intent/tweet?text=${encodeURIComponent(text+"\n"+SITE_URL+"?p=201")}`;
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ location.href=url; }
+  else{ window.open(url,"_blank","noopener"); }
+}
+function setGod(state){
+  // 画像未設定の表情は、指定があれば近い表情の画像で代用
+  const imgState = CHARACTER_IMAGES[state] ? state : (FALLBACK[state]||state);
+  const inner = CHARACTER_IMAGES[imgState]
+    ? `<img src="${CHARACTER_IMAGES[imgState]}" alt="Doushimasho">`
+    : godSVG(state);
+  document.querySelectorAll(".god").forEach(el=>{
+    // 立ち絵をYouTubeチャンネルへの導線に(クリック/タップで開く)
+    el.innerHTML = `<a class="godlink" href="${YOUTUBE_URL}" target="_blank" rel="noopener" title="Doushimasho on YouTube">${inner}<span class="godtip">▶ Doushimasho on YouTube</span></a>`;
+  });
+}
+(function(){
+  const s=document.getElementById("stars");
+  for(let i=0;i<44;i++){
+    const st=document.createElement("i");
+    st.style.left=Math.random()*100+"%";
+    st.style.top=Math.random()*100+"%";
+    st.style.animationDelay=(Math.random()*3.5)+"s";
+    s.appendChild(st);
+  }
+})();
+setGod("normal");
+</script>
+<script>
+/* アクセス数（GoatCounterの公開カウンター。取れなければ何も出さない） */
+(function(){ var g = function(p){ return fetch('https://shuminator.goatcounter.com/counter/' + encodeURIComponent(p) + '.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+  Promise.all([g('TOTAL'), g('result')]).then(function(v){ var f = function(x){ return x && x.count ? String(x.count).replace(/\s/g, ',') : null; };
+    var t = f(v[0]), r = f(v[1]); var el = document.getElementById('counter'); if(!el || !t) return;
+    el.textContent = 'Visits so far: ' + t + (r ? ' · Hobbies found: ' + r : ''); }); })();
+</script>
+</body>
+</html>

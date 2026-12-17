@@ -1,0 +1,269 @@
+c_上達	"I couldn't do it, and now I can." Would you work hard for that moment?
+c_攻略	Do you love figuring out how a system works and finding the best way to do it?
+c_達成	Do you know the rush of finishing something all the way to the end?
+c_競う	Do you get fired up when there's an opponent to beat?
+c_組む	Do you lose track of time building something from scratch?
+c_表現	Do you feel the urge to turn what's inside you into something others can see?
+c_模倣	Do you get a thrill when you copy a model perfectly?
+c_発見	Is running into something new a reward in itself?
+c_深掘	Do you like digging into one topic until you know it inside out?
+c_繋がる	Is fun only really fun when you share it with someone?
+c_披露	Do you want people to see what you made or what you achieved?
+c_育てる	Do you enjoy caring for something and watching it change day by day?
+c_推す	Do you dream of cheering with all your heart for a person or a team?
+c_収集	Do you have the habit of collecting, completing and lining things up?
+c_愛でる	Do you love just gazing at beautiful things?
+c_記録	Does it make you happy to watch stamps or records pile up?
+c_高揚	Are thrills and butterflies a treat for you?
+c_静穏	From a hobby, do you want calm more than excitement?
+c_躍動	Do you love that fresh feeling after moving your body?
+c_物語	Can you lose yourself in the world of a story for hours?
+d_自然	Do you feel yourself unwind when you're out in nature?
+d_食	Are you curious about good food?
+d_音楽	Is music something you can't live without?
+d_ゲーム	Do you like games?
+d_ものづくり	Are you drawn to making things with your hands?
+d_アート・美	Are you interested in the world of pictures, photos and beautiful things?
+d_言葉・物語	Do you like books and writing?
+d_知・学び	Do you love looking things up and collecting trivia?
+d_体を動かす	Do you kind of like moving your body and breaking a sweat?
+d_旅・まち	Do unfamiliar places and towns excite you?
+d_盤上・卓上	Do you like playing around a table, like board games or cards?
+d_観る	Do you get hyped watching sports or shows?
+d_暮らし	Do you care about the space and the things you live with?
+d_テック	Does talk about the latest technology excite you?
+d_整える	Are you drawn to time that resets your mind and body?
+d_乗り物	Do vehicles themselves excite you?
+d_装う	Does what you wear lift your mood?
+d_舞台・演芸	Do you secretly dream of acting or performing in front of people?
+d_人・まち・貢献	Does helping other people make you happy?
+d_ふしぎ	Do mysterious, unexplained stories make your heart race?
+s_布・糸	Are you drawn to needle-and-thread work like sewing or knitting?
+s_模型・精密	Do tiny, finely made things make your heart skip?
+s_粘土・樹脂	Are you interested in shaping things from clay or resin?
+s_紙	Do you like making something out of a single sheet of paper?
+s_革・木	Do you love the feel of materials like leather and wood?
+s_写真・映像を撮る	Do you often think "I want to capture this moment"?
+s_描く	Have you ever wished you could draw?
+s_文字を書く	Do you enjoy the act of writing letters by hand?
+s_鑑賞する	Can you stand in front of one painting at a museum for a long time?
+s_パーティー	Do you like party games with a big group?
+s_レトロ	Do old games and retro vibes get to you?
+s_収集	Do you think collecting can be as fun as playing?
+s_対戦	Do mind games against real people give you chills?
+s_攻略・やり込み	Do you look up strategies and play a game to the very end?
+s_物語ゲーム	Do you want a story in your games?
+s_AI・最新技術	Are you the first to try new tech like AI or VR?
+s_デジタル造形	Are you interested in making things with digital tools?
+s_配信・発信	Would you like to share your voice or your work online?
+s_電子工作	Do you like tinkering with wires and circuit boards?
+s_ダンス	Do you like moving your body to music?
+s_山・外遊び	Do you ever feel like the mountains are calling you?
+s_武道・格闘	Are you interested in martial arts and the world of strength?
+s_水	Are you comfortable playing in or on the water?
+s_球技	Do you like sports with a ball?
+s_走る・歩く	Do you not mind running or walking long distances?
+s_静の運動	Do you prefer slow exercise that settles the body over intense workouts?
+s_的当て・投てき	Do you get fired up aiming at a target and throwing?
+s_巡礼・収集旅	Does "only available here" make you want to collect it?
+s_街観察	Do you notice funny little things on ordinary street corners?
+s_鉄道	Do you like trains?
+s_離島・秘境	The fewer people a place has, the more you want to go?
+s_文具・手帳	Do you lose track of time in stationery shops?
+s_装い	Do you care about what you wear?
+s_部屋づくり	Do you strongly want to make your room a space you love?
+s_風呂	Do you absolutely love baths and hot springs?
+s_香り	Do scents change your mood? Are you sensitive to smells?
+s_将棋・囲碁・チェス	Do you like games where you think hard over a board?
+s_会話ゲーム	Are you interested in games played through talking and bluffing, like Werewolf?
+s_賭け系競技	Do contests that mix luck and skill thrill you?
+s_パズル・論理	Do you get fired up by problems that are almost, but not quite, solvable?
+s_歴史	Do you like imagining what happened at a place long ago?
+s_言語	Do you dream of picking up a new language?
+s_調査・研究	Do you like turning over questions that have no answer?
+s_天気	Do you often look up at the sky and the clouds?
+s_山・森	Do you love the smell of the forest and the feel of soil?
+s_植物	Do you dream of living with plants around you?
+s_海・水辺	Does seeing the sea make you unwind?
+s_生き物・虫	Are you interested in watching animals or living with them?
+s_空・宇宙	Have you ever looked up at the night sky and felt dizzy at how big space is?
+s_アニメ・特撮	Do you like anime or live-action hero shows?
+s_球技観戦	Do you like watching ball sports like baseball or soccer?
+s_格闘・大相撲観戦	Do you like watching fights or sumo?
+s_レース観戦	Do you like watching races?
+s_採点競技観戦	Do you like watching judged sports like figure skating?
+s_eスポーツ観戦	Are you interested in watching people compete in video games?
+s_映画・ドラマ	Once you start a movie or a series, can you not stop?
+s_舞台・芸能	Are you interested in live shows and stage performances?
+s_書く	Do you want to put what moved you into words?
+s_詩歌	Are you interested in packing feelings into a few words, like haiku?
+s_語る・話す	Do you want to entertain people by talking?
+s_読む	Have you stayed up late recently because you had to know what happens next in a book?
+s_リズム	Does your body react to rhythm and beats?
+s_楽器を鳴らす	Do you want to make sound yourself, not just listen?
+s_歌う	Do you like singing?
+s_聴き込む	Do you listen to the music you love over and over, deeply?
+s_音を作る・録る	Are you interested in making or recording sound?
+s_料理する	Do you like being in the kitchen in the first place?
+s_甘味	Do you have a sweet tooth?
+s_発酵・仕込み	Does fermenting, or food you prepare and wait for, excite you?
+s_茶・コーヒー	Would you like to taste and compare teas or coffees, not just drink them?
+s_酒	Do you enjoy a drink now and then?
+s_食べ歩き	Do you like going out to hunt for great places to eat?
+p0	A free weekend morning. Is your first thought "Maybe I'll go somewhere today"?
+p1	As a kid, did you do all your summer homework⏎on the last day?
+p2	Are you drawn to "one of a kind"⏎more than "the classic"?
+p3	Do you want proof of your effort⏎to remain as something real?
+p4	Without enough time alone,⏎do you slowly wear out?
+p5	Does "I made it!" move you more⏎than "I won!"?
+p6	Would you rather keep memories as things⏎than as photos?
+p7	"I looked up and it was morning."⏎Has that happened to you?
+p8	An old box turns up in the closet.⏎Are you excited before you even open it?
+p9	When it comes to surprises,⏎would you rather be the one giving them?
+p10	You start searching something and⏎30 minutes vanish. Sound familiar?
+p11	Do you stop for flowers or bugs⏎by the side of the road?
+p12	Do your loyalty cards and stamps⏎somehow keep multiplying?
+p13	With new furniture, do you start building⏎before reading the manual?
+p14	Could you listen to the sound of rain⏎for hours?
+p15	When you lose a game,⏎do you say "one more time"?
+p16	When you see a beautiful view,⏎do you want to tell someone?
+p17	Do you feel calmer moving around⏎than sitting still?
+p18	Do you notice small changes⏎in plants or animals?
+p19	Do you stay for the movie credits⏎all the way to the end?
+g1	Do you want the time you put in⏎to remain as an actual thing?
+g2	Nothing needs to remain.⏎Do you just want to enjoy the time itself?
+g3	Do you want to feel⏎your skills growing?
+t1	Are you drawn to things⏎you grow over many years?
+t2	Do you want something you can enjoy⏎in 5 or 10 spare minutes?
+t3	Do you dream of a hobby⏎that fills a whole day off?
+v1	Even if it takes a long time to get good,⏎do you want to master it?
+v2	Do you want something⏎that's fun from day one?
+u1	Are you drawn to⏎traditional Japanese things?
+u2	Do you like experiencing⏎foreign cultures?
+u3	Are you drawn to the feel of⏎Asian and ethnic cultures?
+u4	Do you admire⏎Western and European culture?
+n_登山	Mountain climbing
+n_キャンプ	Camping
+n_宇宙・星	Space and stars
+n_釣り	Fishing
+n_昆虫	Insects
+n_メダカ	Small pet fish
+n_アクアリウム	Aquariums
+n_ガーデニング	Gardening
+n_鉄道	Trains
+n_神社仏閣	Shrines and temples
+n_昭和レトロ	Retro vintage style
+n_サウナ	Sauna
+n_読書	Reading
+n_伝統芸能	Traditional performing arts
+n_映画	Movies
+n_ハンドメイド	Handmade crafts
+n_レザークラフト	Leathercraft
+n_陶芸	Pottery
+n_ミニチュア	Miniatures
+n_模型	Model kits
+n_手芸	Handicrafts
+n_編み物	Knitting
+n_木工	Woodworking
+n_折り紙	Origami
+n_ボードゲーム	Board games
+n_カメラ	Cameras
+n_発酵	Fermentation
+n_コーヒー	Coffee
+n_カレー・スパイス	Curry and spices
+n_キャンプ飯	Campfire cooking
+n_季節の手仕事	Seasonal preserving
+n_蕎麦	Soba noodles
+n_和菓子	Japanese sweets
+n_日本酒	Sake
+n_紅茶	Tea
+n_お茶	Japanese tea
+n_ラーメン	Ramen
+n_韓国料理	Korean food
+n_和食	Japanese cooking
+n_料理科学	Kitchen science
+n_楽器	Musical instruments
+n_レコード	Vinyl records
+n_DTM・作曲	Making music on a computer
+n_カラオケ	Karaoke
+n_スケッチ	Sketching
+n_ギター	Guitar
+n_瞑想	Meditation
+n_配信	Live streaming
+n_電子工作	Electronics projects
+n_3Dプリンタ	3D printing
+n_ブログ	Blogging
+n_動画編集	Video editing
+n_プログラミング	Programming
+n_マインクラフト	Minecraft
+n_シムシティ	City builder games
+n_ホラー	Horror
+n_インディーゲーム	Indie games
+n_ノベルゲーム	Visual novels
+n_野球	Baseball
+n_サッカー	Soccer
+n_格闘技	Combat sports
+n_競馬	Horse racing
+n_バレーボール	Volleyball
+n_お笑い・M-1	Comedy
+n_アニメ	Anime
+n_ボルダリング	Bouldering
+n_ヨガ	Yoga
+n_太極拳	Tai chi
+n_自転車	Cycling
+n_ダンス	Dance
+n_筋トレ	Strength training
+n_散歩	Walking
+n_バレエ	Ballet
+n_武道	Martial arts
+n_将棋	Shogi
+n_囲碁	Go
+n_麻雀	Mahjong
+n_俳句	Haiku
+n_小説	Fiction writing
+n_落語	Rakugo storytelling
+n_イラスト	Illustration
+n_数独・パズル	Sudoku and puzzles
+n_英語学習	Learning English
+n_語学	Learning languages
+n_歴史	History
+n_ブラタモリ・地理	Geography and landforms
+n_ジャズ	Jazz
+n_クラシック	Classical music
+n_合唱	Choir
+n_カヤック	Kayaking
+n_絶景	Spectacular views
+n_和小物	Japanese-style small crafts
+n_古着	Vintage clothing
+n_DIY	DIY
+n_写真	Photography
+n_文学	Literature
+n_手帳	Planners and journals
+n_万年筆・文房具	Fountain pens and stationery
+n_着物	Kimono
+n_鉱物	Minerals and crystals
+n_片付け	Tidying up
+n_飛行機	Airplanes
+n_ドライブ	Driving
+n_苔	Moss
+n_ハーブ	Herbs
+n_刺繍	Embroidery
+n_コラージュ・紙もの	Collage and paper goods
+n_アマチュア無線	Ham radio
+n_バイク	Motorcycles
+n_クルマ	Cars
+n_サーキット	Racetracks
+n_コスメ	Makeup
+n_靴	Shoes
+n_演劇	Theater
+n_声	Voice acting
+n_ボランティア	Volunteering
+n_保護動物	Animal rescue
+n_怪談	Ghost stories
+n_都市伝説	Urban legends
+n_占い	Fortune telling
+n_推し活	Fan life
+n_パンづくり	Baking bread
+n_星空	Stargazing
+n_ランニング	Running
+n_香	Incense

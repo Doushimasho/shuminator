@@ -2291,7 +2291,8 @@ function enHomePage() {
   let s = headEn(`Hobbinator｜Find a hobby you didn't know existed`, `What hobby should I try? Take a free 1-minute hobby quiz and explore ${N} hobbies, from crafts and cooking to Japanese traditions, with how to start each one.`, url, `${SITE}/`, ld);
   s += `\n<div class="card"><h1>Find a hobby you didn't know existed</h1><div class="rule"></div>`;
   s += `\n<p class="desc">Most people can name twenty or thirty hobbies. There are well over a thousand. Hobbinator comes from Japan's hobby finder <b>Shuminator</b>, with ${N} hobbies and how each one deepens if you keep going.</p>`;
-  s += `\n<a class="bigcta" href="${EN_SITE}/quiz.html?p=e0" data-goatcounter-click="en-home-quiz">Take the 1-minute hobby quiz →</a>`;
+  s += `\n<a class="bigcta" href="${EN_SITE}/game.html?p=e0" data-goatcounter-click="en-home-game">🔮 Find the hobby hiding in you →<small style="display:block;font-size:13px;font-weight:600;opacity:.9">Yes/no questions · about 3 minutes · over 1,000 hobbies</small></a>`;
+  s += `\n<a class="qlink" href="${EN_SITE}/quiz.html?p=e0" data-goatcounter-click="en-home-quiz" style="display:block;text-align:center;margin:4px 0 8px">or take the 1-minute quiz</a>`;
   s += `\n<a class="bigcta" href="${EN_SITE}/gacha.html?p=e0g" data-goatcounter-click="en-home-gacha" style="background:linear-gradient(180deg,#ffe36e,#f5b500);color:#5a3a00">🎰 Spin the Hobby Gacha</a>`;
   s += `\n<p style="font-size:13px;color:#7d726a;text-align:center;margin:0 0 6px">Tap what you've always loved and get three hobbies that fit you. Free, no sign-up.</p>`;
   s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a></div>`;
@@ -2365,6 +2366,37 @@ if (EN_IDS.length) {
     g = g.replace('id="brand">シュミネーター</a>', 'id="brand">Hobbinator</a>');
     fs.writeFileSync(path.join('en', 'gacha.html'), g); enUrls.push(`${EN_SITE}/gacha.html`);
   } catch (e) { console.warn('英語の趣味ガチャを作れませんでした:', e.message); }
+  // ---- 英語の本格診断（en/game.html）：日本語の本家と同じ診断エンジンを、英語の文字とデータで動かす ----
+  try {
+    const QJ = new Function(fs.readFileSync('hobbies.js', 'utf8') + ';return {CORE_Q,DAI_Q,SAI_Q,PSY_Q,GAIN_Q,SPAN_Q,CURVE_Q,CULT_Q};')();
+    const TR = {};
+    fs.readFileSync('en_questions.tsv', 'utf8').split('\n').forEach(l => { const k = l.indexOf('\t'); if (k > 0) TR[l.slice(0, k)] = l.slice(k + 1).trim().replace(/⏎/g, '\n'); });
+    let miss = 0; const tr = (id, ja) => { if (TR[id]) return TR[id]; miss++; return ja; };
+    const out = {
+      CORE_Q: QJ.CORE_Q.map(([c, t]) => [c, tr('c_' + c, t)]),
+      DAI_Q: QJ.DAI_Q.map(([d, t]) => [d, tr('d_' + d, t)]),
+      SAI_Q: QJ.SAI_Q.map(([x, t]) => [x, tr('s_' + x, t)]),
+      PSY_Q: QJ.PSY_Q.map((q, i) => [q[0], tr('p' + i, q[1])]),
+      GAIN_Q: QJ.GAIN_Q.map(q => Object.assign({}, q, { text: tr(q.id, q.text) })),
+      SPAN_Q: QJ.SPAN_Q.map(q => Object.assign({}, q, { text: tr(q.id, q.text) })),
+      CURVE_Q: QJ.CURVE_Q.map(q => Object.assign({}, q, { text: tr(q.id, q.text) })),
+      CULT_Q: QJ.CULT_Q.map(q => Object.assign({}, q, { text: tr(q.id, q.text) })),
+    };
+    const NIN_EN = {}; Object.keys(TR).filter(k => k.startsWith('n_')).forEach(k => { NIN_EN[k.slice(2)] = TR[k]; });
+    const HB = HOBBIES.map((h, i) => {
+      const e = EN[i + 1], x = h.slice();
+      if (e) { x[0] = e.n; x[5] = e.d; x[6] = enTools(i + 1).slice(0, 3); x[15] = (e.k && e.k.length === 3) ? e.k : null; }
+      return x;
+    });
+    const BV = {}; HB.forEach((h, i) => { const v = enVids(i + 1); if (v.length) BV[h[0]] = { v: v.slice(0, 3) }; });
+    fs.writeFileSync(path.join('en', 'game_data.js'), '/* build_pages.js が自動生成：英語の本格診断のデータ（趣味・質問・動画） */\n'
+      + 'const HOBBIES=' + JSON.stringify(HB) + ';\n'
+      + Object.keys(out).map(k => 'const ' + k + '=' + JSON.stringify(out[k]) + ';').join('\n') + '\n'
+      + 'const NIN_EN=' + JSON.stringify(NIN_EN) + ';\nconst CORE_EN=' + JSON.stringify(CORE_EN) + ';\nconst BAKED_VIDEOS=' + JSON.stringify(BV) + ';\n');
+    const gt = fs.readFileSync('en_game.html', 'utf8').replace('__EN_AMZ_TAG__', AMAZON_US_TAG);
+    fs.writeFileSync(path.join('en', 'game.html'), gt); enUrls.push(`${EN_SITE}/game.html`);
+    if (miss) console.warn('英語の本格診断：英訳のない質問', miss, '問（日本語のまま出ます）');
+  } catch (e) { console.warn('英語の本格診断を作れませんでした:', e.message); }
   fs.writeFileSync(path.join('en', 'japanese-hobbies.html'), enJapanesePage());
   enUrls.unshift(`${EN_SITE}/`, `${EN_SITE}/japanese-hobbies.html`);
   console.log('英語版:', EN_IDS.length, '種 + トップ・一覧');
