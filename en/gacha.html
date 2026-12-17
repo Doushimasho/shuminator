@@ -110,6 +110,9 @@ h1{margin:0;font-size:0;line-height:0}
 .act{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;margin:8px 0;text-decoration:none;font-weight:900;font-size:16px}
 .a-amz{background:#fff4e0;color:#7a4b12;border:2px solid #f3d39c}.a-try{background:#e8f3df;color:#2f5b24;border:2px solid #bcd9ad}.a-more{background:#f3eefc;color:#5a3a96;border:2px solid #d9cdf3}.a-x{background:#111;color:#fff}
 .small{font-size:12px;color:#a08a70;margin:8px 0 0}
+.againbar{position:sticky;bottom:0;margin:10px 0 0;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,250,240,0),#fffaf0 30%);z-index:3}
+.againbar .close{margin-top:6px}
+.deepnote{font-size:12.5px;color:#6a4a8a;line-height:1.6;margin:14px 0 4px;text-align:left;background:#f6f0ff;border-radius:12px;padding:10px 12px}
 /* 趣味カード */
 .hcard{position:relative;border-radius:20px;padding:10px;background:var(--rc);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;text-align:left;animation:cardin .6s cubic-bezier(.2,1.4,.4,1)}
 @keyframes cardin{0%{transform:perspective(800px) rotateY(90deg) scale(.6)}100%{transform:none}}
@@ -188,10 +191,10 @@ h1{margin:0;font-size:0;line-height:0}
   <div class="opts" id="qopts"></div>
 </div></div>
 
-<div class="panel" id="p-res"><div class="sheet" style="padding:14px">
+<div class="panel" id="p-res"><div class="sheet" id="ressheet" style="padding:14px 14px 0">
   <div class="card" id="rescard"></div>
-  <button class="btn" id="again" style="margin-top:12px;font-size:18px;min-width:0;width:100%" data-t="again">もう1回まわす</button>
-  <button class="close" id="rclose" data-t="back">ガチャにもどる</button>
+  <div class="againbar"><button class="btn" id="again" style="font-size:18px;min-width:0;width:100%" data-t="again">もう1回まわす</button>
+  <button class="close" id="rclose" data-t="back">ガチャにもどる</button></div>
 </div></div>
 
 <div class="panel" id="p-coll"><div class="sheet">
@@ -242,7 +245,7 @@ var L = {
     {k:'find', q:'What makes you happy?', a:[['🔍','New discoveries'],['📈','Getting better']]}],
   coins:{ '000':['🌙','Moon coin'], '001':['🎐','Wind chime coin'], '010':['🍃','Leaf coin'], '011':['🏕️','Campfire coin'], '100':['⭐','Star coin'], '101':['🎪','Festival coin'], '110':['⛰️','Mountain coin'], '111':['☀️','Sun coin'] },
   rar:['Mythic','Ultra rare','Rare','Common','Classic'], star:['★★★★★','★★★★','★★★','★★','★'],
-  vlabel:'Watch a video first', deep:'Take the full Hobby Quiz to find your hidden hobby', deepUrl:'quiz.html?p=e21', others:'More hobbies you might like', recent:'Recent pulls', more:'How to get started', amz:'Find gear or a book on Amazon', vid:'Watch a video', newt:'NEW',
+  vlabel:'Watch a video first', deepNote:'The gacha is pure luck. The Hobby Quiz reads your tastes and your daily life, and picks hobbies that actually fit you from over 1,000.', deep:'Take the Hobby Quiz to find hobbies that fit you (free)', deepUrl:'quiz.html?p=e21', others:'More hobbies you might like', recent:'Recent pulls', more:'How to get started', amz:'Find gear or a book on Amazon', vid:'Watch a video', newt:'NEW',
   share:'Share on X', shareText:function(r,n){ return 'I spun the Hobby Gacha and got [' + r + '] ' + n + '! #HobbyGacha'; },
   coll:function(n){ return 'Hobbies collected: ' + n; }, collNone:'Nothing yet. Spin the machine!',
   tiers:['Bronze','Silver','Gold','Complete'], badgeGot:function(d,t){ return t + ' badge unlocked: ' + d + '!'; },
@@ -468,16 +471,17 @@ $('capw').addEventListener('click', openCapsule);
 $('himg').addEventListener('click', function(){ ac(); if(!busy && coin) startSpin(); });
 /* ---- 効果音（WebAudio。最初のタップで有効になる） ---- */
 var AC = null;
-function ac(){ try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
-function tone(f, d, type, vol, slide){ var a = ac(); if(!a) return; var o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if(slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d); }
+var MASTER = null;
+function ac(){ try{ if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); MASTER = AC.createGain(); MASTER.gain.value = .45; MASTER.connect(AC.destination); } if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
+function tone(f, d, type, vol, slide){ var a = ac(); if(!a) return; var o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if(slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + d); }
 function sClink(){ tone(1800, .12, 'triangle', .12); setTimeout(function(){ tone(2400, .18, 'triangle', .1); }, 70); }
 function sCrank(){ for(var i = 0; i < 6; i++) setTimeout(function(){ tone(220, .05, 'square', .06); }, i*170); }
 function sDrop(){ tone(500, .25, 'sine', .15, 140); setTimeout(function(){ tone(300, .12, 'sine', .1, 200); }, 260); }
-function sPop(rar){ var a = ac(); if(!a) return; boom(a); var n = a.sampleRate * .35, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for(var i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2); var src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = .35; src.connect(g); g.connect(a.destination); src.start();
+function sPop(rar){ var a = ac(); if(!a) return; boom(a); var n = a.sampleRate * .35, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for(var i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2); var src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = .35; src.connect(g); g.connect(MASTER); src.start();
   var notes = rar === 0 ? [523,659,784,1047,1319] : rar === 1 ? [523,659,784,1047] : [523,784]; notes.forEach(function(f, k){ setTimeout(function(){ tone(f, .25, 'triangle', .12); }, 120 + k*110); }); }
-function boom(a){ var t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(38, t + .55); g.gain.setValueAtTime(.55, t); g.gain.exponentialRampToValueAtTime(.001, t + .6); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .6);
+function boom(a){ var t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(38, t + .55); g.gain.setValueAtTime(.55, t); g.gain.exponentialRampToValueAtTime(.001, t + .6); o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + .6);
   var n = a.sampleRate * .6, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for(var i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 3);
-  var src = a.createBufferSource(), f = a.createBiquadFilter(), g2 = a.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(300, t + .5); g2.gain.value = .5; src.connect(f); f.connect(g2); g2.connect(a.destination); src.start(t); }
+  var src = a.createBufferSource(), f = a.createBiquadFilter(), g2 = a.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(300, t + .5); g2.gain.value = .5; src.connect(f); f.connect(g2); g2.connect(MASTER); src.start(t); }
 function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 900); }
 
 /* ======================= バッジ・称号 ======================= */
@@ -505,17 +509,16 @@ function showResult(){
     + '<div class="hc-name">'+esc(L.name(j))+'</div><div class="hc-genre">'+em+' '+esc(L.dai(h[1]))+'</div>'
     + '<p class="hdesc2">'+esc(L.desc(j))+'</p>'
     + art + '</div></div>'
-    + gotb
     + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(st.what)+'</a>' : '')
     + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+L.amz+'</a>' : '')
     + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470#start" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
-    + '<a class="act a-deep" href="'+L.deepUrl+'" data-goatcounter-click="gacha-deep">🔮 '+L.deep+'</a>'
+    + '<p class="deepnote">'+L.deepNote+'</p><a class="act a-deep" href="'+L.deepUrl+'" data-goatcounter-click="gacha-deep">🔮 '+L.deep+'</a>'
     + '<a class="act a-x" id="xshare" href="#" data-goatcounter-click="gacha-share">𝕏 '+L.share+'</a>'
     + (others.length ? '<div class="more3"><p>'+L.others+'</p>'+others.map(function(o){ return '<a href="'+L.site+L.hobbyPath+(o+1)+'.html?p=474" data-goatcounter-click="gacha-other">'+(DAI_EM[AH[o][1]]||'')+' '+esc(L.name(o))+'</a>'; }).join('')+'</div>' : '')
-    + '<p class="small">'+L.adNote+'</p>';
+    + gotb + '<p class="small">'+L.adNote+'</p>';
   addRecent(id, rar);
   $('xshare').onclick = function(e){ e.preventDefault(); var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(L.shareText(L.rar[rar], L.name(j))) + '&url=' + encodeURIComponent(L.site + '/gacha.html?p=gx'); var w = window.open(u, '_blank'); if(!w) location.href = u; };
-  $('p-res').classList.add('on'); track('gacha-result'); busy = false; $('mainbtn').disabled = false; $('mainbtn').style.visibility = 'visible';
+  $('p-res').classList.add('on'); $('ressheet').scrollTop = 0; track('gacha-result'); busy = false; $('mainbtn').disabled = false; $('mainbtn').style.visibility = 'visible';
 }
 $('again').addEventListener('click', function(){ $('p-res').classList.remove('on'); openCoin(); });
 $('rclose').addEventListener('click', function(){ $('p-res').classList.remove('on'); });
