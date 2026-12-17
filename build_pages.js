@@ -412,7 +412,7 @@ function hobbyPage(h, i) {
 
   const deep = h[15];
   if (deep && deep.length === 3) {
-    s += `\n<h2>この趣味は、こう深くなっていきます</h2>\n<ol class="deep">`;
+    s += `\n<h2 id="start">この趣味は、こう深くなっていきます</h2>\n<ol class="deep">`;
     deep.forEach((d, k) => { s += `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`; });
     s += `</ol>`;
   }
@@ -2247,7 +2247,7 @@ function enHobbyPage(id) {
     + `<dt>Learning curve</dt><dd>${CURVE_EN[h[13]]}</dd><dt>Indoors / outdoors</dt><dd>${meter(h[7], 5)} ${OUT_EN[h[7]]}</dd>`
     + `<dt>Cost to start</dt><dd>${meter(h[8], 5)} ${COST_EN[h[8]]}</dd><dt>Rarity</dt><dd>${meter(4 - h[10], 5)} ${RARE_EN[h[10]]}</dd></dl>`;
   if (e.k) s += `\n<h2>How it deepens</h2>\n<ol class="deep">` + e.k.map((d, k) => `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`).join('') + `</ol>`;
-  s += `\n<h2>What you need to start</h2>\n<div class="tools">`
+  s += `\n<h2 id="start">What you need to start</h2>\n<div class="tools">`
     + enTools(id).map(t => `<a class="tool" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`).join('')
     + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
   s += `\n<h2>See it first</h2>` + (enVids(id).length ? `<div class="vids">` + enVids(id).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="en-video"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>` : '') + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
