@@ -41,6 +41,8 @@ function loadVideos() {
   }
 }
 
+// 一覧ページの上に出す「趣味ガチャ」への入口（検索から来た人に、遊んで趣味を見つけてもらう）
+const GACHA_CTA = `\n<a class="gcta" href="https://doushimasho.github.io/shuminator/gacha.html?p=476"><img src="https://doushimasho.github.io/shuminator/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 趣味ガチャを回してみる</b><small>コインを作って回すと、カプセルから趣味が出てくる</small></span></a>`;
 const HOBBIES = loadHobbies();
 const VIDEOS = loadVideos();
 // 英語の動画（bake_videos_en.js が作る videos_en.js、キー=番号）。無ければ英語ページは検索ボタンだけ
@@ -325,6 +327,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:26px;line-he
 .faq2 dd{margin:4px 0 0;font-size:14px;color:#5c5148}
 .mini{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);color:var(--ink);font-family:inherit;font-size:13.5px;padding:9px 16px;border-radius:10px;text-decoration:none;cursor:pointer}
 /* 上部CTA */
+.gcta{display:flex;align-items:center;gap:10px;margin:8px 0 14px;padding:10px 14px;border-radius:14px;text-decoration:none;background:linear-gradient(135deg,#fff3d6,#ffe0f0);border:2px solid #f5c26b;color:#5a2a00}.gcta img{flex:none}.gcta b{display:block;font-size:15.5px}.gcta small{display:block;font-size:12px;color:#8a5a3a;font-weight:400}
 .cta-top{display:block;text-align:center;background:linear-gradient(180deg,#ff7db0,#e0568a);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;padding:12px 16px;border-radius:13px;margin:0 0 16px;box-shadow:0 5px 0 #b23a6e}
 .cta-top small{display:block;font-weight:500;font-size:12px;opacity:.92;margin-top:2px}
 /* 常に押せる浮遊ボタン */
@@ -401,7 +404,7 @@ function hobbyPage(h, i) {
 
   let s = head(`${h[0]}とは｜趣味図鑑｜シュミネーター`, desc, url, jsonld + faqJson);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(h[1])} › ${esc(h[2])}</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=303">▶ あなたに眠る趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=303">▶ あなたに眠る趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
   s += `\n<div class="card">`;
   s += `\n<p class="tagline">No.${id} ／ ${esc(h[1])}</p>`;
   s += `\n<h1>${esc(h[0])}</h1>`;
@@ -585,7 +588,7 @@ function zukanPage() {
        ["autumn-hobbies","秋に始める"],["winter-hobbies","冬にやりたい"],["trend-hobbies","いま流行っている"]]
       .map(x=>`<a href="${SITE}/${x[0]}.html">${x[1]}</a>`).join("")
     + `</div></div>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=305">▶ あなたに眠る趣味を診断してもらう<small>どれが自分に合うか、神様に見抜いてもらえます(無料・3分)</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=305">▶ あなたに眠る趣味を診断してもらう<small>どれが自分に合うか、神様に見抜いてもらえます(無料・3分)</small></a>` + GACHA_CTA;
   s += `\n<div class="tools-bar"><input id="q" type="search" placeholder="趣味名で検索（例：苔、ボード、和）" aria-label="趣味名で検索">
 <select class="gsel" id="gsel"><option value="">すべてのジャンル</option>${Object.keys(byGenre).map(g => `<option>${esc(g)}</option>`).join('')}</select></div>`;
   s += `\n<p class="count" id="cnt"></p>`;
@@ -889,7 +892,7 @@ function aboutPage() {
     url, appld + faqld);
 
   s += `\n<p class="crumb">シュミネーターについて</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=340">▶ さっそく診断してみる<small>質問に答えるだけ・約3分・登録不要・無料</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=340">▶ さっそく診断してみる<small>質問に答えるだけ・約3分・登録不要・無料</small></a>` + GACHA_CTA;
   s += `\n<div class="card">`;
   s += `\n<h1>シュミネーターとは</h1>`;
   s += `\n<div class="rule"></div>`;
@@ -1262,7 +1265,7 @@ function listPage(cfg, items) {
     url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
   if (cfg.teinengo) s += `\n<a class="cta-top" href="${SITE}/teinengo.html?p=${cfg.p || 440}">▶ 定年後の趣味・生きがい診断<small>13問・約3分・無料。あなたに合う趣味3つと、定年前からの始め方</small></a>`;
-  else s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  else s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
   s += `\n<p style="text-align:center;margin:6px 0 0;font-size:13.5px"><a href="${SITE}/asobireki.html?p=433" style="color:#ffd9a8;font-weight:700">⏱ 1分で遊ぶなら：ハマった遊びで「年齢」と「合う趣味」を当てる診断 →</a></p>`;
   s += `\n<div class="card">`;
   s += `\n<h1>${esc(cfg.h1)}</h1>`;
@@ -1499,7 +1502,7 @@ function recPage(si) {
     `${lead} ${name}の「${coreNames.join('・')}」という魅力ごとに、次に合う趣味を紹介します。`,
     url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › <a href="${SITE}/hobby/${si+1}.html">${esc(name)}</a> › 好きな人におすすめ</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=350">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=350">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
   s += `\n<div class="card">`;
   s += `\n<h1>${esc(h1)}</h1>`;
   s += `\n<div class="rule"></div>`;
@@ -1773,7 +1776,7 @@ function seasonPage(cfg) {
 
   let s = head(`${cfg.title}｜シュミネーター`, cfg.meta || `${cfg.lead} 全${HOBBIES.length}種の趣味データベースから、${cfg.name}(${cfg.months})に向いているものを選びました。`, url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=${P[0]}">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>`;
+  s += `\n<a class="cta-top" href="${SITE}/?p=${P[0]}">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
   s += `\n<div class="card"><h1>${esc(cfg.h1)}</h1><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(cfg.lead)}</p>`;
   s += `\n<p style="font-size:14.5px">${cfg.intro}</p>`;
@@ -2174,7 +2177,7 @@ function enTools(id) {
   return look ? [[`${base} book`, 'A good first book to go deeper'], [`${base} beginner guide`, 'Guides and handy gear for getting started']]
               : [[`${base} starter kit`, 'Everything you need to try it'], [`${base} for beginners book`, 'A friendly first guide']];
 }
-const enQuizCta = p => `<a class="qcta" href="${EN_SITE}/quiz.html?p=${p}" data-goatcounter-click="en-quiz-cta-${p}"><b>Not sure which hobby is yours?</b><span>Take the 1-minute hobby quiz →</span></a>`;
+const enQuizCta = p => `<a class="qcta" href="${EN_SITE}/quiz.html?p=${p}" data-goatcounter-click="en-quiz-cta-${p}"><b>Not sure which hobby is yours?</b><span>Take the 1-minute hobby quiz →</span></a>` + `<a class="gcta" href="${EN_SITE}/gacha.html?p=${p}g" data-goatcounter-click="en-gacha-cta-${p}"><img src="${SITE}/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 Spin the Hobby Gacha</b><small>Make a coin, spin the machine, and a capsule pops out with a hobby</small></span></a>`;
 // 英語のまとめページ（日本語版の一覧と同じ選び方。日本でしかできないものは外す）
 const EN_ROUNDUPS = [
   {slug:'hobbies-to-do-at-home', src:'indoor-list', short:'Hobbies to do at home', title:'Hobbies to do at home: ideas that need no going out', h1:'Hobbies to do at home',

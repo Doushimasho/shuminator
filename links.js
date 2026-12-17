@@ -327,8 +327,9 @@ function amz(url) {
   var clean = url.replace(/([?&])(tag|AssociateTag)=[^&]*(&|$)/, function (m, a, k, b) { return b ? a : ''; });
   return 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=' + VC_SID + '&pid=' + AMAZON_VC_PID + '&vc_url=' + encodeURIComponent(clean);
 }
-var SHOP_RAKUTEN = 'https://af.moshimo.com/af/c/click?a_id=5960620&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fwww.rakuten.co.jp%2F';  // もしも経由の楽天（2%＋もしもの上乗せ。行き先は自動で差し替え）
+var SHOP_RAKUTEN_MOSHIMO_STOPPED = '';  // 2026-12 もしもアフィリエイトは承認取り消しで使えなくなったので、A8経由の楽天に戻した
 var SHOP_RAKUTEN_A8 = 'https://rpx.a8.net/svt/ejp?a8mat=4BIINX+9U8XPU+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00pl2o4.2bo1157c.g00pl2o4.2bo12b41%2Fa26120492965_4BIINX_9U8XPU_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Faxe%252Fmm-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Faxe%252Fi%252F10000449%252F';  // 以前のA8経由の楽天（予備）
+var SHOP_RAKUTEN = SHOP_RAKUTEN_A8;  // 楽天のボタンはすべてこれ（行き先は趣味ごとの検索結果に自動で差し替え）
 var STARTER_KITS = {
   1: { t: "ミニ盆栽と道具のはじめてセット", why: "長寿梅の鉢と、最初に要る道具がひと箱に", q: "ミニ盆栽 初心者 セット", items: [["B00W6VFVBY", "盆栽妙 長寿梅 はじめての道具セット"]] },
   2: { t: "苔テラリウム スターターキット", why: "苔・容器・ライトまで入っていて、届いた日に作れる", q: "苔テラリウム キット", items: [["B0F449HVZN", "LEDライト付 苔テラリウム作成キット"]] },
