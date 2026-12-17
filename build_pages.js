@@ -2628,6 +2628,71 @@ REC_TARGETS.forEach(si => {
 });
 console.log('飽きたページ:', boredUrls.length, '枚');
 
+
+// ============================================================
+//  読み物「趣味がない人へ」（shumi-ga-nai.html）
+//  検索「趣味がない」「趣味 見つけ方」から来た人に、考え方→始めやすい趣味→診断・ガチャへ
+// ============================================================
+function noHobbyPage() {
+  const url = `${SITE}/shumi-ga-nai.html`;
+  const title = '趣味がない人へ｜「好きなこと」が分からなくても趣味は見つかる。5つのステップと始めやすい趣味';
+  const lead = '「趣味は何ですか？」と聞かれて、言葉に詰まる。それは珍しいことではありません。好きなことが分からなくても、趣味は見つけられます。国家資格キャリアコンサルタントの視点で、見つけ方を5つのステップにまとめました。';
+  // 始めやすい趣味：お金がほとんどかからず、初日から楽しく、短い時間でできるもの（手で選んだ12種）
+  const picks = [1025, 1060, 180, 6, 37, 271, 12, 224, 199, 1057, 225, 505].filter(id => HOBBIES[id - 1]).map(id => ({ h: HOBBIES[id - 1], j: id - 1 }));
+  const faq = [
+    ['趣味がないのは、おかしいことですか？', 'おかしくありません。大人になると、新しいことを試す機会そのものが減ります。趣味がないのではなく、まだ出会っていないだけ、ということがほとんどです。'],
+    ['面接や自己紹介で趣味を聞かれたら、どう答えればいいですか？', '「最近〇〇を始めてみました」で十分です。上手である必要はありません。この記事のステップ4（1回だけ試す）を一度やっておくと、話せることがひとつ増えます。'],
+    ['お金も時間もありません。それでも趣味は持てますか？', '持てます。散歩、図書館、動画を見ながらの練習など、ほぼ無料で5分から始められる趣味はたくさんあります。下の「始めやすい趣味」も、お金がかからず初日から楽しいものから選んでいます。'],
+    ['何をやっても続きません。', '続かないのは、合っていなかったという情報です。失敗ではありません。続く趣味は「上手くなる」「集まる」「育つ」など、自分が手応えを感じる形と合っていることが多いので、合わなかった理由を一つ書き留めて、次を試してみてください。'],
+    ['何歳からでも始められますか？', '始められます。年齢で選びにくい場合は、定年後の趣味・生きがい診断も参考にしてください。'],
+  ];
+  const faqld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))})}</script>`;
+  const artld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":'趣味がない人へ：「好きなこと」が分からなくても趣味は見つかる',"author":{"@type":"Person","name":"導師真ショウ","jobTitle":"国家資格キャリアコンサルタント"},"publisher":{"@type":"Organization","name":"シュミネーター"},"description":lead,"inLanguage":"ja","mainEntityOfPage":url})}</script>`;
+  let s = head(title, lead, url, artld + faqld);
+  s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › 趣味がない人へ</p>`;
+  s += `\n<div class="card"><h1>趣味がない人へ<br><span style="font-size:.72em">「好きなこと」が分からなくても、趣味は見つかる</span></h1><div class="rule"></div>`;
+  s += `\n<p class="desc">${esc(lead)}</p>`;
+  const P = (t) => `\n<p style="font-size:15px;line-height:1.95">${t}</p>`;
+  s += `\n<h2>趣味がないのは、おかしくない</h2>`;
+  s += P('子どものころは、毎日が「初めて」でした。大人になると、仕事や家のことで一日が埋まり、新しいことを試す機会そのものが減っていきます。');
+  s += P('つまり、趣味がないのは「好きなことがない人」だからではなく、<b>まだ出会っていない</b>だけ、ということがほとんどです。');
+  s += `\n<h2>趣味が見つからない、3つのつまずき</h2>`;
+  s += `\n<ol class="deep"><li><span class="dnum">1</span><span class="dtxt"><b>「好きなこと」から探そうとする</b><br>好きかどうかは、やってみる前には分かりません。探す手がかりは「好き」より「気づいたら時間を忘れていた」瞬間です。</span></li>`
+    + `<li><span class="dnum">2</span><span class="dtxt"><b>最初から「続く」「上手い」「役に立つ」を求める</b><br>趣味は、続かなくても、下手でも、役に立たなくてもいいものです。人生は、大いなる暇つぶし。肩の力を抜いたほうが見つかります。</span></li>`
+    + `<li><span class="dnum">3</span><span class="dtxt"><b>選択肢を知らない</b><br>知っている趣味が10個なら、合うものが見つからないのは当然です。世の中には、名前も知らない趣味がたくさんあります。</span></li></ol>`;
+  s += `\n<h2>趣味の見つけ方：5つのステップ</h2>`;
+  s += `\n<ol class="deep">`
+    + `<li><span class="dnum">1</span><span class="dtxt"><b>昔ハマったことを書き出す</b><br>子どものころの遊び、学生時代の部活、夢中で集めたもの。今は形が変わっていても、そこに「楽しさの芯」が残っています。</span></li>`
+    + `<li><span class="dnum">2</span><span class="dtxt"><b>「何が」楽しかったのかを言葉にする</b><br>同じ「釣り」でも、待つ時間が好きな人、釣果を記録するのが好きな人、仲間と行くのが好きな人がいます。上達・収集・育てる・発見・表現……楽しさの芯が分かると、まったく別の趣味にも広げられます。</span></li>`
+    + `<li><span class="dnum">3</span><span class="dtxt"><b>条件を先に決める</b><br>使える時間（平日の5分か、休日まるごとか）、最初にかけられるお金、家の中か外か。条件が決まると、候補が一気に絞れます。</span></li>`
+    + `<li><span class="dnum">4</span><span class="dtxt"><b>「1回だけ」試す</b><br>始める前に決めるのは「続けるか」ではなく「1回やってみるか」。動画を1本見る、体験教室に1回行く、1,000円以内の道具を1つ買う。それで十分です。</span></li>`
+    + `<li><span class="dnum">5</span><span class="dtxt"><b>合わなかったら、次を引く</b><br>合わなかったのは失敗ではなく、自分を知る材料です。合わなかった理由をひとつ書き留めて、次の候補へ。ガチャを回すくらいの気軽さで大丈夫です。</span></li></ol>`;
+  s += `\n<h2>近道：診断で候補を出してもらう</h2>`;
+  s += P('ステップ1〜3を一人でやるのは、意外と大変です。シュミネーターの診断は、はい・いいえで答えるだけで、楽しさの芯と条件を読み取り、1060種の中から候補を出します。');
+  s += `\n<a class="cta-top" href="${SITE}/?p=480">▶ 本格診断：あなたに眠る趣味を見抜いてもらう<small>質問に答えるだけ・約3分・無料</small></a>` + GACHA_CTA.replace('?p=476', '?p=481');
+  s += `\n<div class="rmore"><a href="${SITE}/asobireki.html?p=482">⏱ 1分で遊ぶ（遊び歴診断）</a><a href="${SITE}/teinengo.html?p=483">🌸 定年後の趣味・生きがい診断</a><a href="${SITE}/sagasu.html?p=484">🔎 条件で探す</a></div>`;
+  s += `\n<h2>趣味がない人でも始めやすい趣味</h2>`;
+  s += P('お金がほとんどかからず、初日から楽しく、短い時間でできるものを、ジャンルが重ならないように選びました。');
+  s += `\n<div class="llist">`;
+  picks.forEach(o => {
+    const h = o.h, vd = (VIDEOS[h[0]] && VIDEOS[h[0]].v && VIDEOS[h[0]].v[0]) || null;
+    s += `<a class="litem" href="${SITE}/hobby/${o.j + 1}.html?p=485"><div class="lrow">` + (vd ? `<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(vd.id)}/mqdefault.jpg" alt="${esc(h[0])}の動画">` : `<div class="lthumb lnoimg">🔮</div>`)
+      + `<div class="lbody"><b>${esc(h[0])}</b><span class="ldesc">${esc(h[5])}</span></div></div>` + (h[15] ? `<span class="ldeep">▸ ${esc(h[15][0])}</span>` : '') + `</a>`;
+  });
+  s += `</div>`;
+  s += `\n<h2>ほかの切り口から探す</h2><div class="rmore">`
+    + [['making-hobbies','ものづくりの趣味'],['night-hobbies','夜にできる趣味'],['solo-list','ひとりでできる趣味'],['cheap-list','お金のかからない趣味'],['indoor-list','家でできる趣味'],['trend-hobbies','いま流行っている趣味']].map(x => `<a href="${SITE}/${x[0]}.html">${x[1]}</a>`).join('') + `</div>`;
+  s += `\n<h2>よくある質問</h2>\n<dl class="faq2">`;
+  faq.forEach(q => { s += `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`; });
+  s += `</dl>\n</div>`;
+  s += `\n<a class="cta" href="${SITE}/?p=486">▶ あなたに眠っている趣味を診断する<small>全${HOBBIES.length}種から、神様が見抜きます(無料・3分)</small></a>`;
+  s += `\n<footer>監修:導師真ショウ(国家資格キャリアコンサルタント)<br><a href="${SITE}/about.html">シュミネーターとは</a> ・ <a href="${SITE}/zukan.html">趣味図鑑</a></footer>`;
+  s += `\n</div><a class="fab" href="${SITE}/?p=487">🔮 趣味を診断する</a></body></html>`;
+  return s.replace('<style>' + STYLE + '</style>', '<style>' + STYLE + REC_CSS + '</style>');
+}
+
+fs.writeFileSync('shumi-ga-nai.html', noHobbyPage());
+
 // 季節ページ
 const seasonUrls = [];
 SEASONS.forEach(cfg => {
@@ -2647,6 +2712,7 @@ const urls = [
   [`${SITE}/asobireki.html`, '0.9'],
   [`${SITE}/yattemita.html`, '0.6'],
   [`${SITE}/gacha.html`, '0.9'],
+  [`${SITE}/shumi-ga-nai.html`, '0.9'],
   [`${SITE}/teinengo.html`, '0.9'],
   ...listUrls.map(u => [`${SITE}/${u}`, '0.8']),
   ...recUrls.map(u => [`${SITE}/${u}`, '0.7']),
