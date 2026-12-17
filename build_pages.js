@@ -2356,7 +2356,7 @@ if (EN_IDS.length) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hobby Gacha: spin the machine, get a new hobby">
 <meta property="og:description" content="Make a coin, spin, and collect hobbies from over 1,000.">
-<meta property="og:image" content="${SITE}/ogp.png?v=3">
+<meta property="og:image" content="${SITE}/gacha-ogp-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="${SITE}/favicon-32.png">
 `;
