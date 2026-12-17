@@ -32,6 +32,23 @@ const BAKED = loadObj("videos_en.js", "BAKED_VIDEOS_EN");
 const PREV_COUNT = Object.keys(BAKED).length;
 console.log("英語名 " + Object.keys(NAMES).length + "件 / 既存の動画データ " + PREV_COUNT + "件");
 
+// --merge <別のvideos_en.js>：取り直しはせず、2つのデータを新しい方優先で合わせて書き出すだけ（同時実行でぶつかったとき用）
+const mi = process.argv.indexOf("--merge");
+if (mi > -1) {
+  const other = loadObj(process.argv[mi + 1], "BAKED_VIDEOS_EN");
+  let n = 0;
+  Object.keys(other).forEach(k => { if (!BAKED[k] || (other[k].u || 0) > (BAKED[k].u || 0)) { BAKED[k] = other[k]; n++; } });
+  save(); console.log("合わせた件数 " + n + " / 収録合計 " + Object.keys(BAKED).length);
+  process.exit(0);
+}
+function save() {
+  const sorted = {};
+  Object.keys(BAKED).sort((a, b) => a - b).forEach(k => { sorted[k] = BAKED[k]; });
+  fs.writeFileSync("videos_en.js",
+    "/* Hobbinator 英語の動画データ（bake_videos_en.js が自動生成）キー=hobbies.js の番号 */\nconst BAKED_VIDEOS_EN = " +
+    JSON.stringify(sorted, null, 1) + ";\n");
+}
+
 const targets = Object.keys(NAMES)
   .sort((a, b) => ((BAKED[a] && BAKED[a].u) || 0) - ((BAKED[b] && BAKED[b].u) || 0) || a - b)
   .slice(0, MAX);
@@ -108,10 +125,6 @@ async function fetchApi(q) {
     console.error(`安全装置：収録数が減るため書き込みを中止（${PREV_COUNT}件→${Object.keys(BAKED).length}件）`);
     process.exit(0);
   }
-  const sorted = {};
-  Object.keys(BAKED).sort((a, b) => a - b).forEach(k => { sorted[k] = BAKED[k]; });
-  fs.writeFileSync("videos_en.js",
-    "/* Hobbinator 英語の動画データ（bake_videos_en.js が自動生成）キー=hobbies.js の番号 */\nconst BAKED_VIDEOS_EN = " +
-    JSON.stringify(sorted, null, 1) + ";\n");
+  save();
   console.log(`更新 ${done}件 / 失敗 ${failed}件 / 収録合計 ${Object.keys(BAKED).length}件`);
 })();

@@ -1,6 +1,8 @@
 # =====================================================
 # Hobbinator（英語版）動画データ自動更新ワークフロー
 # 置き場所:リポジトリの .github/workflows/bake-videos-en.yml
+# ★ 2026-12-17 修正：手動実行が重なると、2回目が古い状態から始まってコミットでぶつかっていた
+#    → いつも最新(main)から始め、ぶつかったときは合わせ直してから上げる
 # 動き:毎日 日本時間 午前4時半に bake_videos_en.js を実行し、
 #       まだ動画が無い（または古い）趣味から150件ぶん英語の動画を集めて
 #       videos_en.js を更新 → そのまま build_pages.js で英語ページと
@@ -28,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # 手動実行が重なっても、いつも最新の状態から始める
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -48,6 +52,17 @@ jobs:
             echo "変更なし"
           else
             git commit -m "英語の動画データ自動更新"
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              # ぶつかったら：最新の状態に合わせ直し、集めた動画を足してページを作り直す
+              git rebase --abort || true
+              cp videos_en.js /tmp/mine.js
+              git fetch origin main && git reset --hard origin/main
+              node bake_videos_en.js --merge /tmp/mine.js
+              node build_pages.js
+              git add videos_en.js
+              git add -A hobby next bored en teinengo-hobby
+              git add *.html llms.txt sitemap.xml asobi_data.js teinengo_data.js
+              git commit -m "英語の動画データ自動更新" || echo "変更なし"
+            fi
             git push || (git pull --rebase origin main && git push)
           fi
