@@ -2216,6 +2216,42 @@ const EN_ROUNDUPS = [
   {slug:'lifelong-hobbies', src:'lifelong-hobbies', short:'Lifelong hobbies', title:'Lifelong hobbies you can enjoy for decades', h1:'Lifelong hobbies',
    lead:'Hobbies that keep getting deeper, at twenty and at eighty.',
    intro:'Some hobbies are fun for a month. Others keep revealing new layers for a lifetime. These are the second kind.'},
+  {slug:'unique-hobbies', src:'unique-hobbies', short:'Unique hobbies', title:'Unique hobbies: unusual things to try', h1:'Unique and unusual hobbies',
+   lead:'Bored of the usual list? These are the hobbies people ask you about at parties.',
+   intro:'An unusual hobby comes with a bonus: <b>very few people do it</b>, so you get good fast, find a small friendly community and always have a story to tell. Several come from Japan.'},
+  {slug:'easy-hobbies-for-beginners', src:'beginner-hobbies', short:'Easy hobbies for beginners', title:'Easy hobbies for beginners to start this week', h1:'Easy hobbies for beginners',
+   lead:'No talent, no big budget, no experience. Hobbies that are fun from the first day.',
+   intro:'The best first hobby is one where <b>day one already feels good</b>. These need little gear, forgive mistakes and show progress quickly.'},
+  {slug:'hobbies-for-introverts', src:'quiet-list', short:'Hobbies for introverts', title:'Hobbies for introverts: quiet ideas to recharge', h1:'Hobbies for introverts',
+   lead:'Quiet, absorbing hobbies that give your energy back instead of draining it.',
+   intro:'Introverts recharge in calm, focused time. These hobbies can be done alone or quietly, and many have gentle online communities for when you do want company.'},
+  {slug:'hobbies-that-make-you-smarter', src:'brain-hobbies', short:'Hobbies that make you smarter', title:'Hobbies that make you smarter and keep your brain sharp', h1:'Hobbies that exercise your brain',
+   lead:'Puzzles, strategy, languages and more: hobbies that keep your mind working.',
+   intro:'Thinking hard can be fun when it is a game. These hobbies give your brain a steady workout, and they tend to deepen for years.'},
+  {slug:'hobbies-to-make-friends', src:'friends-hobbies', short:'Hobbies to make friends', title:'Hobbies to make friends as an adult', h1:'Hobbies to make friends',
+   lead:'Making friends gets harder after school. A shared hobby makes it natural again.',
+   intro:'Adult friendships grow from <b>seeing the same people regularly while doing something together</b>. These hobbies come with clubs, classes and teams built in.'},
+  {slug:'skill-based-hobbies', src:'skill-hobbies', short:'Skill-based hobbies', title:'Skill-based hobbies you can get really good at', h1:'Hobbies you can get really good at',
+   lead:'For people who love practice, progress and the moment something finally clicks.',
+   intro:'Some hobbies have a clear ladder to climb. You can feel yourself <b>getting better week by week</b>, and there is always a next level. Games and karaoke count too.'},
+  {slug:'screen-free-hobbies', src:'digital-detox-hobbies', short:'Screen-free hobbies', title:'Screen-free hobbies for a digital detox', h1:'Screen-free hobbies',
+   lead:'Put the phone down. Hobbies that keep your hands and eyes busy with something real.',
+   intro:'Cutting screen time works best when you replace it with something you want to do. These hobbies need both hands or your full attention, so scrolling is not an option.'},
+  {slug:'rainy-day-hobbies', src:'rainy-hobbies', short:'Rainy day hobbies', title:'Rainy day hobbies and things to do inside', h1:'Rainy day hobbies',
+   lead:'Turn a wet, gray day into the day you were waiting for.',
+   intro:'A rainy day is a gift of time you could not use outside. Keep one of these hobbies ready and you will start looking forward to bad weather.'},
+  {slug:'collecting-hobbies', src:'collect-list', short:'Collecting hobbies', title:'Collecting hobbies: things to collect', h1:'Collecting hobbies',
+   lead:'Stamps, stones, records and stranger things. What will your collection be?',
+   intro:'Collecting has three pleasures: <b>the hunt</b>, <b>the find</b> and <b>arranging what you have</b>. Each item also teaches you a little history.'},
+  {slug:'mindful-hobbies', src:'mindfulness-hobbies', short:'Mindful hobbies', title:'Mindful hobbies that work like meditation', h1:'Mindful hobbies',
+   lead:'For people who cannot sit still to meditate: hobbies that bring you into the present.',
+   intro:'Repetitive, careful work with your hands or breath has the same calming effect as meditation, without having to sit still and empty your mind.'},
+  {slug:'weekend-hobbies', src:'weekend-hobbies', short:'Weekend hobbies', title:'Weekend hobbies to make your days off count', h1:'Weekend hobbies',
+   lead:'Stop losing weekends to the couch. Hobbies worth looking forward to all week.',
+   intro:'A weekend hobby gives Monday to Friday something to look forward to. Many of these take half a day and leave you with a story or a photo.'},
+  {slug:'hobbies-for-adults', src:'midlife-hobbies', short:'Hobbies for adults in their 30s and 40s', title:'Hobbies for adults in their 30s and 40s', h1:'Hobbies for adults in their 30s and 40s',
+   lead:'Busy with work and family? Hobbies that fit grown-up life and give you something of your own.',
+   intro:'Your thirties and forties are when time is shortest, which is exactly when a hobby of your own matters most. These fit short sessions and grow with you.'},
   {slug:'food-hobbies', src:'food-hobbies', short:'Food and cooking hobbies', title:'Food and cooking hobbies to try', h1:'Food and cooking hobbies',
    lead:'Make it, taste it, travel for it. Food is the easiest hobby to fall into.',
    intro:'Everyone eats every day, which is exactly why food hobbies change daily life so much. A little digging turns ordinary meals into experiments.'}
@@ -2229,7 +2265,7 @@ function headEn(title, desc, canonical, jaUrl, extra) {
     .replace(`<a class="brand" href="${SITE}/">シュミネーター</a>`, `<a class="brand" href="${EN_SITE}/">Hobbinator</a>`)
     .replace('<style>' + STYLE + '</style>', '<style>' + STYLE + REC_CSS + EN_CSS + '</style>');
 }
-const enFooter = () => `\n<footer><a href="${EN_SITE}/">Hobbinator home</a> ・ <a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a> ・ <a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a> ・ <a href="${SITE}/">日本語版</a><br>Hobbinator is the English edition of <a href="${SITE}/">Shuminator</a>, a Japanese hobby finder with ${HOBBIES.length.toLocaleString('en-US')} hobbies, supervised by a nationally certified career consultant in Japan.</footer>`;
+const enFooter = () => `\n<footer><a href="${EN_SITE}/">Hobbinator home</a> ・ <a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a> ・ <a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a> ・ <a href="${EN_SITE}/streamers.html">For streamers</a> ・ <a href="${SITE}/">日本語版</a><br>Hobbinator is the English edition of <a href="${SITE}/">Shuminator</a>, a Japanese hobby finder with ${HOBBIES.length.toLocaleString('en-US')} hobbies, supervised by a nationally certified career consultant in Japan.</footer>`;
 const enSoon = (p) => enQuizCta(p || 'e1');
 
 function enHobbyPage(id) {
@@ -2618,6 +2654,51 @@ function enNoHobbyPage() {
   return s;
 }
 
+
+// ---- 配信者・動画投稿者向けの英語ページ（en/streamers.html）：日本語の yattemita.html の英語版 ----
+function enStreamerPage() {
+  const url = `${EN_SITE}/streamers.html`;
+  const desc = 'Out of video or stream ideas? Let a hobby quiz pick a hobby you have never tried, then try it on camera. Free to use, no permission needed, monetized videos OK.';
+  const titles = ['A hobby quiz picked my new hobby. It was "___"', 'I let an AI-style genie choose my hobby for a week', 'Chat decides my next hobby (Hobbinator)', 'Spinning the hobby gacha until I get a rainbow capsule', 'Trying a Japanese hobby I had never heard of: ___'];
+  const tpl = `In this video I tried "___", the hobby Hobbinator picked for me.\n\nTake the quiz yourself (free, no sign-up):\n${EN_SITE}/game.html?p=yt\n\nTell me in the comments what hobby you got!\n#Hobbinator #HobbyQuiz`;
+  const css = `:root{--ink:#2a2438;--sub:#6e6478;--main:#7a3fa0;--acc:#f0521c}*{box-sizing:border-box}html{background:#fff4e2}body{margin:0;background:linear-gradient(180deg,#ffe9f3,#fff4e2 40%,#e9f6ff) fixed;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.75;font-size:16px}.wrap{max-width:680px;margin:0 auto;padding:16px}.brand{color:var(--main);font-weight:800;text-decoration:none}.card{background:#fff;border-radius:18px;padding:20px 18px;margin:14px 0;box-shadow:0 6px 22px rgba(122,63,160,.12)}h1{font-size:25px;color:var(--main);margin:4px 0 8px;line-height:1.35}h2{font-size:19px;color:var(--main);margin:0 0 10px;border-left:5px solid #ffb84d;padding-left:9px}.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.pills span{background:#f3e8fb;color:var(--main);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}.fmt{background:#fffaf2;border:1px solid #f0e2c8;border-radius:14px;padding:12px 14px;margin:10px 0}.fmt b{color:var(--main)}.fmt p{margin:4px 0 0;font-size:15px}.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16.5px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;margin:8px 0;font-family:inherit}.go{background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff}.alt{background:#fff;border:2px solid #eadcf3;color:var(--main)}ol.flow{padding-left:1.3em;margin:6px 0}ol.flow li{margin:6px 0}.tpl{background:#fffaf2;border:1px dashed #e6cfa5;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.tpl button{flex:none;border:none;background:var(--main);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;font-family:inherit}textarea{width:100%;min-height:170px;border:1px solid #e6cfa5;border-radius:12px;padding:10px;font-size:14px;font-family:inherit;line-height:1.6}.gres{background:#f8f2ff;border-radius:14px;padding:14px;margin:10px 0;min-height:90px;text-align:center}.gres b{display:block;font-size:22px;color:var(--main)}.gres small{display:block;color:var(--sub);font-size:14px;margin-top:4px}.note{font-size:14px;color:var(--sub)}footer{text-align:center;font-size:13px;color:var(--sub);margin:20px 0 30px}footer a{color:var(--main)}`;
+  let s = `<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">`
+    + `<title>Hobby Challenge Ideas for Streamers and YouTubers｜Hobbinator</title><meta name="description" content="${esc(desc)}">`
+    + `<link rel="canonical" href="${url}"><link rel="alternate" hreflang="ja" href="${SITE}/yattemita.html"><link rel="alternate" hreflang="en" href="${url}">`
+    + `<meta property="og:type" content="website"><meta property="og:title" content="Out of stream ideas? Let a hobby quiz pick your next challenge"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/ogp-en-game.png"><meta name="twitter:card" content="summary_large_image">`
+    + `<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>${css}</style></head><body><div class="wrap">`
+    + `\n<a class="brand" href="${EN_SITE}/">Hobbinator</a>`
+    + `\n<div class="card"><h1>Out of video ideas?<br>Let a hobby quiz pick your next challenge</h1>`
+    + `<p>Take the Hobbinator quiz, get a hobby you have never tried, and <b>try it on camera</b>. Every run gives a different hobby, so the series never runs dry.</p><p>Watching someone try something completely new for the first time is content on its own.</p>`
+    + `<div class="pills"><span>No permission needed</span><span>Monetized videos OK</span><span>Show the screen freely</span><span>1,060 hobbies</span></div></div>`
+    + `\n<div class="card"><h2>Video formats</h2>`
+    + `<div class="fmt"><b>1. Quiz, then try it (one video)</b><p>Film yourself taking the quiz, get the gear, and try the hobby for the first time.</p></div>`
+    + `<div class="fmt"><b>2. Chat decides (live streams)</b><p>Let chat vote yes or no on every question. Whatever hobby comes out is next week's challenge.</p></div>`
+    + `<div class="fmt"><b>3. A series: Level 1 to Level 3</b><p>Every hobby page shows three stages of how it deepens. Check in after a week, a month and three months.</p></div>`
+    + `<div class="fmt"><b>4. Shorts</b><p>"Spinning the hobby gacha until I hit rainbow", or "a Japanese hobby I had never heard of". Many hobbies are from Japan, like kintsugi and shodo.</p></div></div>`
+    + `\n<div class="card"><h2>Pick a game</h2>`
+    + `<a class="btn go" href="${EN_SITE}/game.html?p=est" data-goatcounter-click="en-stream-game">Hobby Quiz (yes/no questions, about 3 min)</a>`
+    + `<a class="btn alt" href="${EN_SITE}/gacha.html?p=esg" data-goatcounter-click="en-stream-gacha">Hobby Gacha (spin a capsule machine)</a>`
+    + `<a class="btn alt" href="${EN_SITE}/quiz.html?p=esq">1-minute quiz (from what you loved as a kid)</a></div>`
+    + `\n<div class="card"><h2>Idea roulette</h2><p class="note" style="margin:0">One random hobby out of 1,060 every time you tap.</p><div class="gres" id="gres"><small>Tap the button</small></div><button class="btn go" id="gbtn">Give me an idea</button></div>`
+    + `\n<div class="card"><h2>How to make the video</h2><ol class="flow"><li>Take the quiz (film this too, it makes a great intro)</li><li>Open the hobby's page: what you need, how it deepens, beginner videos</li><li>Get the gear or book a class</li><li>First try, your honest reaction, and "would I keep doing this?"</li><li>Put the quiz link in your description (template below)</li></ol></div>`
+    + `\n<div class="card"><h2>Title ideas</h2>` + titles.map(t => `<div class="tpl"><span>${esc(t)}</span><button data-copy="${esc(t)}">Copy</button></div>`).join('')
+    + `<h2 style="margin-top:16px">Description template</h2><textarea id="desc" readonly>${esc(tpl)}</textarea><button class="btn go" id="copydesc">Copy the template</button>`
+    + `<p class="note">Tag it #Hobbinator, or tell us on X (<a href="https://x.com/doushima_sho">@doushima_sho</a>). We would love to watch and share it.</p></div>`
+    + `\n<div class="card"><h2>Terms</h2><p class="note" style="font-size:15px">Use it freely in videos, streams and articles. No permission or contact needed, and monetized videos are fine. You can show the quiz screen as is. A link back is appreciated. Images for thumbnails are in the <a href="${EN_SITE}/press.html">press kit</a>.</p></div>`
+    + `\n<footer><a href="${EN_SITE}/">Hobbinator</a> ・ <a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a> ・ <a href="${SITE}/yattemita.html">日本語</a></footer></div>`
+    + `\n<script src="en_data.js"></script><script>
+function track(ev){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,event:true});}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o;},1500);});}catch(e){}track('en-stream-copy');}
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){copy(b.getAttribute('data-copy'),b);});});
+document.getElementById('copydesc').addEventListener('click',function(){copy(document.getElementById('desc').value,this);});
+document.getElementById('gbtn').addEventListener('click',function(){if(typeof EN_H==='undefined')return;var j,k=0;do{j=Math.floor(Math.random()*EN_H.length);}while(EN_H[j][2]===1&&++k<20);var h=EN_H[j];
+document.getElementById('gres').innerHTML='<b>'+esc(h[0])+'</b><small>'+esc(h[1])+'</small><a href="hobby/'+(j+1)+'.html?p=esr" style="display:inline-block;margin-top:8px;color:#7a3fa0;font-weight:800">See how to start →</a>';track('en-stream-roulette');});
+</script></body></html>`;
+  return s;
+}
+
 // ---- 取材・紹介用のページ（press.html / en/press.html） ----
 function pressPage(en) {
   const B = SITE;
@@ -2632,7 +2713,7 @@ function pressPage(en) {
     ['Content', '1,060 hobbies, each with a beginner guide, how it deepens, starter gear and videos. Includes many Japanese hobbies (kintsugi, shodo, bonsai…).'],
     ['Message', '"Life is one long, glorious way to pass the time. So make it a good hobby."'],
     ['Creator', 'Doushima Sho: nationally certified career consultant and VTuber in Japan. Built for people who say "I have no hobbies."'],
-    ['Links', `<a href="${EN_SITE}/game.html">Hobby Quiz</a> · <a href="${EN_SITE}/gacha.html">Hobby Gacha</a> · <a href="${EN_SITE}/">Hobby guide</a>`],
+    ['Links', `<a href="${EN_SITE}/game.html">Hobby Quiz</a> · <a href="${EN_SITE}/gacha.html">Hobby Gacha</a> · <a href="${EN_SITE}/">Hobby guide</a> · <a href="${EN_SITE}/streamers.html">Ideas for streamers</a>`],
     ['Contact', 'DM on X: <a href="https://x.com/doushima_sho">@doushima_sho</a>'],
   ] : [
     ['名前', 'シュミネーター（英語版：Hobbinator）'],
@@ -2660,7 +2741,7 @@ function enRoundupPage(cfg) {
   const ids = items.map(h => HOBBIES.indexOf(h) + 1).filter(id => EN[id] && !jpPlace(id)).slice(0, 40);
   const url = `${EN_SITE}/${cfg.slug}.html`, n = ids.length;
   const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":cfg.title,"numberOfItems":n,"itemListElement":ids.map((id, k) => ({"@type":"ListItem","position":k + 1,"url":`${EN_SITE}/hobby/${id}.html`,"name":EN[id].n}))})}</script>`;
-  let s = headEn(`${n} ${cfg.title}｜Hobbinator`, `${cfg.lead} ${n} ideas with what each costs, where you do it, and how to start. Not sure? Take the 1-minute hobby quiz.`, url, `${SITE}/${cfg.src}.html`, ld);
+  let s = headEn(`${n} ${cfg.title}｜Hobbinator`, `${cfg.lead} ${n} ideas with what each costs, where you do it, and how to start. Not sure? Take the free Hobby Quiz.`, url, `${SITE}/${cfg.src}.html`, ld);
   s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › ${esc(cfg.short)}</p>`;
   s += `\n<div class="card"><h1>${n} ${esc(cfg.h1)}</h1><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(cfg.lead)}</p>\n<p style="font-size:14.5px">${cfg.intro}</p>`;
@@ -2683,6 +2764,7 @@ if (EN_IDS.length) {
   console.log('英語のまとめページ:', EN_ROUNDUPS.length, '枚');
   fs.writeFileSync(path.join('en', 'no-hobbies.html'), enNoHobbyPage()); enUrls.push(`${EN_SITE}/no-hobbies.html`);
   fs.writeFileSync(path.join('en', 'press.html'), pressPage(true));
+  fs.writeFileSync(path.join('en', 'streamers.html'), enStreamerPage()); enUrls.push(`${EN_SITE}/streamers.html`);
 }
 
 // 「○○が好きな人におすすめの趣味」ページ
