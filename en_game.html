@@ -348,6 +348,36 @@ body.embed #embed-note{display:block}
 .mitem{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 6px;text-decoration:none;color:#fff;text-align:center;min-height:92px;justify-content:center}
 .mitem span{font-size:22px;line-height:1}.mitem b{font-size:14.5px}.mitem small{font-size:11.5px;color:#d9d2ea;line-height:1.4}
 .counter{font-size:11px;color:rgba(236,233,244,.55);text-align:center;margin:6px 0 0;min-height:1em}
+
+/* ===== 2026-12 明るいテーマ（夜空 → 朝の空。質問が進むほど空が色づき、結果で金色に） ===== */
+:root{--ink:#2a2850;--ink-dim:#5e5a86}
+body{background:linear-gradient(180deg,#c9dcff 0%,#e6dcff 42%,#ffe3ee 78%,#fff1dd 100%)}
+body[data-stage="1"]{background:linear-gradient(180deg,#c0d4ff 0%,#e0d4ff 42%,#ffdde9 78%,#ffeed8 100%)}
+body[data-stage="2"]{background:linear-gradient(180deg,#b9c8ff 0%,#dccaff 40%,#ffd3e4 76%,#ffe6cc 100%)}
+body[data-stage="3"]{background:linear-gradient(180deg,#b4bbff 0%,#d7bdfa 40%,#ffc8dc 76%,#ffdcbc 100%)}
+body.act2,body[data-stage="4"]{background:linear-gradient(180deg,#ffc9b0 0%,#ffb9cf 45%,#f6c3ff 100%)}
+body.finale{background:radial-gradient(900px 900px at 50% 30%,#fffbe6 0%,#ffe7a8 26%,rgba(255,231,168,0) 62%),linear-gradient(180deg,#ffeccc 0%,#ffd9e6 100%)}
+.stars i{background:#fff;box-shadow:0 0 6px #fff}
+.halo{filter:saturate(1.4)}
+.title-sub{color:#7a4a9a;text-shadow:none}
+.nameplate{background:#fff;border:2px solid #ead6f6;color:#7a3a8a;box-shadow:0 3px 0 #e3c9f0}
+.nameplate small{color:#8a7aa0}
+.god{filter:drop-shadow(0 10px 14px rgba(80,40,120,.25))}
+.ghost{color:#6a5a90}
+footer{color:#6a6290}
+.toplink{background:#fff;color:#6a4a8a;border:1px solid #e3d3f0}
+.toplink:hover{background:#fbf6ff}
+.mttl{color:#a0407a}
+.mitem{background:rgba(255,255,255,.8);border:1px solid #ead9f5;color:#3a2a55;box-shadow:0 2px 0 #e6d3f2}
+.mitem small{color:#7a6a95}
+.counter{color:#8a82a8}
+#embed-note a,.sttl,#zukan-link,a[style*="#ffb7c5"]{color:#b0407a!important}
+.qcard{box-shadow:0 10px 30px rgba(90,60,140,.18)}
+/* はじめるボタンを主役に（ガチャは控えめに） */
+#scr-start>.primary{display:block;width:100%;max-width:420px;font-size:25px;padding:20px 18px 16px;margin:18px auto 6px;box-shadow:0 7px 0 #a63d05,0 12px 24px rgba(232,89,12,.35)}
+#scr-start>.primary:after{content:attr(data-sub);display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;font-weight:700;letter-spacing:0;opacity:.92;margin-top:4px}
+.gachabtn{font-size:15.5px;padding:9px 10px;max-width:340px;border-radius:14px;margin-top:8px}
+.gachabtn small{font-size:11px}
 </style>
 </head>
 <body>
@@ -372,7 +402,7 @@ body.embed #embed-note{display:block}
         Let me find the hobby<br>sleeping inside you.
       </p>
     </div>
-    <button class="primary" onclick="startGame()">Read me</button>
+    <button class="primary" onclick="startGame()" data-sub="Just answer yes or no · about 3 min · free">Find my hobby</button>
     <a href="gacha.html?p=e30" class="gachabtn">🎰 Spin the Hobby Gacha<small>Make a coin, spin, and collect hobbies</small></a>
     <p class="small" style="color:var(--ink-dim);margin:6px 0 2px">Picks from over 1,000 hobbies | Usually 20–30 questions</p>
     <div class="menu">
