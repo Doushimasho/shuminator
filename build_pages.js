@@ -2109,7 +2109,12 @@ document.getElementById('saq').addEventListener('keydown',function(e){ if((e.met
 //  hobbies_en.js に訳がある趣味だけ en/hobby/N.html を作る（N は日本語版と同じ番号）。
 //  日本語版の個別ページとは hreflang で相互に結ぶ。
 // ============================================================
-const AMAZON_US_TAG = 'hobbinator-20';   // Amazon.com アソシエイト（米国）に登録したら、トラッキングIDをここに入れる
+const AMAZON_US_TAG = 'hobbinator-20';
+// Viator（体験予約）のパートナーID。Viator Partner Program に登録して「P00」で始まるIDをもらったらここに入れる。
+// 入れると、日本の趣味（茶道・書道・金継ぎなど）の英語ページに「Try it in Japan」の体験予約の枠が出る。空なら枠ごと出ない。
+const VIATOR_PID = 'P00338757';
+const VIATOR_MCID = '42383';   // Viatorのアフィリエイト共通の値（リンク作成画面で違う値が出たらそちらに合わせる）
+const viatorUrl = kw => `https://www.viator.com/searchResults/all?text=${encodeURIComponent(kw)}&pid=${VIATOR_PID}&mcid=${VIATOR_MCID}&medium=link`;   // Amazon.com アソシエイト（米国）に登録したら、トラッキングIDをここに入れる
 function loadHobbiesEn() {
   try {
     const t = fs.readFileSync('hobbies_en.js', 'utf8');
@@ -2289,6 +2294,12 @@ function enHobbyPage(id) {
   s += `\n<h2 id="start">What you need to start</h2>\n<div class="tools">`
     + enTools(id).map(t => `<a class="tool" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`).join('')
     + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
+  if (VIATOR_PID && e.g) {
+    const kw = e.n.replace(/\s*\(.*?\)/g, '') + ' Japan';
+    s += `\n<h2>Try it in Japan</h2><p style="font-size:14.5px">Visiting Japan? Book a hands-on class or tour with a local guide. Many are in English.</p>`
+      + `<a class="tool" href="${viatorUrl(kw)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator" data-goatcounter-title="${esc(e.n)}"><b>Find ${esc(e.n.replace(/\s*\(.*?\)/g, ''))} experiences in Japan</b><span>Classes, workshops and tours on Viator</span></a>`
+      + `<p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
+  }
   s += `\n<h2>See it first</h2>` + (enVids(id).length ? `<div class="vids">` + enVids(id).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="en-video"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>` : '') + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
   // related: compatible hobbies that have English pages, then same group
   const rel = [];
