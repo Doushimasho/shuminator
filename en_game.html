@@ -283,6 +283,8 @@ body:not(.playing):not(.act2) #toplink-reset{display:none}
 .cand-more:hover{filter:brightness(1.05)}
 .cand-more small{display:block;font-weight:600;color:#6b4a18;font-size:12px;margin-top:3px}
 
+.verdict{margin:6px auto 12px;text-align:center}.verdict p{margin:0 0 6px;font-size:13.5px;font-weight:700;color:#7a6a58}.vbtns{display:flex;gap:8px;justify-content:center}.vbtns button{border:2px solid #e9c46a;background:#fff8e6;color:#6b4a12;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}.verdict.won p{color:#c0392b;font-size:16px}
+.share .sh-btn{background:linear-gradient(180deg,#7ad08f,#3fa35b);box-shadow:0 6px 0 #2c7a43}
 .share{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
 .share .primary{font-size:15px;padding:13px 20px;margin-top:0}
 .share .x-btn{background:#0f1419;box-shadow:0 6px 0 #000}
@@ -537,6 +539,7 @@ footer{color:#6a6290}
     <div class="qcard">
       <p class="center" style="color:#b0691f;font-size:13px;font-weight:700" id="r-label">The hobby sleeping in you</p>
       <h2 class="hobby-name" id="r-name"></h2>
+      <div class="verdict" id="r-verdict"><p>Did the hobby god read you right?</p><div class="vbtns"><button onclick="verdict(1)">Spot on!</button><button onclick="verdict(0)">Not quite</button></div></div>
       <div class="core-wrap" id="r-core"></div>
       <p class="hobby-desc" id="r-desc"></p>
       <div class="tools" id="r-deep-box">
@@ -566,6 +569,7 @@ footer{color:#6a6290}
     </div>
     <div class="share">
       <button class="primary" onclick="downloadShareImage()">Save share image</button>
+      <button class="primary sh-btn" id="sh-any" onclick="shareAny()">Share</button>
       <button class="primary x-btn" onclick="shareX()">Share on X</button>
     </div>
     <p id="share-hint" style="text-align:center;font-size:12px;color:var(--ink-dim);min-height:16px;margin:6px 0 0"></p>
@@ -1172,6 +1176,7 @@ function showResult(i){
   document.body.className=""; document.body.classList.add("finale");
   document.getElementById("r-label").textContent = act===2 ? "Your next world" : "The hobby sleeping in you";
   document.getElementById("r-name").textContent=h[0];
+  { const vd=document.getElementById("r-verdict"); if(vd){ vd.className="verdict"; vd.innerHTML='<p>Did the hobby god read you right?</p><div class="vbtns"><button onclick="verdict(1)">Spot on!</button><button onclick="verdict(0)">Not quite</button></div>'; } }
   // 魅力の核チップ(強い核 上位3)
   const topCores=Object.entries(h[3]).filter(([c,v])=>v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c])=>c);
   document.getElementById("r-core").innerHTML="<span style='color:#b9a;font-size:12px'>What makes it fun: </span>"+topCores.map(c=>"<span class='core'>"+((typeof CORE_EN!=="undefined"&&CORE_EN[c])||c)+"</span>").join("");
@@ -1408,10 +1413,29 @@ function downloadShareImage(){
   if(shareBlob){ saveBlob(shareBlob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); return; }
   getShareBlob(blob=>{ if(blob) saveBlob(blob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); else alert("Could not make the image. Please reload and try again."); });
 }
+function verdict(ok){
+  const vd=document.getElementById("r-verdict"); if(!vd) return;
+  if(ok){ track("guess-yes"); vd.className="verdict won"; vd.innerHTML="<p>The hobby god wins again. Now go try it.</p>"; }
+  else { track("guess-no"); notThisOne(); }
+}
+function shareText(){ return `The Hobbinator read my mind: my hidden hobby is "${HOBBIES[resultIdx][0]}". What does it see in you?`; }
+function shareAny(){
+  track("share-any");
+  const url=SITE_URL+"?p=sh", text=shareText();
+  const done=m=>{ const el=document.getElementById("share-hint"); if(el) el.textContent=m; };
+  const copy=()=>{ try{ navigator.clipboard.writeText(text+" "+url).then(()=>done("Copied! Paste it anywhere: Reddit, Discord, group chats."),()=>done(text+" "+url)); }catch(e){ done(text+" "+url); } };
+  if(navigator.share){
+    let data={title:"Hobbinator", text:text, url:url};
+    try{
+      if(shareBlob && window.File){ const f=new File([shareBlob],"hobbinator.png",{type:"image/png"}); if(navigator.canShare && navigator.canShare({files:[f]})) data={files:[f], text:text+" "+url}; }
+    }catch(e){}
+    navigator.share(data).catch(err=>{ if(err && err.name!=="AbortError") copy(); });
+  } else copy();
+}
 function shareX(){
   track("share-x");
   const hobby=HOBBIES[resultIdx][0];
-  const text=`Apparently the hobby sleeping in me is "${hobby}".\n#Hobbinator #HobbyQuiz`;
+  const text=`The Hobbinator read my mind: my hidden hobby is "${hobby}". What does it see in you?\n#Hobbinator #HobbyQuiz`;
   // Xはカードを「共有URL単位」で数日キャッシュするため、日替わりの目印を付けて常に最新カードを取得させる
   const shareUrl=SITE_URL+"?d="+Math.floor(Date.now()/86400000);
   const url=`https://twitter.com/intent/tweet?text=${encodeURIComponent(text+"\n"+shareUrl)}`;
