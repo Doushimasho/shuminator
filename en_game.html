@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="2t_jYbV7BGn_y59pKTI4hIXxJJtO_QwigzLAIRFgzhE" />
-<title>Hobby Quiz: What Hobby Should I Try? 20 Yes/No Questions, 1,000+ Hobbies | Hobbinator</title>
+<title>Hobby Quiz: What Hobby Should I Try? Yes/No Questions, 1,000+ Hobbies | Hobbinator</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png">
@@ -283,7 +283,6 @@ body:not(.playing):not(.act2) #toplink-reset{display:none}
 .cand-more:hover{filter:brightness(1.05)}
 .cand-more small{display:block;font-weight:600;color:#6b4a18;font-size:12px;margin-top:3px}
 
-.verdict{margin:6px auto 12px;text-align:center}.verdict p{margin:0 0 6px;font-size:13.5px;font-weight:700;color:#7a6a58}.vbtns{display:flex;gap:8px;justify-content:center}.vbtns button{border:2px solid #e9c46a;background:#fff8e6;color:#6b4a12;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}.verdict.won p{color:#c0392b;font-size:16px}
 .share .sh-btn{background:linear-gradient(180deg,#7ad08f,#3fa35b);box-shadow:0 6px 0 #2c7a43}
 .share{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
 .share .primary{font-size:15px;padding:13px 20px;margin-top:0}
@@ -441,9 +440,9 @@ footer{color:#6a6290}
       <div class="answers">
         <button class="ans a-yes"  onclick="answer(1)">Yes</button>
         <button class="ans a-no"   onclick="answer(0)">No</button>
-        <button class="ans a-pyes" onclick="answer(0.75)">Probably<small>Partly yes</small></button>
-        <button class="ans a-pno"  onclick="answer(0.25)">Probably not<small>Not really</small></button>
-        <button class="ans a-idk"  onclick="answer(0.5)">Neither</button>
+        <button class="ans a-pyes" onclick="answer(0.75)">Probably<small>or sort of</small></button>
+        <button class="ans a-pno"  onclick="answer(0.25)">Probably not<small>or not really</small></button>
+        <button class="ans a-idk"  onclick="answer(0.5)">Not sure</button>
       </div>
       <button class="undo" id="undoBtn" onclick="undo()">← Back to the previous question</button>
     </div>
@@ -539,7 +538,6 @@ footer{color:#6a6290}
     <div class="qcard">
       <p class="center" style="color:#b0691f;font-size:13px;font-weight:700" id="r-label">The hobby sleeping in you</p>
       <h2 class="hobby-name" id="r-name"></h2>
-      <div class="verdict" id="r-verdict"><p>Did the hobby god read you right?</p><div class="vbtns"><button onclick="verdict(1)">Spot on!</button><button onclick="verdict(0)">Not quite</button></div></div>
       <div class="core-wrap" id="r-core"></div>
       <p class="hobby-desc" id="r-desc"></p>
       <div class="tools" id="r-deep-box">
@@ -644,9 +642,9 @@ To show fonts and video thumbnails we load outside services (Google Fonts, YouTu
 // ① 立ち絵:シュミネーター.htmlと同じフォルダにPNGを置く前提のファイル名指定
 //    serioushappy は第二幕(本番)専用のドヤ顔として自動で切り替わります
 const CHARACTER_IMAGES = {
-  normal:"../normal.png", thinking:"../thinking.png", idea:"../idea.png",
-  happy:"../happy.png", sorry:"../sorry.png",
-  serious:"../serious.png", gyafun:"../gyafun.png", serioushappy:"../serioushappy.png"
+  normal:"../normal.webp", thinking:"../thinking.webp", idea:"../idea.webp",
+  happy:"../happy.webp", sorry:"../sorry.webp",
+  serious:"../serious.webp", gyafun:"../gyafun.webp", serioushappy:"../serioushappy.webp"
 };
 // ② Amazonアソシエイトのタグ
 const AMAZON_TAG = "doushimasho44-22";
@@ -704,10 +702,12 @@ CULT_Q.forEach(q=>QUESTIONS.push({id:q.id,kind:"cult",map:q.map,text:q.text}));
 // 認知質問は「複数趣味を束ねるキー」だけ(1趣味だけのキーは指名になり絞り込みを歪めるので除外)
 // 聞き方を豊かに変える(テンプレ感をなくす)
 const NIN_PHRASE={};
-const NIN_FALLBACK=["Are you curious about\n◯◯?","Are you drawn to the world of\n◯◯?","Do you like\n◯◯?"];
+function ninName(k){ const n=(typeof NIN_EN!=="undefined"&&NIN_EN[k])||k; const fix={Go:"the board game Go",Sauna:"saunas",Baseball:"baseball"}; if(fix[n]) return fix[n]; return /^(Japanese|Korean|Minecraft|DIY|3D|Go)/.test(n)?n:n.charAt(0).toLowerCase()+n.slice(1); }
+const NIN_FALLBACK=["Are you curious about\n◯◯?","Are you interested in\n◯◯?","Do you like\n◯◯?"];
 Object.keys(NIN_MAP).forEach((k,idx)=>{
+  if(k==="英語学習") return;
   if(NIN_MAP[k].length<2) return; // 共有キーのみ採用
-  const tpl=NIN_PHRASE[k]||NIN_FALLBACK[idx%NIN_FALLBACK.length].replace("◯◯",((typeof NIN_EN!=="undefined"&&NIN_EN[k])||k).toLowerCase());
+  const tpl=NIN_PHRASE[k]||NIN_FALLBACK[idx%NIN_FALLBACK.length].replace("◯◯",ninName(k));
   QUESTIONS.push({id:"n_"+k,kind:"nin",nin:k,text:tpl});
 });
 
@@ -774,7 +774,7 @@ function track(ev){
 function startGame(){
   track("play-start");
   document.body.classList.add("playing");  // ヘッダーを小さくたたみ回答を上へ
-  weights=HOBBIES.map(()=>1);
+  weights=HOBBIES.map(h=>/\bEnglish\b/.test(h[0])?0:1);
   excluded.clear(); asked.clear();
   qCount=0; wrongCount=0; lastGuessAt=0; history=[];
   act=1; knownIdx=-1; knownCore=null; profile={}; profileIdx=0; resultIdx=-1; act2Start=0;
@@ -891,7 +891,7 @@ function nextQuestion(){
 function renderQuestion(q){
   updateStage();
   document.getElementById("qnum").textContent=(act===2?"Real Q":"Q")+qCount;
-  { const pb=document.getElementById("qprog-bar"); if(pb){ const base=(act===2?Math.max(0,qCount-act2Start):qCount); pb.style.width=Math.min(95,Math.round(base/(act===2?12:22)*100))+"%"; } }
+  { const pb=document.getElementById("qprog-bar"); if(pb){ const base=(act===2?Math.max(0,qCount-act2Start):qCount); pb.style.width=Math.min(95,Math.round(base/(act===2?12:24)*100))+"%"; } }
   // 確信型:候補の大半が該当するなら断定形に
   assertActive=false;
   let disp=q.text;
@@ -915,7 +915,7 @@ function mutter(q){
   if(act===2){
     if(share>0.4) return "…I can see it. Your next one.";
     if(share>0.2) return "I see, so that is what draws you.";
-    return "I am looking beneath your current hobby.";
+    return (qCount-act2Start)<=1?"I am looking beneath your current hobby.":"";
   }
   if(share>0.45) return "…I can almost see it. Just a little more.";
   if(share>0.28) return "Hmm, I am narrowing it down.";
@@ -973,7 +973,7 @@ function maybeGuessOrContinue(){
     const aq=qCount-act2Start;
     guess=(aq>=10 && sg>=need && confident && narrow) || sg>=16+wrongCount*2;
   }else{
-    guess=(qCount>=16 && sg>=need && confident && narrow) || (qCount>=32 && sg>=5+wrongCount*2);
+    guess=(qCount>=16 && sg>=need && confident && narrow) || (qCount>=24 && sg>=5+wrongCount*2);
   }
   if(guess){ tryGuess(); } else { nextQuestion(); }
 }
@@ -994,8 +994,9 @@ function makeGuess(){
 }
 
 /* ---- 推測への4択 ---- */
-function correct(){ showResult(currentGuess); }
+function correct(){ track("guess-yes"); showResult(currentGuess); }
 function alreadyDoing(){
+  track("guess-known");
   excluded.add(currentGuess); weights[currentGuess]=0;
   if(act===1){
     knownIdx=currentGuess;
@@ -1008,6 +1009,7 @@ function alreadyDoing(){
 }
 // 惜しい!:近傍を照らす
 function closeGuess(){
+  track("guess-close");
   const g=currentGuess;
   excluded.add(g); weights[g]=0;
   HOBBIES.forEach((h,i)=>{ if(excluded.has(i))return; const {sim,sameSai,sameDai}=simTo(g,i);
@@ -1018,6 +1020,7 @@ function closeGuess(){
 }
 // 全然違う:一帯から離れる
 function wrongGuess(){
+  track("guess-no");
   const g=currentGuess;
   excluded.add(g); weights[g]=0; wrongCount++;
   if(wrongCount>=4){ showCandidates(); return; }
@@ -1176,7 +1179,6 @@ function showResult(i){
   document.body.className=""; document.body.classList.add("finale");
   document.getElementById("r-label").textContent = act===2 ? "Your next world" : "The hobby sleeping in you";
   document.getElementById("r-name").textContent=h[0];
-  { const vd=document.getElementById("r-verdict"); if(vd){ vd.className="verdict"; vd.innerHTML='<p>Did the hobby god read you right?</p><div class="vbtns"><button onclick="verdict(1)">Spot on!</button><button onclick="verdict(0)">Not quite</button></div>'; } }
   // 魅力の核チップ(強い核 上位3)
   const topCores=Object.entries(h[3]).filter(([c,v])=>v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c])=>c);
   document.getElementById("r-core").innerHTML="<span style='color:#b9a;font-size:12px'>What makes it fun: </span>"+topCores.map(c=>"<span class='core'>"+((typeof CORE_EN!=="undefined"&&CORE_EN[c])||c)+"</span>").join("");
@@ -1298,7 +1300,7 @@ function renderShareCanvas(withPortrait, done){
   const drawAll=(portrait)=>{
     /* ===== 夜空の背景 ===== */
     const g=x.createLinearGradient(0,0,0,1080);
-    g.addColorStop(0,"#1c1638");g.addColorStop(.5,"#2c1e52");g.addColorStop(1,"#463063");
+    g.addColorStop(0,"#bcd8ff");g.addColorStop(.55,"#e3d4ff");g.addColorStop(1,"#ffd9e6");
     x.fillStyle=g;x.fillRect(0,0,1080,1080);
     // キャラ背後のやわらかな光
     const glow=x.createRadialGradient(540,290,40,540,290,470);
@@ -1310,8 +1312,8 @@ function renderShareCanvas(withPortrait, done){
 
     x.textAlign="center";
     /* ===== タイトル(サイトと同じ金の意匠) ===== */
-    x.fillStyle="#ffd9e6";x.font="700 26px 'Zen Maru Gothic',sans-serif";
-    x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=6;x.fillText("Find your next hobby",540,52);x.restore();
+    x.fillStyle="#6b3f8f";x.font="700 28px 'Zen Maru Gothic',sans-serif";
+    x.save();x.fillText("Find your next hobby",540,52);x.restore();
     x.save();x.lineJoin="round";
     x.font="400 76px 'RocknRoll One',sans-serif";
     x.strokeStyle="#6a3a12";x.lineWidth=10;x.strokeText("Hobbinator",540,134);
@@ -1342,7 +1344,7 @@ function renderShareCanvas(withPortrait, done){
     rg.addColorStop(0,"rgba(240,182,78,0)");rg.addColorStop(.5,"#f0b64e");rg.addColorStop(1,"rgba(240,182,78,0)");
     x.fillStyle=rg;x.fillRect(340,574,400,4);
     // 魅力の核チップ
-    const cores=Object.entries(h[3]).filter(([c,v])=>v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c])=>c);
+    const cores=Object.entries(h[3]).filter(([c,v])=>v>=3).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c])=>(typeof CORE_EN!=="undefined"&&CORE_EN[c])||c);
     x.font="700 26px 'Zen Maru Gothic',sans-serif";
     let cw=cores.map(c=>x.measureText(c).width+46),tot=cw.reduce((a,b)=>a+b,0)+(cores.length-1)*14,sx2=540-tot/2;
     cores.forEach((c,i)=>{ x.fillStyle="#7a4a86";roundRect(x,sx2,602,cw[i],46,23);x.fill();
@@ -1360,11 +1362,11 @@ function renderShareCanvas(withPortrait, done){
     wrapText(x,mates.join("　/　"),540,874,820,42,2);
 
     /* ===== フッター(拡散用) ===== */
-    x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=6;
-    x.fillStyle="#ffd45e";x.font="400 34px 'RocknRoll One',sans-serif";
+    x.save();
+    x.fillStyle="#c2410c";x.font="400 34px 'RocknRoll One',sans-serif";
     x.fillText("#Hobbinator",540,1022);x.restore();
-    x.fillStyle="#b7a6d6";x.font="500 19px 'Zen Maru Gothic',sans-serif";
-    x.fillText("doushimasho.github.io/shuminator",540,1058);
+    x.fillStyle="#5b4a7a";x.font="700 22px 'Zen Maru Gothic',sans-serif";
+    x.fillText("doushimasho.github.io/shuminator/en/game.html",540,1058);
     done(c);
   };
   // file://ではPNGを描くと汚染され保存できないので、その時は画像を使わず文字版にする
@@ -1373,7 +1375,7 @@ function renderShareCanvas(withPortrait, done){
     let fin=false;
     const go=p=>{ if(!fin){fin=true; drawAll(p);} };
     const pi=new Image(); pi.onload=()=>go(pi); pi.onerror=()=>go(null);
-    pi.src=(act===2?CHARACTER_IMAGES.serioushappy:CHARACTER_IMAGES.happy)||"../happy.png";
+    pi.src=(act===2?CHARACTER_IMAGES.serioushappy:CHARACTER_IMAGES.happy)||"../happy.webp";
     setTimeout(()=>go(null),2000);
   }else drawAll(null);
 }
@@ -1402,21 +1404,16 @@ function mateNames(ri){
   }).sort((a,b)=>b.sc-a.sc).slice(0,3).map(x=>HOBBIES[x.j][0]);
 }
 function wrapText(x,text,cx,cy,maxW,lh,maxLines){
-  const chars=[...text]; let line="",lines=[];
-  for(const ch of chars){ if(x.measureText(line+ch).width>maxW){ lines.push(line); line=ch; if(lines.length>=maxLines-1)break; } else line+=ch; }
-  if(line&&lines.length<maxLines)lines.push(line);
-  if(lines.length===maxLines){ let last=lines[maxLines-1]; while(x.measureText(last+"…").width>maxW&&last.length>1)last=last.slice(0,-1); if(x.measureText(lines[maxLines-1]).width>maxW)lines[maxLines-1]=last+"…"; }
+  const words=String(text).split(/\s+/); let line="",lines=[];
+  for(const w of words){ const t=line?line+" "+w:w; if(line && x.measureText(t).width>maxW){ lines.push(line); line=w; } else line=t; }
+  if(line) lines.push(line);
+  if(lines.length>maxLines){ lines=lines.slice(0,maxLines); let l=lines[maxLines-1]; while(l && x.measureText(l+"…").width>maxW) l=l.replace(/\s*\S+$/,""); lines[maxLines-1]=l+"…"; }
   lines.forEach((l,i)=>x.fillText(l,cx,cy+i*lh));
 }
 function downloadShareImage(){
   track("share-image");
   if(shareBlob){ saveBlob(shareBlob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); return; }
   getShareBlob(blob=>{ if(blob) saveBlob(blob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); else alert("Could not make the image. Please reload and try again."); });
-}
-function verdict(ok){
-  const vd=document.getElementById("r-verdict"); if(!vd) return;
-  if(ok){ track("guess-yes"); vd.className="verdict won"; vd.innerHTML="<p>The hobby god wins again. Now go try it.</p>"; }
-  else { track("guess-no"); notThisOne(); }
 }
 function shareText(){ return `The Hobbinator read my mind: my hidden hobby is "${HOBBIES[resultIdx][0]}". What does it see in you?`; }
 function shareAny(){
