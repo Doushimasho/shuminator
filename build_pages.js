@@ -2684,9 +2684,12 @@ function enStreamerPage() {
     + `<div class="pills"><span>No permission needed</span><span>Monetized videos OK</span><span>Show the screen freely</span><span>1,060 hobbies</span></div></div>`
     + `\n<div class="card"><h2>Video formats</h2>`
     + `<div class="fmt"><b>1. Quiz, then try it (one video)</b><p>Film yourself taking the quiz, get the gear, and try the hobby for the first time.</p></div>`
-    + `<div class="fmt"><b>2. Chat decides (live streams)</b><p>Let chat vote yes or no on every question. Whatever hobby comes out is next week's challenge.</p></div>`
+    + `<div class="fmt"><b>2. Chat decides (live streams)</b><p>Open stream mode and let chat vote on every question. Whatever hobby comes out is next week's challenge.</p></div>`
     + `<div class="fmt"><b>3. A series: Level 1 to Level 3</b><p>Every hobby page shows three stages of how it deepens. Check in after a week, a month and three months.</p></div>`
     + `<div class="fmt"><b>4. Shorts</b><p>"Spinning the hobby gacha until I hit rainbow", or "a Japanese hobby I had never heard of". Many hobbies are from Japan, like kintsugi and shodo.</p></div></div>`
+    + `\n<div class="card"><h2>Stream mode: let your chat answer</h2><p>Viewers type <b>1 to 5</b> in chat, and the most popular answer wins. Votes show up live on the big answer buttons.</p>`
+    + `<ul style="padding-left:1.2em;margin:6px 0"><li><b>Twitch:</b> enter your channel name and votes are counted automatically. No login, no bot. It only reads your public chat.</li><li><b>YouTube and others:</b> press keys 1 to 5 to add votes as you read them out.</li><li>Pick 15 to 45 seconds per question. You can pause, or lock an answer in early.</li></ul>`
+    + `<a class="btn go" href="${EN_SITE}/game.html?stream=1" data-goatcounter-click="en-stream-mode">Open stream mode</a></div>`
     + `\n<div class="card"><h2>Pick a game</h2>`
     + `<a class="btn go" href="${EN_SITE}/game.html?p=est" data-goatcounter-click="en-stream-game">Hobby Quiz (yes/no questions, about 3 min)</a>`
     + `<a class="btn alt" href="${EN_SITE}/gacha.html?p=esg" data-goatcounter-click="en-stream-gacha">Hobby Gacha (spin a capsule machine)</a>`
