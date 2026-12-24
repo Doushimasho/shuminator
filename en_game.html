@@ -18,7 +18,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://doushimasho.github.io/shuminator/en/game.html">
-<link rel="canonical" href="https://doushimasho.github.io/shuminator/en/game.html">
 <link rel="alternate" hreflang="en" href="https://doushimasho.github.io/shuminator/en/game.html">
 <link rel="alternate" hreflang="ja" href="https://doushimasho.github.io/shuminator/">
 <meta property="og:site_name" content="Hobbinator">
@@ -29,6 +28,9 @@
 <meta name="twitter:description" content="The hobby god reads you and finds your hidden hobby. What will yours be?">
 <meta name="twitter:image" content="https://doushimasho.github.io/shuminator/ogp-en-game.png">
 <!-- アクセス解析(GoatCounter)。登録コードを変えた場合は下の shuminator を差し替え -->
+<link rel="canonical" href="https://doushimasho.github.io/shuminator/en/game.html">
+<!-- canonicalを付けても、どこから来たか(?p=番号)を今までどおり数えるための設定 -->
+<script>window.goatcounter={path:function(){return location.pathname+location.search}}</script>
 <script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -389,7 +391,7 @@ footer{color:#6a6290}
   <header>
     <h1 class="title-sub" style="font-size:15px;margin:0">The free hobby quiz</h1>
     <div class="logo">Hobbinator</div>
-    <div class="tagline">"I have no hobbies…" You called?</div>
+    <div class="tagline">"Is there a hobby for me?" You called?</div>
   </header>
 
   <!-- スタート -->
@@ -398,14 +400,14 @@ footer{color:#6a6290}
     <div class="god"></div>
     <div class="qcard center">
       <p style="font-size:17px;font-weight:700;line-height:2.1">
-        "I don't have any hobbies…"<br>You just said that, didn't you?<br>
+        "Is there a hobby that fits me?"<br>You just thought that, didn't you?<br>
         Well, I am the <b style="color:var(--yes)">Hobbinator</b>.<br>
         Let me find the hobby<br>sleeping inside you.
       </p>
     </div>
     <button class="primary" onclick="startGame()" data-sub="Just answer yes or no · about 3 min · free">Find my hobby</button>
     <a href="gacha.html?p=e30" class="gachabtn">🎰 Spin the Hobby Gacha<small>Make a coin, spin, and collect hobbies</small></a>
-    <p class="small" style="color:var(--ink-dim);margin:6px 0 2px">Picks from over 1,000 hobbies | Usually 20–30 questions</p>
+    <p class="small" style="color:var(--ink-dim);margin:6px 0 2px">Picks from over 1,000 hobbies | Up to 24 questions to the first guess</p>
     <div class="menu">
       <p class="mttl">More ways to find a hobby</p>
       <div class="mgrid">
@@ -417,6 +419,7 @@ footer{color:#6a6290}
     </div>
     <p class="small" style="color:var(--ink-dim)">Feel free to use this game in streams and videos (no permission needed).</p>
     <p class="counter" id="counter"></p>
+    <script>(function(){var d=new Date(),m=d.getMonth()+1;if(m!==12&&m!==1)return;var y=document.getElementById("nyyear"),e=document.getElementById("nyitem");if(!e||!y)return;y.textContent=m===12?d.getFullYear()+1:d.getFullYear();e.style.display="flex";})();</script>
   </section>
 
   <!-- 前提の確認(時間・お金) -->

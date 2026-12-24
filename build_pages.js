@@ -42,6 +42,10 @@ function loadVideos() {
 }
 
 // 一覧ページの上に出す「趣味ガチャ」への入口（検索から来た人に、遊んで趣味を見つけてもらう）
+// 年始の趣味ページ用の年。11月になると自動で翌年の表記に変わる（ページを作り直したとき）
+const NY = (() => { const d = new Date(Date.now() + 9 * 3600e3); return d.getUTCFullYear() + (d.getUTCMonth() >= 10 ? 1 : 0); })();
+const NY_NOW = (() => { const m = new Date(Date.now() + 9 * 3600e3).getUTCMonth() + 1; return m === 12 || m === 1; })();
+const NY_CTA = NY_NOW ? `\n<a class="gcta" style="background:linear-gradient(135deg,#ffe9e4,#fff6d8);border-color:#e58a7a" href="https://doushimasho.github.io/shuminator/shinnen-hobbies.html?p=496"><span style="font-size:30px;line-height:1">🎍</span><span><b>${NY}年に始めたい趣味</b><small>「今年こそ」を続けるための選び方と、始めやすい趣味</small></span></a>` : '';
 const GACHA_CTA = `\n<a class="gcta" href="https://doushimasho.github.io/shuminator/gacha.html?p=476"><img src="https://doushimasho.github.io/shuminator/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 趣味ガチャを回してみる</b><small>コインを作って回すと、カプセルから趣味が出てくる</small></span></a>`;
 const HOBBIES = loadHobbies();
 const VIDEOS = loadVideos();
@@ -549,6 +553,7 @@ function zukanPage() {
     `世の中の趣味を${HOBBIES.length}種、20ジャンルに分類した図鑑。それぞれの始め方・道具・相性のいい趣味がわかります。`,
     url);
   s += `\n<p class="crumb">全${HOBBIES.length}種・20ジャンルの趣味図鑑</p>`;
+  s += `\n<h1 style="text-align:center;color:#fff3d0;font-size:20px;margin:6px 0 12px">趣味図鑑｜全${HOBBIES.length}種の一覧</h1>`;
   s += `\n<div class="card" style="margin-bottom:16px">`
     + `<h2 style="margin-top:4px">どんなふうに楽しみたいか</h2><div class="picks">`
     + [["indoor-list","室内でできる"],["outdoor-list","外でやる"],["solo-list","一人で"],["social-list","仲間と"],
@@ -585,7 +590,7 @@ function zukanPage() {
     + `</div>`
     + `<h2>季節・流行から</h2><div class="picks">`
     + [["spring-hobbies","春に始める"],["summer-hobbies","夏にやりたい"],
-       ["autumn-hobbies","秋に始める"],["winter-hobbies","冬にやりたい"],["trend-hobbies","いま流行っている"]]
+       ["autumn-hobbies","秋に始める"],["winter-hobbies","冬にやりたい"],["trend-hobbies","いま流行っている"],["shinnen-hobbies",NY+"年に始めたい"]]
       .map(x=>`<a href="${SITE}/${x[0]}.html">${x[1]}</a>`).join("")
     + `</div></div>`;
   s += `\n<a class="cta-top" href="${SITE}/?p=305">▶ あなたに眠る趣味を診断してもらう<small>どれが自分に合うか、神様に見抜いてもらえます(無料・3分)</small></a>` + GACHA_CTA;
@@ -1265,7 +1270,7 @@ function listPage(cfg, items) {
     url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
   if (cfg.teinengo) s += `\n<a class="cta-top" href="${SITE}/teinengo.html?p=${cfg.p || 440}">▶ 定年後の趣味・生きがい診断<small>13問・約3分・無料。あなたに合う趣味3つと、定年前からの始め方</small></a>`;
-  else s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
+  else s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA + NY_CTA;
   s += `\n<p style="text-align:center;margin:6px 0 0;font-size:13.5px"><a href="${SITE}/asobireki.html?p=433" style="color:#ffd9a8;font-weight:700">⏱ 1分で遊ぶなら：ハマった遊びで「年齢」と「合う趣味」を当てる診断 →</a></p>`;
   s += `\n<div class="card">`;
   s += `\n<h1>${esc(cfg.h1)}</h1>`;
@@ -1461,6 +1466,15 @@ function recItem(S, o, p, skipCore) {
     + `</div></div></a>`;
 }
 
+function recTotal(si) {   // recPage と同じ数え方（8未満ならページは作られない）
+  const used = new Set([si]); let n = 0;
+  Object.entries(HOBBIES[si][3]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=3).slice(0,4).forEach(([c]) => {
+    const items = recFor(si, c, 5).filter(o => !used.has(o.j));
+    items.forEach(o => used.add(o.j));
+    if (items.length >= 3) n += items.length;
+  });
+  return n + recSurprise(si, used, 3).length;
+}
 function recPage(si) {
   const S = HOBBIES[si];
   const name = S[0];
@@ -1545,12 +1559,12 @@ function recPage(si) {
    REC_MIN_POP を下げれば対象は増えるが、検索されない名前のページが増える。 */
 const REC_MIN_POP = 3;
 const REC_TARGETS = HOBBIES.map((h, i) => i).filter(i => (HOBBIES[i][10]|0) >= REC_MIN_POP);
-const REC_SET = new Set(REC_TARGETS);
+const REC_SET = new Set(REC_TARGETS.filter(si => recTotal(si) >= 8));   // 数がそろわずページを作らない趣味には、案内も出さない
 /* 相互リンク用：同じジャンルの他のページを最大8件 */
 function REC_NEIGHBORS(si) {
   const g = HOBBIES[si][1];
-  const same = REC_TARGETS.filter(i => i !== si && HOBBIES[i][1] === g).slice(0, 6);
-  const other = REC_TARGETS.filter(i => i !== si && HOBBIES[i][1] !== g).slice(0, 8 - same.length);
+  const same = REC_TARGETS.filter(i => i !== si && REC_SET.has(i) && HOBBIES[i][1] === g).slice(0, 6);
+  const other = REC_TARGETS.filter(i => i !== si && REC_SET.has(i) && HOBBIES[i][1] !== g).slice(0, 8 - same.length);
   return same.concat(other);
 }
 
@@ -1725,19 +1739,22 @@ const SEASONS = [
     ] }
 ];
 // いま流行っている趣味（年1回見直す。出典は各ブロックの説明に記載）
-const TREND = { slug:'trend-hobbies', name:'流行', months:'2026年',
+const TREND = { slug:'trend-hobbies', name:'流行', months:'2026〜2027年',
   p:[374,375,376,377],
-  title:'いま流行っている趣味{N}選【2026年版】', h1:'いま流行っている趣味{N}選【2026年版】｜日本と世界で伸びている「やること」',
-  lead:'2026年に日本と世界で伸びた趣味を、調査レポートと検索データから集めました。流行の理由と、どう深くなっていくかもあわせて紹介します。',
-  meta:'2026年に流行っている趣味を、日経トレンディのヒット商品、Pinterestの趣味トレンドレポート、Eventbriteの調査などから集めました。シール交換、平成プリ、かぎ針編み、刺繍、麻雀、ランニングクラブなど。',
+  title:'いま流行っている趣味{N}選【2026-2027年版】', h1:'いま流行っている趣味{N}選【2026-2027年版】｜日本と世界で伸びている「やること」',
+  lead:'2026年に日本と世界で伸びた趣味と、2027年に伸びると予測されている趣味を、調査レポートと検索データから集めました。流行の理由と、どう深くなっていくかもあわせて紹介します。',
+  meta:'いま流行っている趣味と2027年の予測を、日経トレンディのヒット商品、Pinterestのトレンドレポート、Eventbriteの調査などから集めました。シール交換、平成プリ、かぎ針編み、刺繍、麻雀、ランニングクラブなど。',
   intro:'2026年の趣味の流行には、はっきりした共通点があります。<b>画面から離れて、手を動かすこと</b>と、<b>人と同じ場所で過ごすこと</b>です。<br><br>日本ではシール交換やガチャ、平成のプリが「大人の遊び」として戻ってきました。海外では編み物や刺繍のような、いわゆる「おばあちゃんの趣味」が若い世代で伸びています(Pinterestの2026年趣味トレンドでは、刺し子の検索が前年比で約16倍)。<br><br>流行は入口にすぎません。ここでは、それぞれの趣味が<b>続けるとどう深くなっていくか</b>まで載せています。',
-  related:[['spring-hobbies','春の趣味'],['summer-hobbies','夏の趣味'],['autumn-hobbies','秋の趣味'],['winter-hobbies','冬の趣味'],['sagasu.html?p=387','条件をならべて探す']],
+  related:[['shinnen-hobbies',NY+'年に始めたい趣味'],['spring-hobbies','春の趣味'],['summer-hobbies','夏の趣味'],['autumn-hobbies','秋の趣味'],['winter-hobbies','冬の趣味'],['sagasu.html?p=387','条件をならべて探す']],
   faq:total => [
+    ['2027年に流行りそうな趣味は?', 'Pinterestの2027年予測では、友人と家に集まって手芸やパズル、ボードゲームをする夜、レコードやカセットなど形のあるものを集めること、鍛冶やチーズづくりを習いに行く旅などが挙がっています。予測なので、必ず流行るとは限りません。'],
     ['2026年に流行っている趣味は?', `日本ではシール交換、ガチャ、平成プリ、バッグチャームづくり、ピックルボールなど。海外ではかぎ針編みや刺繍などの手芸、麻雀、ランニングクラブが伸びています。このページでは${total}種を紹介しています。`],
     ['流行の趣味を始めても、すぐ飽きませんか?', '流行は始めるきっかけとしては優秀です。飽きるかどうかは、趣味そのものより「どこまで深まったか」で決まることが多いです。各趣味に、続けるとどう深まるかを3段階で載せています。'],
     ['自分に合う趣味が分かりません', `質問に答えるだけの趣味診断があります。全${HOBBIES.length}種の中から、あなたに眠っている趣味を見抜きます。無料・登録不要・3分ほどです。`]
   ],
   blocks:[
+    { h:'2027年に伸びると予測されていること', t:'Pinterestが2026年12月に発表した2027年のトレンド予測では、友人と家に集まって手を動かす夜（ジャーナリングの会の保存数が前年比+250%、パズルの夜が+170%）、レコードなど「手に取れるもの」（レコードプレーヤーへのクリックが+165%）、技を習いに行く旅、行き先を決めない寄り道が挙がっています。伸び率は人数ではなく、Pinterest上の動きです。',
+      items:['ジャーナリング手帳','ジグソーパズル','ボードゲーム会','レコード収集','カセットテープ収集','レトロゲーム収集','チーズづくり','道の駅スタンプラリー'] },
     { h:'日本でいま流行っていること', t:'日経トレンディの2026年ヒット商品や、Z世代のトレンド調査で上位に入ったものです。平成の遊びが大人の趣味として戻ってきています。',
       items:['シール交換','ガチャガチャ巡り','スクイーズ集め','プリ(プリクラ)を撮る','シル活(シルバニアファミリー)','バッグチャームづくり','ピックルボール','長距離ウォーク(山手線一周など)','オールドコンデジ','Vlogを撮る'] },
     { h:'世界で伸びている「手を動かす」趣味', t:'Pinterestの2026年趣味トレンドレポートでは、刺繍・刺し子・陶芸などの検索が大きく伸びました。海外では「おばあちゃんの趣味」と呼ばれ、若い世代に広がっています。',
@@ -1746,6 +1763,35 @@ const TREND = { slug:'trend-hobbies', name:'流行', months:'2026年',
       items:['ランニングクラブ','麻雀','パデル','ラフティング','野鳥観察','森林浴'] },
     { h:'家で深める、ととのえる', t:'家の中で、手作りや記録の時間を楽しむ趣味も伸びています。',
       items:['おうちカフェ(ホームバリスタ)','キッチンハーブ栽培','コンブチャづくり','押し花づくり','タロットカード','西洋占星術を学ぶ','読書記録ノート','スケールモデル(車・飛行機)'] }
+  ] };
+
+// 年始の「今年こそ新しい趣味を」向け。年の数字は NY で自動
+const NEWYEAR = { slug:'shinnen-hobbies', name:'新年', months:'1月', p:[492,493,494,495],
+  title:`${NY}年に始めたい趣味{N}選`, h1:`${NY}年に始めたい趣味{N}選｜「今年こそ」を続けるための選び方`,
+  lead:'「今年こそ趣味を見つけたい」という人へ。1月に始めやすく、1年後に何かが残る趣味を、続け方のコツと一緒に紹介します。',
+  meta:`${NY}年こそ新しい趣味を始めたい人へ。お金をかけずに今日できるもの、冬に家で深めるもの、1年後に形に残るもの、人と会えるものに分けて紹介。国家資格キャリアコンサルタントが、三日坊主にしない始め方も解説します。`,
+  intro:'新年に趣味を始めたい人の<b>47%は「始めたい趣味が分からず、いま探している」</b>状態だった、という調査があります。趣味を始めたいと思ってから<b>1年以上たっている人も約67%</b>いました（<a href="https://prtimes.jp/main/html/rd/p/000000073.000004355.html" target="_blank" rel="noopener">Funmee!!編集部、2017年、20〜50代の約400人</a>）。<br><br>つまり、見つからないのはあなただけではありません。足りないのはやる気より、<b>選択肢と、小さな始め方</b>です。',
+  extra:`<h2>三日坊主にしない、3つの決め方</h2><ol style="padding-left:1.3em;font-size:14.5px;line-height:1.9">
+<li><b>「いつ・どこで」を先に決める。</b>「ギターを頑張る」より「日曜の夜、寝る前に10分」のほうが、体が先に動きます。</li>
+<li><b>最初の1か月は、道具を増やさない。</b>いちばん安い1つで試して、続いたらごほうびに買い足します。</li>
+<li><b>合わなければ、替えていい。</b>やめるのは失敗ではなく、好みが1つ分かったということ。2月に別の趣味へ移っても「今年始めた」ことに変わりはありません。</li></ol>`,
+  related:[['winter-hobbies','冬の趣味'],['trend-hobbies','いま流行っている趣味'],['beginner-hobbies','初心者向けの趣味'],['shumi-ga-nai','趣味がない人へ'],['cheap-list','お金をかけない趣味'],['sagasu.html?p=387','条件をならべて探す']],
+  faq:total => [
+    ['新年に始めるのにおすすめの趣味は?', `今日から0円でできるもの（朝ウォーキング、俳句など）、冬に家で深めるもの（かぎ針編み、ジグソーパズルなど）、1年後に形に残るもの（読書記録ノート、味噌づくりなど）、人と会えるもの（ランニングクラブ、ボードゲーム会など）に分けて、${total}種を紹介しています。`],
+    ['いつも三日坊主で終わります', '目標より先に「いつ・どこでやるか」を決めること、最初の1か月は道具を増やさないこと、合わなければ替えていいと決めておくこと。この3つで、続くかどうかはかなり変わります。'],
+    ['自分に合う趣味が分かりません', `質問に答えるだけの趣味診断があります。全${HOBBIES.length}種の中から、あなたに眠っている趣味を1つ見抜きます。無料・登録不要・3分ほどです。`]
+  ],
+  blocks:[
+    { h:'今日から、ほぼ0円で始められる', t:'買い物も予約も要りません。休みのうちに1回やってみるのがいちばん早い始め方です。',
+      items:['朝ウォーキング','俳句','空を見上げる習慣','ストレッチ・柔軟','ご近所の店を開拓する','マイクロ習慣づくり','何もしない散歩','スロー読書'] },
+    { h:'冬のあいだに、家でじっくり深める', t:'寒くて外に出にくい1〜2月は、手を動かす趣味がいちばん進みます。春には1つ形になっています。',
+      items:['かぎ針編み','ジグソーパズル','大人のピアノ','フランス刺繍','天然酵母パン','デジタルイラスト','書道','おうちカフェ(ホームバリスタ)'] },
+    { h:'1年後に、形になって残る', t:'少しずつ積み重なるものは、年末に見返したときの満足がまるで違います。',
+      items:['読書記録ノート','ジャーナリング手帳','味噌づくり','御朱印集め','ベランダ菜園','水彩スケッチ','観葉植物ライフ','フィルムカメラ'] },
+    { h:'人と会う回数が増える', t:'集まる日が決まっている趣味は、意志の力がなくても続きます。',
+      items:['ランニングクラブ','ボードゲーム会','麻雀','合唱','バドミントン','フットサル'] },
+    { h:'体から変えていく', t:'教室やジムの体験は、予約した日が締め切りになります。迷ったら、体験を1つだけ予約してしまうのも手です。',
+      items:['ヨガ','ピラティス','大人の水泳','低山ハイキング','ボルダリング','ストリートダンス'] }
   ] };
 
 function seasonPage(cfg) {
@@ -1776,10 +1822,10 @@ function seasonPage(cfg) {
 
   let s = head(`${cfg.title}｜シュミネーター`, cfg.meta || `${cfg.lead} 全${HOBBIES.length}種の趣味データベースから、${cfg.name}(${cfg.months})に向いているものを選びました。`, url, artld + faqld);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
-  s += `\n<a class="cta-top" href="${SITE}/?p=${P[0]}">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
+  s += `\n<a class="cta-top" href="${SITE}/?p=${P[0]}">▶ 自分に合う趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA + (cfg.slug === 'shinnen-hobbies' ? '' : NY_CTA);
   s += `\n<div class="card"><h1>${esc(cfg.h1)}</h1><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(cfg.lead)}</p>`;
-  s += `\n<p style="font-size:14.5px">${cfg.intro}</p>`;
+  s += `\n<p style="font-size:14.5px">${cfg.intro}</p>` + (cfg.extra || '');
   blocks.forEach(b => {
     s += `\n<div class="rsec"><h2>${esc(b.h)}</h2><p class="rlead">${esc(b.t)}</p><div class="llist">`;
     b.items.forEach(o => {
@@ -1799,7 +1845,7 @@ function seasonPage(cfg) {
     + cfg.related.map(x => `<a href="${SITE}/${x[0].includes('.') ? x[0] : x[0] + '.html'}">${esc(x[1])}</a>`).join('') + `</div>`;
   else s += `\n<h2>ほかの季節から探す</h2><div class="rmore">`
     + SEASONS.filter(x => x.slug !== cfg.slug).map(x => `<a href="${SITE}/${x.slug}.html">${esc(x.name)}の趣味</a>`).join('')
-    + `<a href="${SITE}/trend-hobbies.html">いま流行っている趣味</a></div>`;
+    + `<a href="${SITE}/trend-hobbies.html">いま流行っている趣味</a><a href="${SITE}/shinnen-hobbies.html">${NY}年に始めたい趣味</a></div>`;
   s += `\n<h2>よくある質問</h2>\n<dl class="faq2">`;
   faq.forEach(q => { s += `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`; });
   s += `</dl>\n</div>`;
@@ -2205,6 +2251,17 @@ function enTools(id) {
 const enQuizCta = p => `<a class="qcta" href="${EN_SITE}/game.html?p=${p}" data-goatcounter-click="en-quiz-cta-${p}"><b>Not sure which hobby is yours?</b><span>Take the Hobby Quiz: yes/no questions, about 3 minutes, free →</span></a>` + `<a class="gcta" href="${EN_SITE}/gacha.html?p=${p}g" data-goatcounter-click="en-gacha-cta-${p}"><img src="${SITE}/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 Spin the Hobby Gacha</b><small>Make a coin, spin the machine, and a capsule pops out with a hobby</small></span></a>`;
 // 英語のまとめページ（日本語版の一覧と同じ選び方。日本でしかできないものは外す）
 const EN_ROUNDUPS = [
+  {slug:'new-year-hobbies', ja:'shinnen-hobbies', short:`New hobbies to start in ${NY}`, title:`New Hobbies to Start in ${NY}: Easy Ideas and How to Stick With One`, h1:`new hobbies to start in ${NY}`,
+   lead:`New year, new hobby. January is National Hobby Month in the US, and it's a good time to try one small thing.`,
+   intro:`Most lists tell you what to do. The harder part is finding <b>a hobby that fits you</b>, and starting small enough to keep going.`,
+   extra:`<h2>Three rules that make a new hobby stick</h2><ol style="padding-left:1.3em;font-size:14.5px;line-height:1.8"><li><b>Pick a time and place, not a goal.</b> "Sunday night, ten minutes" beats "get good at guitar".</li><li><b>Buy one thing in the first month.</b> Add gear later, as a reward for still being there.</li><li><b>Switching is allowed.</b> Dropping a hobby in February is not failing. You learned something about your taste.</li></ol>`,
+   groups:[
+    ['Start today for almost nothing', 'No shopping, no booking. Do it once before the holiday ends.', [199, 6, 1022, 200, 1010, 1025]],
+    ['Winter projects for home', 'Cold months are when hands-on hobbies move fastest.', [52, 225, 1047, 102, 65, 631, 45, 1056]],
+    ['Something to show for it next December', 'Small sessions that pile up into something you can look back on.', [1060, 271, 1057, 100, 444, 59, 1020]],
+    ['Hobbies that put people in your week', `When a group expects you, you don't need willpower. In its 2027 forecast, Pinterest also sees craft, puzzle and board game nights at home growing.`, [57, 1054, 1046, 248, 192, 58]],
+    ['Learn a craft from Japan', 'Hobbinator is made in Japan, so here are a few you may not see on other lists.', [47, 51, 56, 221, 546]]
+   ]},
   {slug:'hobbies-to-do-at-home', src:'indoor-list', short:'Hobbies to do at home', title:'Hobbies to do at home: ideas that need no going out', h1:'Hobbies to do at home',
    lead:'Rain, cold or just not in the mood to go out: these hobbies happen entirely inside your home.',
    intro:'Home hobbies are the easiest to keep up. No travel, no weather, no schedule to match. You can start the moment you feel like it, and a few minutes a day adds up quickly.'},
@@ -2770,23 +2827,25 @@ function pressPage(en) {
 
 function enRoundupPage(cfg) {
   const all = [...LIST_PAGES, ...COND_PAGES, ...SITU_PAGES];
-  const src = all.find(c => c.slug === cfg.src);
+  const src = cfg.groups ? null : all.find(c => c.slug === cfg.src);
   let items = !src ? [] : src.genre ? HOBBIES.filter(h => h[1] === src.genre).sort((a, b) => (b[10] !== undefined ? b[10] : 2) - (a[10] !== undefined ? a[10] : 2))
     : src.teinengo ? pickTeinengo(src) : HOBBIES.filter(src.filter).sort(src.sort);
-  const ids = items.map(h => HOBBIES.indexOf(h) + 1).filter(id => EN[id] && !jpPlace(id)).slice(0, 40);
+  const ids = cfg.groups ? cfg.groups.flatMap(g => g[2]).filter(id => EN[id]) : items.map(h => HOBBIES.indexOf(h) + 1).filter(id => EN[id] && !jpPlace(id)).slice(0, 40);
   const url = `${EN_SITE}/${cfg.slug}.html`, n = ids.length;
   const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":cfg.title,"numberOfItems":n,"itemListElement":ids.map((id, k) => ({"@type":"ListItem","position":k + 1,"url":`${EN_SITE}/hobby/${id}.html`,"name":EN[id].n}))})}</script>`;
-  let s = headEn(`${n} ${cfg.title}｜Hobbinator`, `${cfg.lead} ${n} ideas with what each costs, where you do it, and how to start. Not sure? Take the free Hobby Quiz.`, url, `${SITE}/${cfg.src}.html`, ld);
+  let s = headEn(`${n} ${cfg.title}｜Hobbinator`, `${cfg.lead} ${n} ideas with what each costs, where you do it, and how to start. Not sure? Take the free Hobby Quiz.`, url, `${SITE}/${cfg.ja || cfg.src}.html`, ld);
   s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › ${esc(cfg.short)}</p>`;
   s += `\n<div class="card"><h1>${n} ${esc(cfg.h1)}</h1><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(cfg.lead)}</p>\n<p style="font-size:14.5px">${cfg.intro}</p>`;
-  s += enQuizCta('er1');
+  s += enQuizCta('er1') + (cfg.extra || '');
+  const gHead = {}; if (cfg.groups) cfg.groups.forEach(g => { const f = g[2].find(id => EN[id]); if (f) gHead[f] = g; });
   s += `\n<div class="llist">`;
   ids.forEach((id, k) => {
+    if (gHead[id]) s += `</div><h2>${esc(gHead[id][0])}</h2><p style="font-size:14.5px;margin:0 0 8px">${esc(gHead[id][1])}</p><div class="llist">`;
     const h = HOBBIES[id - 1];
     const ev = enVids(id)[0];
     s += `<a class="litem" href="${EN_SITE}/hobby/${id}.html?p=er"><div class="lrow">` + (ev ? `<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(ev.id)}/mqdefault.jpg" alt="">` : '') + `<div class="lbody"><b>${k + 1}. ${esc(EN[id].n)}</b><span class="ldesc">${esc(EN[id].d)}</span><span class="lmeta">Cost: ${COST_EN[h[8]]} · ${OUT_EN[h[7]]} · ${CURVE_EN[h[13]]}</span></div></div></a>`;
-    if (k === 9) s += `</div>` + enQuizCta('er2') + `<div class="llist">`;
+    if (k === (cfg.groups ? 13 : 9)) s += `</div>` + enQuizCta('er2') + `<div class="llist">`;
   });
   s += `</div>`;
   s += enQuizCta('er3');
@@ -2896,8 +2955,7 @@ SEASONS.forEach(cfg => {
   fs.writeFileSync(cfg.slug + '.html', seasonPage(cfg));
   seasonUrls.push(cfg.slug + '.html');
 });
-fs.writeFileSync(TREND.slug + '.html', seasonPage(TREND));
-seasonUrls.push(TREND.slug + '.html');
+[TREND, NEWYEAR].forEach(cfg => { fs.writeFileSync(cfg.slug + '.html', seasonPage(cfg)); seasonUrls.push(cfg.slug + '.html'); });
 console.log('季節・流行ページ:', seasonUrls.length, '枚');
 
 const urls = [

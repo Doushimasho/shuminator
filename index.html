@@ -26,6 +26,9 @@
 <meta name="twitter:description" content="神様「どうしましょう」があなたに眠る趣味を見抜きます。あなたは何を言い当てられる?">
 <meta name="twitter:image" content="https://doushimasho.github.io/shuminator/ogp.png?v=3">
 <!-- アクセス解析(GoatCounter)。登録コードを変えた場合は下の shuminator を差し替え -->
+<link rel="canonical" href="https://doushimasho.github.io/shuminator/">
+<!-- canonicalを付けても、どこから来たか(?p=番号)を今までどおり数えるための設定 -->
+<script>window.goatcounter={path:function(){return location.pathname+location.search}}</script>
 <script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,6 +408,7 @@ footer{color:#6a6290}
     <div class="menu">
       <p class="mttl">ほかの遊び方・探し方</p>
       <div class="mgrid">
+        <a class="mitem" id="nyitem" href="shinnen-hobbies.html?p=497" style="display:none;grid-column:1/-1;min-height:0"><b>🎍 <i id="nyyear" style="font-style:normal"></i>年に始めたい趣味</b><small>「今年こそ」を続けるための選び方</small></a>
         <a class="mitem" href="asobireki.html?p=434"><span>⏱</span><b>1分で遊ぶ</b><small>ハマった遊びで年齢と趣味を当てる</small></a>
         <a class="mitem" href="teinengo.html?p=462"><span>🌸</span><b>定年後の趣味診断</b><small>大きな文字でやさしく</small></a>
         <a class="mitem" href="zukan.html?p=410"><span>📖</span><b>趣味図鑑</b><small>全1060種を一覧で</small></a>
@@ -415,6 +419,7 @@ footer{color:#6a6290}
     </div>
     <p class="small" style="color:var(--ink-dim)">ゲーム配信・動画でのご利用は自由です（許可・連絡は不要）<br><a href="about.html" style="color:#ffb7c5;text-decoration:underline">このゲームについて</a> ・ <a href="en/?p=e9" style="color:#ffb7c5;text-decoration:underline">🌐 English</a></p>
     <p class="counter" id="counter"></p>
+    <script>(function(){var d=new Date(),m=d.getMonth()+1;if(m!==12&&m!==1)return;var y=document.getElementById("nyyear"),e=document.getElementById("nyitem");if(!e||!y)return;y.textContent=m===12?d.getFullYear()+1:d.getFullYear();e.style.display="flex";})();</script>
   </section>
 
   <!-- 前提の確認(時間・お金) -->
