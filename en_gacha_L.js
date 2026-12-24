@@ -3,8 +3,9 @@ var L = {
   t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', again:'Spin again', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
   adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', img:'../gacha-', key:'hobby-gacha-coll-en',
   dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return !!EN_H[j]; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
-  amzUrl:function(j){ var n = EN_H[j][0].replace(/\s*\(.*?\)/g,''), look = ['観る','旅・まち','人・まち・貢献','ふしぎ','知・学び','言葉・物語','整える'].indexOf(AH[j][1]) >= 0; return 'https://www.amazon.com/s?k=' + encodeURIComponent(n + (look ? ' book' : ' starter kit')) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : ''); },
-  step:function(j){ return null; },
+  amzUrl:function(j){ return EN_P[j] ? 'https://www.amazon.com/s?k=' + encodeURIComponent(EN_P[j]) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : '') : ''; },
+  amzLabel:function(j){ return EN_P[j] + ' on Amazon'; }, stepEm:'🗾',
+  step:function(j){ var v = EN_VIA[j]; return v ? {what:v[0] + ' (Viator)', url:v[1]} : null; },
   make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'Tap the button or the machine to spin',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
     {k:'mood', q:'How do you feel right now?', a:[['😌','Relaxed'],['🤩','Excited']]},
@@ -27,6 +28,6 @@ var L = {
   tiers:['Bronze','Silver','Gold','Complete'], badgeGot:function(d,t){ return t + ' badge unlocked: ' + d + '!'; },
   ranks:[[0,'Hobby Rookie'],[10,'Hobby Seeker'],[30,'Hobby Collector'],[100,'Hobby Master'],[300,'Hobby Professor'],[600,'Hobby Sage'],[1000,'Hobby Legend']],
   imgTitle:'Hobby Gacha Collection', imgRare:'Rarest finds', imgShareText:function(n,r){ return 'I have collected ' + n + ' hobbies on the Hobby Gacha and reached ' + r + '! #HobbyGacha'; }, imgFile:'hobby-gacha.png',
-  adTitle:'', adNote:'As an Amazon Associate, Hobbinator earns from qualifying purchases.', site:'https://doushimasho.github.io/shuminator/en', hobbyPath:'/hobby/', name:function(j){ return EN_H[j][0]; }, desc:function(j){ return EN_H[j][1]; }
+  adTitle:'', adNote:'As an Amazon Associate, Hobbinator earns from qualifying purchases. It may also earn from Viator bookings.', site:'https://doushimasho.github.io/shuminator/en', hobbyPath:'/hobby/', name:function(j){ return EN_H[j][0]; }, desc:function(j){ return EN_H[j][1]; }
 };
 /*L_END*/

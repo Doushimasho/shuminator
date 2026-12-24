@@ -41,6 +41,10 @@ var PARTNER_LINKS = {
   nova: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772566',  // バリューコマース 駅前留学NOVA 無料体験
   klook: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791434&pid=892772569&vc_url=https%3A%2F%2Fwww.klook.com%2Fen-US%2F',  // バリューコマース Klook（英語版で使う予定）
   naturum: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+20MWKY+374G+5Z6WY',    // A8 ナチュラム（釣り・アウトドア用品）
+  asahi: 'https://px.a8.net/svt/ejp?a8mat=4BIND5+1X2AYA+5VRW+5YRHE',      // A8 アサヒ音楽教室（1都3県・無料体験の受講完了で成果）
+  teerex: 'https://px.a8.net/svt/ejp?a8mat=4BIND7+AS6N76+5YD8+5YRHE',     // A8 TEEREX友の会（1人予約のゴルフ優待・新規入会で成果）
+  pbresin: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CAD38Y+3OVW+6IHCY',    // A8 PBアカデミー LEDレジン講座（資料請求で成果）
+  pbacce: 'https://px.a8.net/svt/ejp?a8mat=4BIJFW+CAD38Y+3OVW+6R202',     // A8 PBアカデミー ハンドメイドアクセサリーホビー講座（資料請求で成果）
 };
 
 var PARTNERS = {
@@ -55,6 +59,10 @@ var PARTNERS = {
   rizapcook: { name: 'RIZAP COOK', what: 'マンツーマンの料理レッスンを体験する', area: '店舗', kind: 'trial' },
   naturum: { name: 'ナチュラム', what: '釣り・アウトドア用品をそろえる', area: '通販', kind: 'goods' },
   rizapgolf: { name: 'RIZAPゴルフ', what: '50分の無料体験レッスンを受けてみる', area: '全国の店舗', kind: 'trial' },
+  asahi: { name: 'アサヒ音楽教室', what: 'プロの無料体験レッスンを受けてみる（スタジオ代は別）', area: '東京・神奈川・千葉・埼玉', kind: 'trial' },
+  teerex: { name: 'TEEREX友の会', what: 'コースに出たくなったら、1人で予約できる会員サービスを見る（有料会員制）', area: '関東近郊のゴルフ場', kind: 'course' },
+  pbresin: { name: 'PBアカデミー', what: 'レジンアクセサリーの通信講座の資料を無料で取り寄せる', area: '通信', kind: 'course' },
+  pbacce: { name: 'PBアカデミー', what: 'ハンドメイドアクセサリーの通信講座の資料を無料で取り寄せる', area: '通信', kind: 'course' },
   winecourse: { name: 'アカデミー・デュ・ヴァン', what: 'ワイン講座の無料体験に参加する', area: '教室', kind: 'trial' },
   eigox: { name: 'エイゴックス', what: 'オンライン英会話の無料体験を受ける', area: 'オンライン', kind: 'course' },
   guitar: { name: 'マナビーノ ギター講座', what: 'ギターを教本とDVDで30日練習する', area: '通販（教材）', kind: 'course' },
@@ -270,7 +278,11 @@ var HOBBY_PARTNERS = {
     shear: [99, 102, 103, 245, 246, 248, 475, 958, 596, 597, 98, 595, 96, 881],
     eys: [102, 103, 245, 246, 596, 597, 881, 595],
     naturum: [5, 8, 255, 541, 542, 251],
+    asahi: [880, 882, 881, 597, 98, 594, 980],  // 2026-12-24 追加。教える楽器があり、枠に空きのある趣味だけ
     sanctuary: [193],
+    teerex: [193],
+    pbresin: [42],
+    pbacce: [1052],
     rizapcook: [65, 577, 579, 581, 736, 809, 941, 942],
     sharebatake: [11, 1021, 1057, 987],
     cotta: [65, 86, 929, 864],
@@ -312,7 +324,7 @@ function partnerSteps(id) {
       out.push({ key: key, name: p.name, what: p.what, area: p.area, url: link });
     }
   }
-  return out.slice(0, 3);
+  return out.slice(0, id === 193 ? 4 : 3);  // ゴルフだけは提携先が4つ
 }
 
 /* ===== はじめての一式（Amazonの具体的な商品。カートに入れると最大89日まで紹介料の対象） =====

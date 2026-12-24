@@ -2114,7 +2114,21 @@ const AMAZON_US_TAG = 'hobbinator-20';
 // 入れると、日本の趣味（茶道・書道・金継ぎなど）の英語ページに「Try it in Japan」の体験予約の枠が出る。空なら枠ごと出ない。
 const VIATOR_PID = 'P00338757';
 const VIATOR_MCID = '42383';   // Viatorのアフィリエイト共通の値（リンク作成画面で違う値が出たらそちらに合わせる）
-const viatorUrl = kw => `https://www.viator.com/searchResults/all?text=${encodeURIComponent(kw)}&pid=${VIATOR_PID}&mcid=${VIATOR_MCID}&medium=link`;   // Amazon.com アソシエイト（米国）に登録したら、トラッキングIDをここに入れる
+const viatorTag = u => u + (u.includes('?') ? '&' : '?') + `pid=${VIATOR_PID}&mcid=${VIATOR_MCID}&medium=link`;
+const viatorUrl = kw => viatorTag('https://www.viator.com/searchResults/all?text=' + encodeURIComponent(kw));
+// 日本の趣味 → 体験の探し先。q＝旅行者が使う言葉で検索（2026-12-24にViatorで体験があるのを確かめたもの）、u＝Viatorの分類ページ。載っていない趣味には出さない
+const VJ = 'https://www.viator.com/Japan-tours/', VC = {
+  craft: ['Browse craft workshops in Japan', VJ + 'Craft-Classes/d16-g26051-c33939'], paint: ['Browse painting classes in Japan', VJ + 'Painting-Classes/d16-g26051-c32009'],
+  cook: ['Browse cooking classes in Japan', VJ + 'Cooking-Classes/d16-g6-c19'], stage: ['Browse theater shows in Japan', VJ + 'Theater-Shows-and-Musicals/d16-g11-c44'],
+  sword: ['Browse samurai sword classes in Japan', VJ + 'Swordsmanship-Classes/d16-tag21553'] };
+const VIATOR_MAP = {
+  47: ['Find kintsugi workshops in Japan', 'kintsugi workshop Japan'], 275: ['Find tea ceremony experiences in Japan', 'tea ceremony Japan'], 1000: ['Find tea ceremony experiences in Japan', 'tea ceremony Japan'], 89: ['Find tea ceremony experiences in Japan', 'tea ceremony Japan'],
+  221: ['Find calligraphy classes in Japan', 'calligraphy Japan'], 1: ['Find bonsai lessons in Japan', 'bonsai Japan'], 345: ['Find Zen meditation in Japan', 'zen meditation Japan'], 355: ['Find temple experiences in Japan', 'zen meditation Japan'], 736: ['Find Zen temple visits in Japan', 'zen temple Japan'],
+  737: ['Find taiko drumming experiences in Japan', 'taiko drumming Japan'], 68: ['Find soba making classes in Japan', 'soba making Japan'], 69: ['Find Japanese sweets classes in Japan', 'wagashi making Japan'], 944: ['Find Japanese sweets classes in Japan', 'nerikiri Japan'], 71: ['Find sake tastings in Japan', 'sake tasting Japan'],
+  56: ['Find origami workshops in Japan', 'origami Japan'], 259: ['Find mizuhiki workshops in Japan', 'mizuhiki Japan'], 152: ['Watch sumo training in Japan', 'sumo morning practice Tokyo'], 223: ['Find ink painting classes in Japan', 'sumi-e Japan'], 324: ['Find seal carving workshops in Japan', 'seal carving Japan'],
+  26: ['Find goshuin tours in Japan', 'goshuin Japan'], 286: ['Find Akihabara tours', 'Akihabara tour'], 277: ['Find kimono experiences in Japan', 'kimono experience Japan'], 39: VC.stage, 440: VC.sword, 997: VC.sword, 828: VC.paint,
+  51: VC.craft, 258: VC.craft, 726: VC.craft, 600: VC.craft, 725: VC.craft, 951: VC.craft, 724: VC.craft, 730: VC.craft, 295: VC.craft, 62: VC.cook, 73: VC.cook, 546: VC.cook };
+const viatorFor = id => { const v = VIATOR_PID && VIATOR_MAP[id]; return v ? [v[0], v[1].startsWith('http') ? viatorTag(v[1]) : viatorUrl(v[1])] : null; };
 function loadHobbiesEn() {
   try {
     const t = fs.readFileSync('hobbies_en.js', 'utf8');
@@ -2175,8 +2189,14 @@ const JP_PLACE = /\bin Japan\b|Japan's|across Japan|around Japan|Japanese (post 
 const jpPlace = id => !!(EN[id] && (EN[id].jp || (EN[id].lite && JP_PLACE.test(EN[id].n + ' ' + EN[id].d))));
 const JP_CULT = /Japan|Japanese|shrine|temple|Buddh|sake|kimono|bon danc|festival|samurai|kodan|rakugo|ninja|yokai|kagura|haiku|shogi|\bgo\b/i;
 const jpFlag = id => jpPlace(id) ? 1 : (EN[id] && (EN[id].g || JP_CULT.test(EN[id].n + ' ' + EN[id].d))) ? 2 : 0;  // 1=日本でしかできない 2=日本文化
+// 趣味ごとの具体的な商品名（en_products.tsv：番号<TAB>まず1つ|もう1つ）。Amazonの検索語とボタンの文字に使う
+const EN_PROD = {};
+try { fs.readFileSync('en_products.tsv', 'utf8').split('\n').forEach(l => { const c = l.trim().split('\t'); if (c.length === 2) EN_PROD[+c[0]] = c[1].split('|'); }); } catch (e) { console.warn('en_products.tsv がないので、英語の道具リンクは汎用の言葉になります'); }
+const enProdName = t => { t = t.replace(/^(.*) beginner$/, 'beginner $1').replace(/\b(japan|japanese|korean|english|chinese|indian|taiwanese|vietnamese|thai|tokyo|andean|irish|tibetan|christmas|greek|formula|lego|minecraft|pokemon|buddhist|buddhism|broadway|nikoli|raspberry pi|criterion|godzilla|ghibli|gundam|tamiya|honda|warhammer|dungeons|scottish|french|latin|riichi mahjong)\b/g, m => m.charAt(0).toUpperCase() + m.slice(1)).replace(/\b(vr|diy|uv|led|dj|usb|rpg|mma|nas|pc|cd|dvd|bmx|3d|ai|bbq|rc|fpv|ctf|html css|asmr|mmo|rtl sdr|sdr|bjj|am fm|gps|f1)\b/g, m => m.toUpperCase()); return t.charAt(0).toUpperCase() + t.slice(1); };
+const enProdNote = (t, k) => /\b(book|books|guide|cookbook|handbook|workbook|songbook|atlas|novels?|classics|bestsellers|manual)\b/.test(t) ? 'Read up before you start' : k === 0 ? 'A good first thing to get' : 'Nice to have';
 function enTools(id) {
-  const e = EN[id]; if (e.t) return e.t;
+  const e = EN[id]; if (e.t) return e.t.map(x => [enProdName(x[0]), x[1]]);
+  if (EN_PROD[id]) return EN_PROD[id].map((t, k) => [enProdName(t), enProdNote(t, k)]);
   const base = e.n.replace(/\s*\(.*?\)/g, '');
   const look = ['観る', '旅・まち', '人・まち・貢献', 'ふしぎ', '知・学び', '言葉・物語', '整える'].includes(HOBBIES[id - 1][1]);
   return look ? [[`${base} book`, 'A good first book to go deeper'], [`${base} beginner guide`, 'Guides and handy gear for getting started']]
@@ -2294,12 +2314,10 @@ function enHobbyPage(id) {
   s += `\n<h2 id="start">What you need to start</h2>\n<div class="tools">`
     + enTools(id).map(t => `<a class="tool" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`).join('')
     + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
-  if (VIATOR_PID && e.g) {
-    const kw = e.n.replace(/\s*\(.*?\)/g, '') + ' Japan';
-    s += `\n<h2>Try it in Japan</h2><p style="font-size:14.5px">Visiting Japan? Book a hands-on class or tour with a local guide. Many are in English.</p>`
-      + `<a class="tool" href="${viatorUrl(kw)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator" data-goatcounter-title="${esc(e.n)}"><b>Find ${esc(e.n.replace(/\s*\(.*?\)/g, ''))} experiences in Japan</b><span>Classes, workshops and tours on Viator</span></a>`
-      + `<p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
-  }
+  const via = viatorFor(id);
+  if (via) s += `\n<h2>Try it in Japan</h2><p style="font-size:14.5px">Planning a trip? Try it once with a local teacher or guide.</p>`
+    + `<div class="tools"><a class="tool" href="${esc(via[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator" data-goatcounter-title="${esc(e.n)}"><b>${esc(via[0])}</b><span>Opens Viator, a booking site for tours and classes</span></a></div>`
+    + `<p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
   s += `\n<h2>See it first</h2>` + (enVids(id).length ? `<div class="vids">` + enVids(id).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="en-video"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>` : '') + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
   // related: compatible hobbies that have English pages, then same group
   const rel = [];
@@ -2368,6 +2386,9 @@ function enJapanesePage() {
   s += `\n<p class="desc">Japanese hobbies are having a moment. On Pinterest, searches for sashiko grew about sixteenfold in 2026, and quiet, hands-on crafts are spreading among younger people worldwide.</p>`;
   s += `\n<p style="font-size:14.5px">This guide comes from a Japanese database of over a thousand hobbies. For each one we show not just what it is, but <b>what it becomes if you keep going</b>, because whether a hobby sticks usually depends on how deep it gets, not on how it starts.</p>`;
   s += enListBody(true);
+  if (VIATOR_PID) s += `\n<h2>Visiting Japan? Try one in person</h2><p style="font-size:14.5px">Classes and visits you can book ahead.</p><div class="tools">`
+    + [47, 275, 221, 1, 152, 69, 440, 737].map(id => { const v = viatorFor(id); return `<a class="tool" href="${esc(v[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator-list" data-goatcounter-title="${esc(EN[id].n)}"><b>${esc(v[0])}</b><span>Opens Viator</span></a>`; }).join('')
+    + `</div><p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
   s += `\n<h2>Frequently asked questions</h2>\n<dl class="faq2">` + faq.map(q => `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join('') + `</dl>`;
   s += enSoon();
   s += `\n</div>` + enFooter() + `\n</div></body></html>`;
@@ -2380,7 +2401,7 @@ if (EN_IDS.length) {
   EN_IDS.forEach(id => { fs.writeFileSync(path.join('en', 'hobby', id + '.html'), enHobbyPage(id)); enUrls.push(`${EN_SITE}/hobby/${id}.html`); });
   fs.writeFileSync(path.join('en', 'index.html'), enHomePage());
   // 英語の簡易診断（en/quiz.html）と、そのデータ
-  fs.writeFileSync(path.join('en', 'en_data.js'), '/* build_pages.js が自動生成：英語版の趣味名とひとこと（番号順）、3つ目=日本でしかできない */\nvar EN_H=' + JSON.stringify(HOBBIES.map((h, i) => EN[i + 1] ? [EN[i + 1].n, EN[i + 1].d, jpFlag(i + 1)] : [h[0], '', 1])) + ';\nvar EN_VID=' + JSON.stringify(Object.fromEntries(Object.keys(VIDEOS_EN).map(k => [k - 1, enVids(k).slice(0, 1).map(v => [v.id, v.t])]).filter(x => x[1].length))) + ';\n');
+  fs.writeFileSync(path.join('en', 'en_data.js'), '/* build_pages.js が自動生成：英語版の趣味名とひとこと（番号順）、3つ目=日本でしかできない */\nvar EN_H=' + JSON.stringify(HOBBIES.map((h, i) => EN[i + 1] ? [EN[i + 1].n, EN[i + 1].d, jpFlag(i + 1)] : [h[0], '', 1])) + ';\nvar EN_P=' + JSON.stringify(HOBBIES.map((h, i) => EN[i + 1] ? enTools(i + 1)[0][0] : '')) + ';\nvar EN_VIA=' + JSON.stringify(Object.fromEntries(Object.keys(VIATOR_MAP).map(k => [k - 1, viatorFor(+k)]).filter(x => x[1]))) + ';\nvar EN_VID=' + JSON.stringify(Object.fromEntries(Object.keys(VIDEOS_EN).map(k => [k - 1, enVids(k).slice(0, 1).map(v => [v.id, v.t])]).filter(x => x[1].length))) + ';\n');
   try {
     const q = fs.readFileSync('en_quiz.html', 'utf8').replace(/<!--TPL-->[\s\S]*?<!--\/TPL-->\n?/, '').split('__EN_SITE__').join(EN_SITE).split('__SITE__').join(SITE)
       .replace('__TL__', JSON.stringify(EN_TL)).replace('__MORE__', JSON.stringify(EN_ROUNDUPS.slice(0, 8).map(r => [r.slug + '.html', r.short])));
@@ -2439,7 +2460,7 @@ if (EN_IDS.length) {
     fs.writeFileSync(path.join('en', 'game_data.js'), '/* build_pages.js が自動生成：英語の本格診断のデータ（趣味・質問・動画） */\n'
       + 'const HOBBIES=' + JSON.stringify(HB) + ';\n'
       + Object.keys(out).map(k => 'const ' + k + '=' + JSON.stringify(out[k]) + ';').join('\n') + '\n'
-      + 'const NIN_EN=' + JSON.stringify(NIN_EN) + ';\nconst CORE_EN=' + JSON.stringify(CORE_EN) + ';\nconst BAKED_VIDEOS=' + JSON.stringify(BV) + ';\n');
+      + 'const EN_VIA=' + JSON.stringify(Object.fromEntries(Object.keys(VIATOR_MAP).map(k => [k, viatorFor(+k)]).filter(x => x[1]))) + ';\n' + 'const NIN_EN=' + JSON.stringify(NIN_EN) + ';\nconst CORE_EN=' + JSON.stringify(CORE_EN) + ';\nconst BAKED_VIDEOS=' + JSON.stringify(BV) + ';\n');
     const gt = fs.readFileSync('en_game.html', 'utf8').replace('__EN_AMZ_TAG__', AMAZON_US_TAG);
     fs.writeFileSync(path.join('en', 'game.html'), gt); enUrls.push(`${EN_SITE}/game.html`);
     if (miss) console.warn('英語の本格診断：英訳のない質問', miss, '問（日本語のまま出ます）');

@@ -509,8 +509,8 @@ function showResult(){
     + '<div class="hc-name" style="font-size:'+(function(n){ var w = n.length; return w > 30 ? 21 : w > 22 ? 24 : w > 14 ? 28 : 34; })(L.name(j))+'px">'+esc(L.name(j))+'</div><div class="hc-genre">'+em+' '+esc(L.dai(h[1]))+'</div>'
     + '<p class="hdesc2">'+esc(L.desc(j))+'</p>'
     + art + '</div></div>'
-    + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(st.what)+'</a>' : '')
-    + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+L.amz+'</a>' : '')
+    + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">'+(L.stepEm||'🏫')+' '+esc(st.what)+'</a>' : '')
+    + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+(L.amzLabel?esc(L.amzLabel(j)):L.amz)+'</a>' : '')
     + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470#start" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
     + '<p class="deepnote">'+L.deepNote+'</p><a class="act a-deep" href="'+L.deepUrl+'" data-goatcounter-click="gacha-deep">🔮 '+L.deep+'</a>'
     + '<a class="act a-x" id="xshare" href="#" data-goatcounter-click="gacha-share">𝕏 '+L.share+'</a>'
@@ -586,7 +586,7 @@ function adBreak(done){
   if(typeof window.adBreak === 'function' && window.__h5ads){ window.adBreak({ type: 'next', name: 'gacha-break', afterAd: done, adBreakDone: function(){ done(); } }); return; }
   var ids = Object.keys(typeof STARTER_KITS !== 'undefined' ? STARTER_KITS : {}).map(Number).filter(function(i){ return i <= AH.length; });
   var id = ids[Math.floor(Math.random()*ids.length)], k = id && kitInfo(id);
-  $('adbody').innerHTML = k ? '<h2 style="margin:6px 0;color:#6b3fb0;font-size:19px">'+L.adTitle+'</h2><div style="font-size:44px">'+(DAI_EM[AH[id-1][1]]||'🎁')+'</div><b style="font-size:18px">'+esc(k.t)+'</b><p style="font-size:14px;margin:6px 0">'+esc(k.why)+'</p><a class="act a-amz" href="'+esc(k.view)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-adclick">🛒 '+L.amz+'</a><p class="small">'+L.adNote+'</p>' : '';
+  $('adbody').innerHTML = k ? '<h2 style="margin:6px 0;color:#6b3fb0;font-size:19px">'+L.adTitle+'</h2><div style="font-size:44px">'+(DAI_EM[AH[id-1][1]]||'🎁')+'</div><b style="font-size:18px">'+esc(k.t)+'</b><p style="font-size:14px;margin:6px 0">'+esc(k.why)+'</p><a class="act a-amz" href="'+esc(k.view)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-adclick">🛒 '+(L.amzLabel?esc(L.amzLabel(j)):L.amz)+'</a><p class="small">'+L.adNote+'</p>' : '';
   if(!k){ done(); return; }
   var sec = 5; $('adskip').disabled = true; $('adskip').innerHTML = L.adWait(5);
   $('p-ad').classList.add('on'); track('gacha-adbreak');
