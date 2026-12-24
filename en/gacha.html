@@ -229,8 +229,9 @@ var L = {
   t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', again:'Spin again', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
   adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', img:'../gacha-', key:'hobby-gacha-coll-en',
   dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return !!EN_H[j]; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
-  amzUrl:function(j){ var n = EN_H[j][0].replace(/\s*\(.*?\)/g,''), look = ['観る','旅・まち','人・まち・貢献','ふしぎ','知・学び','言葉・物語','整える'].indexOf(AH[j][1]) >= 0; return 'https://www.amazon.com/s?k=' + encodeURIComponent(n + (look ? ' book' : ' starter kit')) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : ''); },
-  step:function(j){ return null; },
+  amzUrl:function(j){ return EN_P[j] ? 'https://www.amazon.com/s?k=' + encodeURIComponent(EN_P[j]) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : '') : ''; },
+  amzLabel:function(j){ return EN_P[j] + ' on Amazon'; }, stepEm:'🗾',
+  step:function(j){ var v = EN_VIA[j]; return v ? {what:v[0] + ' (Viator)', url:v[1]} : null; },
   make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'Tap the button or the machine to spin',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
     {k:'mood', q:'How do you feel right now?', a:[['😌','Relaxed'],['🤩','Excited']]},
@@ -253,7 +254,7 @@ var L = {
   tiers:['Bronze','Silver','Gold','Complete'], badgeGot:function(d,t){ return t + ' badge unlocked: ' + d + '!'; },
   ranks:[[0,'Hobby Rookie'],[10,'Hobby Seeker'],[30,'Hobby Collector'],[100,'Hobby Master'],[300,'Hobby Professor'],[600,'Hobby Sage'],[1000,'Hobby Legend']],
   imgTitle:'Hobby Gacha Collection', imgRare:'Rarest finds', imgShareText:function(n,r){ return 'I have collected ' + n + ' hobbies on the Hobby Gacha and reached ' + r + '! #HobbyGacha'; }, imgFile:'hobby-gacha.png',
-  adTitle:'', adNote:'As an Amazon Associate, Hobbinator earns from qualifying purchases.', site:'https://doushimasho.github.io/shuminator/en', hobbyPath:'/hobby/', name:function(j){ return EN_H[j][0]; }, desc:function(j){ return EN_H[j][1]; }
+  adTitle:'', adNote:'As an Amazon Associate, Hobbinator earns from qualifying purchases. It may also earn from Viator bookings.', site:'https://doushimasho.github.io/shuminator/en', hobbyPath:'/hobby/', name:function(j){ return EN_H[j][0]; }, desc:function(j){ return EN_H[j][1]; }
 };
 /*L_END*/
 var DAI_EM = {'自然':'🌿','体を動かす':'🏃','暮らし':'🏡','旅・まち':'🗺️','アート・美':'🎨','食':'🍳','言葉・物語':'📖','観る':'🎭','ものづくり':'🧶','盤上・卓上':'♟️','音楽':'🎵','テック':'💻','ゲーム':'🎮','知・学び':'📚','整える':'🍵','乗り物':'🚃','装う':'👘','舞台・演芸':'🎤','人・まち・貢献':'🤝','ふしぎ':'🔮'};
@@ -511,8 +512,8 @@ function showResult(){
     + '<div class="hc-name" style="font-size:'+(function(n){ var w = n.length; return w > 30 ? 21 : w > 22 ? 24 : w > 14 ? 28 : 34; })(L.name(j))+'px">'+esc(L.name(j))+'</div><div class="hc-genre">'+em+' '+esc(L.dai(h[1]))+'</div>'
     + '<p class="hdesc2">'+esc(L.desc(j))+'</p>'
     + art + '</div></div>'
-    + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">🏫 '+esc(st.what)+'</a>' : '')
-    + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+L.amz+'</a>' : '')
+    + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">'+(L.stepEm||'🏫')+' '+esc(st.what)+'</a>' : '')
+    + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+(L.amzLabel?esc(L.amzLabel(j)):L.amz)+'</a>' : '')
     + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470#start" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
     + '<p class="deepnote">'+L.deepNote+'</p><a class="act a-deep" href="'+L.deepUrl+'" data-goatcounter-click="gacha-deep">🔮 '+L.deep+'</a>'
     + '<a class="act a-x" id="xshare" href="#" data-goatcounter-click="gacha-share">𝕏 '+L.share+'</a>'
@@ -588,7 +589,7 @@ function adBreak(done){
   if(typeof window.adBreak === 'function' && window.__h5ads){ window.adBreak({ type: 'next', name: 'gacha-break', afterAd: done, adBreakDone: function(){ done(); } }); return; }
   var ids = Object.keys(typeof STARTER_KITS !== 'undefined' ? STARTER_KITS : {}).map(Number).filter(function(i){ return i <= AH.length; });
   var id = ids[Math.floor(Math.random()*ids.length)], k = id && kitInfo(id);
-  $('adbody').innerHTML = k ? '<h2 style="margin:6px 0;color:#6b3fb0;font-size:19px">'+L.adTitle+'</h2><div style="font-size:44px">'+(DAI_EM[AH[id-1][1]]||'🎁')+'</div><b style="font-size:18px">'+esc(k.t)+'</b><p style="font-size:14px;margin:6px 0">'+esc(k.why)+'</p><a class="act a-amz" href="'+esc(k.view)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-adclick">🛒 '+L.amz+'</a><p class="small">'+L.adNote+'</p>' : '';
+  $('adbody').innerHTML = k ? '<h2 style="margin:6px 0;color:#6b3fb0;font-size:19px">'+L.adTitle+'</h2><div style="font-size:44px">'+(DAI_EM[AH[id-1][1]]||'🎁')+'</div><b style="font-size:18px">'+esc(k.t)+'</b><p style="font-size:14px;margin:6px 0">'+esc(k.why)+'</p><a class="act a-amz" href="'+esc(k.view)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-adclick">🛒 '+(L.amzLabel?esc(L.amzLabel(j)):L.amz)+'</a><p class="small">'+L.adNote+'</p>' : '';
   if(!k){ done(); return; }
   var sec = 5; $('adskip').disabled = true; $('adskip').innerHTML = L.adWait(5);
   $('p-ad').classList.add('on'); track('gacha-adbreak');
