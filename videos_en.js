@@ -9857,24 +9857,24 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "581": {
-  "u": 1797806867,
+  "u": 1798241373,
   "v": [
    {
-    "id": "yRNL4q94SJg",
-    "t": "6 Easy 15 Min Japanese Stir-Fry Dishes that Go Great with Rice"
+    "id": "v0UECBOU-HM",
+    "t": "Japanese Food, Mapped"
    },
    {
     "id": "R6UbyO8erBI",
     "t": "The Best Japanese Dishes At Home"
    },
    {
-    "id": "v0UECBOU-HM",
-    "t": "Japanese Food, Mapped"
+    "id": "yRNL4q94SJg",
+    "t": "6 Easy 15 Min Japanese Stir-Fry Dishes that Go Great with Rice"
    }
   ]
  },
  "582": {
-  "u": 1797806871,
+  "u": 1798241376,
   "v": [
    {
     "id": "YAA9ccDJjJg",
@@ -9885,18 +9885,14 @@ const BAKED_VIDEOS_EN = {
     "t": "5 Easy Dinners You Can Make in 30 Minutes or Less (Garlic Butter Chicken Bites & More) | Allrecipes"
    },
    {
-    "id": "Kv9b2eRVYb0",
-    "t": "6 Ways to Make Healthy and Nutritious Japanese Dinner a.k.a. BANGOHAN"
+    "id": "yrcKTj-5Nuo",
+    "t": "30 Freezer Meals for $150 | EASY FAMILY MEAL PREP IDEAS! | Julia Pacheco"
    }
   ]
  },
  "583": {
-  "u": 1797806876,
+  "u": 1798241380,
   "v": [
-   {
-    "id": "8cWdvr9HjnQ",
-    "t": "Everything You Need To Know About Infants In The Sims 4 Base Game | Complete Guide"
-   },
    {
     "id": "9FbemQnnY9Y",
     "t": "The Rise, Fall, And Rise Again Of Raising Sims"
@@ -9904,11 +9900,15 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "ejSkRd5aMp8",
     "t": "How hard can it be to raise 15 children in the sims 4? // Sims 4 family challenge"
+   },
+   {
+    "id": "URZkmD5x-24",
+    "t": "5 Ways To Raise Every Character Value | The Sims 4 Parenthood Guide"
    }
   ]
  },
  "584": {
-  "u": 1797806880,
+  "u": 1798241384,
   "v": [
    {
     "id": "mkHs5BqnFy4",
@@ -9925,8 +9925,12 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "585": {
-  "u": 1797806885,
+  "u": 1798241388,
   "v": [
+   {
+    "id": "gBeI4md2ixE",
+    "t": "BEST BTD6 Beginner Guide! From Noob To PRO"
+   },
    {
     "id": "_517uen501Q",
     "t": "ULTIMATE Beginners Guide | Brand New To The Tower Idle Tower Defense"
@@ -9934,15 +9938,11 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "rhrlH4X8XbA",
     "t": "Ultimate Beginner Build Guide In The Tower Idle Tower Defense"
-   },
-   {
-    "id": "2NHqc28YZtM",
-    "t": "BEST Tips & Tricks in Reverse Tower Defense! (Roblox)"
    }
   ]
  },
  "586": {
-  "u": 1797806890,
+  "u": 1798241392,
   "v": [
    {
     "id": "mLcPznUc4pw",
@@ -9953,98 +9953,98 @@ const BAKED_VIDEOS_EN = {
     "t": "How to Move // Beginner's Guide to Bullet Hell"
    },
    {
-    "id": "pbHv-s4CMHM",
-    "t": "Bullet Hell Shmups:  More than dodging"
+    "id": "oBJxLYIih7M",
+    "t": "Intro to Shoot 'em ups (aka shmups, bullet hell)"
    }
   ]
  },
  "587": {
-  "u": 1797806895,
+  "u": 1798241396,
   "v": [
    {
     "id": "QrD55zZAncA",
     "t": "How To Get Into Tactical RPGs | Backlog Battle"
    },
    {
-    "id": "B81vfujiPkE",
-    "t": "Top 10 Tactical RPGs of All Time"
-   },
-   {
     "id": "Tt7MltvX4gM",
     "t": "10 Tactical RPG Masterpieces You Can't Miss!"
+   },
+   {
+    "id": "nQo8s19vY7o",
+    "t": "11 MORE Tactical RPGs For Newcomers | Backlog Battle"
    }
   ]
  },
  "588": {
-  "u": 1797806898,
+  "u": 1798241399,
   "v": [
-   {
-    "id": "pwIrkUfDIO8",
-    "t": "TOP 10 Extreme Sports Games YOU SHOULD PLAY IN 2027"
-   },
-   {
-    "id": "764bLin4LLU",
-    "t": "7 Amazing Sports Games You've NEVER PLAYED"
-   },
    {
     "id": "HEiTHwURXWM",
     "t": "Sports Video Games are a SCAM"
+   },
+   {
+    "id": "Ibd8OT7W76I",
+    "t": "I Played EVERY Sports Video Game In ONE Video!"
+   },
+   {
+    "id": "G7gDTy9o7t0",
+    "t": "How Sports Video Games Stopped Getting Better"
    }
   ]
  },
  "589": {
-  "u": 1797806904,
+  "u": 1798241404,
   "v": [
    {
     "id": "6oNWhXeSTEk",
     "t": "Psychology 101: A COMPLETE Course to UNLOCK Your Mind (Beginner's Guide)"
    },
    {
-    "id": "u9d1NVn1Og8",
-    "t": "Psychology Full Course for Beginners | Learn Psychology in 1 hr"
-   },
-   {
     "id": "vo4pMVb0R6M",
     "t": "Intro to Psychology: Crash Course Psychology #1"
+   },
+   {
+    "id": "u9d1NVn1Og8",
+    "t": "Psychology Full Course for Beginners | Learn Psychology in 1 hr"
    }
   ]
  },
  "590": {
-  "u": 1797806908,
+  "u": 1798241408,
   "v": [
    {
-    "id": "cnjhHZNJEDk",
-    "t": "2026 FREE Data Analyst Bootcamp [24 Hours+] for FREE | SQL, Excel, Python, Power BI, GitHub, AWS"
+    "id": "lgCNTuLBMK4",
+    "t": "A Beginners Guide To The Data Analysis Process"
    },
    {
-    "id": "pCJ15nGFgVg",
-    "t": "Excel for Data Analytics - Full Course for Beginners"
+    "id": "yZvFH7B6gKI",
+    "t": "What Is Data Analytics? - An Introduction (Full Guide)"
    },
    {
-    "id": "kghcAk7l6eA",
-    "t": "Introduction to Data Analysis with Excel: 2-Hour Training Tutorial"
+    "id": "dJA7k58zlA8",
+    "t": "How I'd become a data analyst (if i had to start over) in 2026"
    }
   ]
  },
  "591": {
-  "u": 1797902841,
+  "u": 1798241412,
   "v": [
    {
-    "id": "RKWrWRFyfYo",
-    "t": "Japanese Kanji 101 (and How I’d Learn Kanji Starting Over)"
+    "id": "5nOU_JfAZh4",
+    "t": "How to learn Kanji | Remembering 1000 Kanji in a month"
+   },
+   {
+    "id": "D0P_3QO5cE0",
+    "t": "【All Basic KANJI】Master 240 Essential Kanji for Beginners"
    },
    {
     "id": "mPppVDX_GiY",
     "t": "Learn Kanji in 45 minutes - How to Read and Write Japanese"
-   },
-   {
-    "id": "exkXaVYvb68",
-    "t": "You Don’t Have to Study Kanji"
    }
   ]
  },
  "592": {
-  "u": 1797902846,
+  "u": 1798241417,
   "v": [
    {
     "id": "EQr_eJOFy4Q",
@@ -10055,13 +10055,13 @@ const BAKED_VIDEOS_EN = {
     "t": "The History of the World in 20 Minutes"
    },
    {
-    "id": "yqc9zX04DXs",
-    "t": "The history of our world in 18 minutes | David Christian | TED"
+    "id": "zohg5rx5ptU",
+    "t": "The ENTIRE History of The World (NO AI) | 4K Documentary"
    }
   ]
  },
  "593": {
-  "u": 1797902850,
+  "u": 1798241421,
   "v": [
    {
     "id": "Y7jtzkNgkOA",
@@ -10072,38 +10072,38 @@ const BAKED_VIDEOS_EN = {
     "t": "Abacus Mental Math Demonstration - Strengthen Math Facts, Improve Focus, Concentration & Memory"
    },
    {
-    "id": "FTVXUG_PngE",
-    "t": "Abacus Tutorial: 1 Basic function"
+    "id": "cZZ4feDHYLI",
+    "t": "How to Calculate Extremely FAST (In Your Head!)"
    }
   ]
  },
  "594": {
-  "u": 1797902854,
+  "u": 1798241424,
   "v": [
    {
     "id": "89U8eFyWIX0",
     "t": "What is it Like to Play the Japanese Shamisen?"
    },
    {
-    "id": "r8uEJDRm2eM",
-    "t": "The TRUTH About The Japanese Shamisen  | Wish I Knew Sooner…"
-   },
-   {
     "id": "ltuDKeq2_PI",
     "t": "Learn to Play Shamisen - Suberi"
+   },
+   {
+    "id": "r8uEJDRm2eM",
+    "t": "The TRUTH About The Japanese Shamisen  | Wish I Knew Sooner…"
    }
   ]
  },
  "595": {
-  "u": 1797902858,
+  "u": 1798241429,
   "v": [
+   {
+    "id": "qphX9FtXLhU",
+    "t": "The Ultimate Saxophone Beginner Course"
+   },
    {
     "id": "1lh7W7ifZtw",
     "t": "Before You Start Saxophone: 10 Things You Must Know!"
-   },
-   {
-    "id": "ky716yPvrKE",
-    "t": "Saxophone Lesson - Beginner Saxophone - First Notes"
    },
    {
     "id": "2E1gXEA5noo",
@@ -10112,24 +10112,24 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "596": {
-  "u": 1797902862,
+  "u": 1798241432,
   "v": [
    {
     "id": "Rz5FHYPl5bk",
     "t": "How To Learn The Violin As An Adult?"
    },
    {
-    "id": "SfHNJ8ywP2Q",
-    "t": "How to Buy a Violin for a Beginner"
+    "id": "K4SbVKA5JHw",
+    "t": "How To Play Violin In One Minute"
    },
    {
-    "id": "lvkNRTfJWCo",
-    "t": "Learning the Violin As An Adult - Is It Worth It?"
+    "id": "tty1MswuD78",
+    "t": "FREE 1 Hour Violin Course For Beginners | Learn Violin in 7 Days"
    }
   ]
  },
  "597": {
-  "u": 1797902866,
+  "u": 1798241437,
   "v": [
    {
     "id": "7anFuDXV2j8",
@@ -10140,21 +10140,21 @@ const BAKED_VIDEOS_EN = {
     "t": "Learn Bass in 5 Minutes"
    },
    {
-    "id": "8OpVGIFI4Jw",
-    "t": "3 Easy Bass Songs To Start With | Bass Lesson | Thomann"
+    "id": "_HtI0lkmsgk",
+    "t": "How to Choose Your First Bass | #MyFirstInstrument | Thomann"
    }
   ]
  },
  "598": {
-  "u": 1797902870,
+  "u": 1798241442,
   "v": [
-   {
-    "id": "OycgdjzaIzc",
-    "t": "A Beginners Guide to Natural Dyeing / Plant Dyes"
-   },
    {
     "id": "xBZC5C4eR54",
     "t": "Everything I Wish I Knew When I Started Natural Dyeing"
+   },
+   {
+    "id": "OycgdjzaIzc",
+    "t": "A Beginners Guide to Natural Dyeing / Plant Dyes"
    },
    {
     "id": "467J41gx2Tk",
@@ -10163,7 +10163,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "599": {
-  "u": 1797902875,
+  "u": 1798241447,
   "v": [
    {
     "id": "Ve-jVpUIE-E",
@@ -10180,24 +10180,24 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "600": {
-  "u": 1797902878,
+  "u": 1798241450,
   "v": [
    {
-    "id": "tuY9eh-lWJw",
-    "t": "17 Fantastic DIY Bamboo Creatively For Your Garden"
+    "id": "2H0VJtOZ-Kk",
+    "t": "Easy to make bamboo unique crafts | Bamboo Basket Tokari Weaving | weaving bamboo craft"
    },
    {
     "id": "z0IcPxCvIcA",
     "t": "Bamboo splitting and making strips for weaving"
    },
    {
-    "id": "2H0VJtOZ-Kk",
-    "t": "Easy to make bamboo unique crafts | Bamboo Basket Tokari Weaving | weaving bamboo craft"
+    "id": "ByjabQQ3II0",
+    "t": "Bamboo basket weaving process - Harvest green vegetable garden goes to market sell | Ly Thi Tam"
    }
   ]
  },
  "601": {
-  "u": 1797902882,
+  "u": 1798241455,
   "v": [
    {
     "id": "cWMTnuc_Xm4",
@@ -10208,30 +10208,30 @@ const BAKED_VIDEOS_EN = {
     "t": "How I got started weaving willow baskets"
    },
    {
-    "id": "jnK1kUcXqO0",
-    "t": "Round Reed Basket Starts Tutorial"
+    "id": "bqVse4iWvKI",
+    "t": "DIY BASKET WEAVING | BASIC TRADITIONAL BASKET"
    }
   ]
  },
  "602": {
-  "u": 1797902886,
+  "u": 1798241459,
   "v": [
    {
     "id": "PwBUNwPg0Gw",
     "t": "Can I learn to weave without spending ANY money???"
    },
    {
-    "id": "hCy3Crq7fYs",
-    "t": "How to Weave | Weaving for Beginners"
-   },
-   {
     "id": "0FyWsT1L4n8",
     "t": "6 must-know stitches for weavers (beginner friendly)"
+   },
+   {
+    "id": "4MV0RQEolB0",
+    "t": "How I start EVERY weaving"
    }
   ]
  },
  "603": {
-  "u": 1797902890,
+  "u": 1798241463,
   "v": [
    {
     "id": "ZB2LV1wHHzM",
@@ -10242,13 +10242,13 @@ const BAKED_VIDEOS_EN = {
     "t": "Every Major Film Festival Explained in 7 Minutes"
    },
    {
-    "id": "nH1Hty5qCOE",
-    "t": "I spent $1000 on film festivals, here's what I learned."
+    "id": "8TgRFnt1zl8",
+    "t": "10 Best Film Festivals for Beginner or Student Filmmakers"
    }
   ]
  },
  "604": {
-  "u": 1797902895,
+  "u": 1798241467,
   "v": [
    {
     "id": "Lb6tXAYc0aI",
@@ -10265,41 +10265,41 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "605": {
-  "u": 1797902899,
+  "u": 1798241471,
   "v": [
-   {
-    "id": "CWYKpwlVGso",
-    "t": "Best Fireworks Festival Nagaoka Nigata JAPAN"
-   },
    {
     "id": "-T-ZpByNvGs",
     "t": "Hong Kong Victoria Harbour 2026 (4K) | Ultimate LED + Fireworks + Laser Festival | AI Cinematic"
    },
    {
-    "id": "RbqHH7klG28",
-    "t": "Adachi Fireworks Festival 2026 | Tokyo’s Night Sky Comes Alive 🎆🇯🇵"
+    "id": "Z5XlCRHWn7I",
+    "t": "2025 Tokyo Fireworks Season Begins - 4K HDR"
+   },
+   {
+    "id": "E5tVgvcINWM",
+    "t": "Summer In Japan |Firework Festivals in Tokyo, Aesthetic cafe with best view, Summer food |Tokyo VLOG"
    }
   ]
  },
  "606": {
-  "u": 1797902904,
+  "u": 1798241476,
   "v": [
    {
     "id": "GaAw-Vdo9HU",
     "t": "The Best of Tokyo's Winter Illuminations"
    },
    {
-    "id": "fMX2kKXX6sw",
-    "t": "How To Hang Exterior Christmas Lights"
+    "id": "5gMcppZJGQE",
+    "t": "Best of Tokyo Winter Illuminations 2026 | The Ultimate Christmas Illumination Tour • 4K HDR ASMR"
    },
    {
-    "id": "vtInQinQe78",
-    "t": "✨ A MAGICAL NIGHT AT YORKSHIRE WILDLIFE PARK WINTER ILLUMINATIONS! 🎄🌟 (PT 2)"
+    "id": "BFf6q-CF0PE",
+    "t": "Winter Lights (3-Part Mixed Choir) - Words and Music by Audrey Snyder"
    }
   ]
  },
  "607": {
-  "u": 1797902907,
+  "u": 1798241479,
   "v": [
    {
     "id": "ChkNPUj-5Lk",
@@ -10310,18 +10310,14 @@ const BAKED_VIDEOS_EN = {
     "t": "How To Start Outdoor Climbing | Climbing Daily Ep.1371"
    },
    {
-    "id": "GdvmNTZzYZ4",
-    "t": "Rock Climbing: Climbing Techniques"
+    "id": "yxNYyCONYGo",
+    "t": "Intro to Sport Climbing ft. Hard is Easy"
    }
   ]
  },
  "608": {
-  "u": 1797902911,
+  "u": 1798241483,
   "v": [
-   {
-    "id": "L-bLmjGbf24",
-    "t": "Soft volleyball great for kids"
-   },
    {
     "id": "567k3Bz4sa0",
     "t": "Softy Quiet Volleyball"
@@ -10329,11 +10325,15 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "W6TIEh2Kp5c",
     "t": "Run2peak Soft Touch Volleyball Ball Gifts for Teen Girls Kids Youth Beginners |QUICK OVERVIEW|"
+   },
+   {
+    "id": "OXpYfqkr2F0",
+    "t": "Beginner Volleyball Drills for Kids | Fun & Easy Youth Training"
    }
   ]
  },
  "609": {
-  "u": 1797902915,
+  "u": 1798241487,
   "v": [
    {
     "id": "Km5TMstbE34",
@@ -10344,47 +10344,47 @@ const BAKED_VIDEOS_EN = {
     "t": "Squash | 5 Easy ways to INSTANTLY IMPROVE Your Game | For Beginners"
    },
    {
-    "id": "g-A3hNFqgxM",
-    "t": "Zero To Hero: Basic Technique - Squash Technique For Beginners"
+    "id": "xyLYd4vYEgE",
+    "t": "HOW TO PLAY SQUASH | A Beginner's Guide"
    }
   ]
  },
  "610": {
-  "u": 1797902919,
+  "u": 1798241491,
   "v": [
    {
     "id": "8yckYhTFDnc",
     "t": "Capoeira for Beginners - Day 1: Ultimate Guide"
    },
    {
-    "id": "iF3kXnTuddw",
-    "t": "Beginners Capoeira Workout You Can Do Anywhere with Cobrinha"
-   },
-   {
     "id": "Di2T6FVtI5A",
     "t": "Capoeira Martial Art ( hidden in dance) For Beginners | 5 Min Capoeira Training"
+   },
+   {
+    "id": "iF3kXnTuddw",
+    "t": "Beginners Capoeira Workout You Can Do Anywhere with Cobrinha"
    }
   ]
  },
  "611": {
-  "u": 1797902923,
+  "u": 1798241496,
   "v": [
    {
-    "id": "eICnkAgJTVY",
-    "t": "TOP 7 EASY TRICKS ON AERIAL SILKS FOR BEGINNERS - Aerial Silks Lessons"
+    "id": "luJAStSNykc",
+    "t": "3 Easy BEGINNER Aerial Silks Moves for KIDS"
    },
    {
     "id": "v063rAzuXF0",
     "t": "BEGINNER Aerial Silks Tutorial - Eggbeaters"
    },
    {
-    "id": "luJAStSNykc",
-    "t": "3 Easy BEGINNER Aerial Silks Moves for KIDS"
+    "id": "eICnkAgJTVY",
+    "t": "TOP 7 EASY TRICKS ON AERIAL SILKS FOR BEGINNERS - Aerial Silks Lessons"
    }
   ]
  },
  "612": {
-  "u": 1797902927,
+  "u": 1798241499,
   "v": [
    {
     "id": "qLo3UWh-BN4",
@@ -10395,13 +10395,13 @@ const BAKED_VIDEOS_EN = {
     "t": "I Tested 4 Ways to Pick Up Acorns — Only ONE Actually Worked!"
    },
    {
-    "id": "5dF1UcwuTQE",
-    "t": "Acorn Collection for Later Planting"
+    "id": "tQlVoyodltM",
+    "t": "How to Harvest Acorns - Tips for Gathering the Best Crop"
    }
   ]
  },
  "613": {
-  "u": 1797902932,
+  "u": 1798241504,
   "v": [
    {
     "id": "vB5vl5mYKSI",
@@ -10412,64 +10412,64 @@ const BAKED_VIDEOS_EN = {
     "t": "Bird Feathers: Hunt, Don't Collect (Why is That??)"
    },
    {
-    "id": "r9VLpkqt7Pk",
-    "t": "How To Tool Leather Feathers For Beginners | Using Only 3 Tools"
+    "id": "0TNv-WLHBkU",
+    "t": "Bird Feathers Tell Secrets"
    }
   ]
  },
  "614": {
-  "u": 1797902935,
+  "u": 1798241508,
   "v": [
    {
     "id": "eBwvQgLZyZQ",
     "t": "How to Press Flowers - Flower Hour by Bloom & Wild"
    },
    {
-    "id": "ilUfZpWqk8o",
-    "t": "How to Press Flowers in a Book"
+    "id": "7ietZSy3WnA",
+    "t": "Pressing Flowers! 🌸🌿💚// Garden Answer"
    },
    {
-    "id": "w_Ubu0A7PNc",
-    "t": "HOW TO USE A TRADITIONAL FLOWER PRESS"
+    "id": "4rzOz8a6Lss",
+    "t": "How To Press Flowers Like A Professional"
    }
   ]
  },
  "615": {
-  "u": 1797902939,
+  "u": 1798241512,
   "v": [
    {
     "id": "tUacJA7ui-0",
     "t": "The MOON Through 10 Telescopes"
    },
    {
-    "id": "t1Ip2ta8NuU",
-    "t": "How To Use a Beginner Telescope"
+    "id": "x4CdFChVnVE",
+    "t": "Yes, The Moon Should Be Out Tonight (I'll Show You How To Find It)"
    },
    {
-    "id": "XUbG8jboh4M",
-    "t": "Getting oriented to better learn the night sky: Stargazing Basics 1 of 3"
+    "id": "G0ZyR2A4TO0",
+    "t": "Moon Photography with a DSLR | Astrophotography for Beginners"
    }
   ]
  },
  "616": {
-  "u": 1797902944,
+  "u": 1798241516,
   "v": [
    {
-    "id": "1RK4Nx4i924",
-    "t": "Beginner's Birdwatching: Tips & Tools for Success"
+    "id": "sNr_W9SL6Jc",
+    "t": "5 Unwritten Bird Watching Rules That Nobody Tells Beginners!"
    },
    {
-    "id": "C4HjfzY3z90",
-    "t": "TOP TIPS to get into WILDLIFE PHOTOGRAPHY.  Learn from a professional!"
+    "id": "NQoYVNAmpqE",
+    "t": "Beginning Bird Watching Tips from Birding Expert Alan Hale"
    },
    {
-    "id": "WyB0QuFGiYU",
-    "t": "Birdwatching for Beginners with Barbara Hannah Grufferman"
+    "id": "k4AvlE4vuaA",
+    "t": "MUST-KNOW Beginner Birding Terms that EVERY birder should know!"
    }
   ]
  },
  "617": {
-  "u": 1797902948,
+  "u": 1798241521,
   "v": [
    {
     "id": "peSv5IT5Ve4",
@@ -10480,13 +10480,13 @@ const BAKED_VIDEOS_EN = {
     "t": "3d Modeling for Beginners (Blender Tutorial)"
    },
    {
-    "id": "NtXmLKDJydo",
-    "t": "Top 7 Best 3D Print Modeling Software for Beginners"
+    "id": "iqCGUl8UEgg",
+    "t": "From Zero to 3D Model Hero – Beginner's Blender Tutorial for 3D Printing!"
    }
   ]
  },
  "618": {
-  "u": 1797902952,
+  "u": 1798241525,
   "v": [
    {
     "id": "nCMGIR8V-NE",
@@ -10503,11 +10503,11 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "619": {
-  "u": 1797902957,
+  "u": 1798241530,
   "v": [
    {
-    "id": "tAMRDoFWs8E",
-    "t": "How To Make a Personal Website For Beginners (Without Coding)"
+    "id": "4I48N6pGu2Y",
+    "t": "you should make a personal website and join the indie web ^_^"
    },
    {
     "id": "jUVIf3lqYL4",
@@ -10520,7 +10520,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "620": {
-  "u": 1797902961,
+  "u": 1798241534,
   "v": [
    {
     "id": "X5OJgxfIMZo",
@@ -10531,21 +10531,21 @@ const BAKED_VIDEOS_EN = {
     "t": "These DIY Speaker Mistakes RUIN Your Sound (Do You Know Them?)"
    },
    {
-    "id": "jnvOMwUySCM",
-    "t": "Easy DIY Speaker"
+    "id": "rvTZonuK0lU",
+    "t": "How to DIY an Audiophile HIFI Speaker"
    }
   ]
  },
  "621": {
-  "u": 1797902965,
+  "u": 1798241539,
   "v": [
    {
     "id": "Znxg9vZsE6c",
     "t": "A cute little bag in just 15 minutes 💟 Easy to sew, even beginners can make one"
    },
    {
-    "id": "AqS4O74-7uM",
-    "t": "    30-Minute Tote Bag Anyone Can Make! Beginner-Friendly & Budget-Friendly"
+    "id": "2CxNx-8t2ZA",
+    "t": "BAG TUTORIAL | BEGINNER | HANDBAG"
    },
    {
     "id": "66GhsPdFO-o",
@@ -10554,58 +10554,58 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "622": {
-  "u": 1797902970,
+  "u": 1798241542,
   "v": [
    {
-    "id": "jAouo8mALPA",
-    "t": "UNIFORM DRESSING Changed My Life l My STYLE UNIFORM"
+    "id": "iC0SyAGOW6I",
+    "t": "Secrets to a Personal Uniform Lifestyle"
    },
    {
-    "id": "lMtvRCpsQt4",
-    "t": "The Power of a Personal Uniform"
+    "id": "xUaPkFmvo2k",
+    "t": "How to Create a Personal Uniform with a Minimalist Wardrobe"
    },
    {
-    "id": "ywcCqHAqK6w",
-    "t": "OUTFIT FORMULAS | UNIFORM DRESSING for a busy schedule"
+    "id": "A3uz3Vvshek",
+    "t": "on outfit repeating"
    }
   ]
  },
  "623": {
-  "u": 1797902974,
+  "u": 1798241547,
   "v": [
    {
     "id": "7zJAXTjr3Uw",
     "t": "Crafts Umbrella"
    },
    {
-    "id": "h0bFax2ZCIY",
-    "t": "Umbrellas 101 - Photography & Video Tutorial"
+    "id": "VMb20L8zJv8",
+    "t": "Umbrella tutorial for beginners - How to setup your new unbrella kit."
    },
    {
-    "id": "aH6utkK67lg",
-    "t": "Hiking with the Strongest (and Smallest) Umbrella - Will It Break?"
+    "id": "1E_JUR7IsNo",
+    "t": "How To: Create & Sell Custom Unbrellas "
    }
   ]
  },
  "624": {
-  "u": 1797902978,
+  "u": 1798241551,
   "v": [
    {
     "id": "5Lm8G0H3DNY",
     "t": "How to Solve Go Puzzles and Keep Your Stones Alive: Tsumego Basics"
    },
    {
-    "id": "J9KYRzi0Iuk",
-    "t": "Tsumego study for beginners #2 | Go game"
+    "id": "9OONlqM-axc",
+    "t": "Tsumego study for beginners! 20 - 30 Kyu | Go game"
    },
    {
-    "id": "oZTdT8MQexk",
-    "t": "How to Play Go: Rules Explained | Beginner Tutorial on Go Game, Baduk, Weiqi"
+    "id": "cFVM_hwh56s",
+    "t": "How To Play Go (Beginner Tutorial)"
    }
   ]
  },
  "625": {
-  "u": 1797902982,
+  "u": 1798241556,
   "v": [
    {
     "id": "-kbVH_hGqoU",
@@ -10616,30 +10616,30 @@ const BAKED_VIDEOS_EN = {
     "t": "Top 20 Solo Board Games For People New To Solo Board Games"
    },
    {
-    "id": "Dt57YR7vf_Y",
-    "t": "Top 10 Easy-to-Learn Solo Board Games + Giveaway! (Buttons & Bugs & Singularity)"
+    "id": "zE5d1V1xlaY",
+    "t": "Top 10 Solo Board Games to Start Your Collection"
    }
   ]
  },
  "626": {
-  "u": 1797902987,
+  "u": 1798241560,
   "v": [
    {
     "id": "N8by1RSMuRU",
     "t": "How to Practice Translation (a method I like)"
    },
    {
-    "id": "twCpijr_GeQ",
-    "t": "Interpreter Breaks Down How Real-Time Translation Works | WIRED"
-   },
-   {
     "id": "89zGrjDskLA",
     "t": "The Best Bible Translation for BEGINNERS"
+   },
+   {
+    "id": "s2EYIDY8wSM",
+    "t": "Learning English Podcast for Beginners | A1 English Listening Practice"
    }
   ]
  },
  "627": {
-  "u": 1797902991,
+  "u": 1798241564,
   "v": [
    {
     "id": "QQ5xkkreXJk",
@@ -10650,13 +10650,13 @@ const BAKED_VIDEOS_EN = {
     "t": "Journaling in a Foreign Language is Easy, Actually"
    },
    {
-    "id": "BIdQ70Cg8fk",
-    "t": "Journal In A Foreign Language (4 Easy Steps)📖"
+    "id": "Okd7iccwKUQ",
+    "t": "How Writing By Hand Transformed My Language Learning (Science-Backed Method)"
    }
   ]
  },
  "628": {
-  "u": 1797902995,
+  "u": 1798241569,
   "v": [
    {
     "id": "qq-shJsE2d8",
@@ -10673,59 +10673,63 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "629": {
-  "u": 1797902999,
+  "u": 1798241574,
   "v": [
    {
-    "id": "NgP2L9fFdqI",
-    "t": "5 Street Photography Tips You MUST KNOW - Advice from a Photojournalist"
+    "id": "BrZ5sOmTk_M",
+    "t": "4 Essential Street Photography Tips for Beginners"
    },
    {
     "id": "O5oAxxzTG34",
     "t": "5 Street Photography Tips Every Photographer Should Know"
    },
    {
-    "id": "BrZ5sOmTk_M",
-    "t": "4 Essential Street Photography Tips for Beginners"
+    "id": "NgP2L9fFdqI",
+    "t": "5 Street Photography Tips You MUST KNOW - Advice from a Photojournalist"
    }
   ]
  },
  "630": {
-  "u": 1797903004,
+  "u": 1798241579,
   "v": [
    {
-    "id": "grHbGMllpKw",
-    "t": "Painting Technique for Beginners | Acrylic Painting"
+    "id": "Wla7FB3Vrm0",
+    "t": "Basic Acrylic Painting Techniques for Beginners"
    },
    {
-    "id": "1y6eMSi7I2o",
-    "t": "✨🌳 This Simple Painting Looks Like a Dream | Acrylic Painting For Beginners"
+    "id": "ntki8lYzguA",
+    "t": "Learn Acrylic Painting Fast ( 5 Tips That Work)"
    },
    {
-    "id": "gvj4jNmEMNA",
-    "t": "Perfect Simplicity / Acrylic Painting for Beginners"
+    "id": "lyUWZUPlRtE",
+    "t": "Easy Acrylic Painting for Beginners | 15 Minute Tutorial"
    }
   ]
  },
  "631": {
-  "u": 1797903009,
+  "u": 1798241583,
   "v": [
    {
     "id": "bsmgbh58nNw",
     "t": "Digital art for beginners 🍃 the basics! How to get started + step-by-step Procreate tutorial"
    },
    {
-    "id": "UiroKTqGXi0",
-    "t": "DIGITAL SKETCHING Tutorial for Beginners - The Basics (2023)"
-   },
-   {
     "id": "WLU26nqcvfY",
     "t": "Learning to Draw Digitally for Beginners"
+   },
+   {
+    "id": "-GuNZERJIxw",
+    "t": "5 Things I Tell Beginner Digital Artists"
    }
   ]
  },
  "632": {
-  "u": 1797903013,
+  "u": 1798241587,
   "v": [
+   {
+    "id": "w0iVTQS8ftg",
+    "t": "A Self-Care Action Plan"
+   },
    {
     "id": "Gg6ct9N1vfQ",
     "t": "The Power of Reframing Exercise as Self-Care | Mike Stanlaw | TEDxBayonne"
@@ -10733,40 +10737,36 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "gtXn4MnZEwE",
     "t": "Why Self-Care Feels Impossible (And What to Do Instead)"
-   },
-   {
-    "id": "6t_Elb_OcQY",
-    "t": "Self-Care For Kids: A Guide to Taking Care of Your Body, Mind, and Feelings | Self Care Tips"
    }
   ]
  },
  "633": {
-  "u": 1797903019,
+  "u": 1798241592,
   "v": [
    {
-    "id": "zJU_NezgHGI",
-    "t": "Tips to take on a digital detox challenge"
+    "id": "-aDV5KMiWPk",
+    "t": "Digital Detox Tips (Even With a Tech Job)"
+   },
+   {
+    "id": "Dd60OC_dCCw",
+    "t": "7 Digital SELF-CARE Habits | digital detox tips"
    },
    {
     "id": "lJcU37mc_nk",
     "t": "What One Author Learned from His 90-Day Digital Detox"
-   },
-   {
-    "id": "XorYLmFklEs",
-    "t": "Benefits of taking a digital detox"
    }
   ]
  },
  "634": {
-  "u": 1797903023,
+  "u": 1798241596,
   "v": [
-   {
-    "id": "SGOKjbQJDk0",
-    "t": "Autogenic Training: A Relaxation Meditation"
-   },
    {
     "id": "E_sdaDwa2Ek",
     "t": "Autogenic Training 1: total relaxation - Your first step into deep relaxation"
+   },
+   {
+    "id": "SGOKjbQJDk0",
+    "t": "Autogenic Training: A Relaxation Meditation"
    },
    {
     "id": "itB9lZF9B20",
@@ -10775,7 +10775,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "635": {
-  "u": 1797903028,
+  "u": 1798241600,
   "v": [
    {
     "id": "pD9wPlKfFZs",
@@ -10792,41 +10792,41 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "636": {
-  "u": 1797903031,
+  "u": 1798241604,
   "v": [
    {
-    "id": "7wzVhUXshP8",
-    "t": "FIRST CLASS On Canadian Sleeper Train"
-   },
-   {
-    "id": "ihgrs5YjgqM",
-    "t": "65 Hrs Across The USA by Rail in a First-Class Sleeper Train!"
+    "id": "PfgRp3Nz0WU",
+    "t": "3 DAY Amtrak Sleeper Train: COACH, ROOMETTE, & BEDROOM Tested"
    },
    {
     "id": "foSD0tS4Mpo",
     "t": "$150 vs $9,000 Japanese Sleeper Train"
+   },
+   {
+    "id": "ihgrs5YjgqM",
+    "t": "65 Hrs Across The USA by Rail in a First-Class Sleeper Train!"
    }
   ]
  },
  "637": {
-  "u": 1797903036,
+  "u": 1798241608,
   "v": [
    {
-    "id": "uLzw99DOPN8",
-    "t": "5 Tips For Writing Comedy Sketches"
+    "id": "IpXSuqCtkIU",
+    "t": "How To Write Your First Stand-Up Comedy Set"
    },
    {
-    "id": "itWxXyCfW5s",
-    "t": "Jerry Seinfeld Interview: How to Write a Joke | The New York Times"
+    "id": "PDgHKzQ-xKg",
+    "t": "10 Comedy Writing Tips I Learned from The Office, Friends, Seinfeld, and More"
    },
    {
-    "id": "QPHpCOl0UtI",
-    "t": "Joe Rogan -  🎬 Joe And Louis Discuss Methods For Writing Comedy 🎬"
+    "id": "Z69mt4uuqWQ",
+    "t": "How to Write Comedy - Write 15 Jokes in 30 Minutes"
    }
   ]
  },
  "638": {
-  "u": 1797903039,
+  "u": 1798241611,
   "v": [
    {
     "id": "9xS9XRbIS2g",
@@ -10843,41 +10843,41 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "639": {
-  "u": 1797903044,
+  "u": 1798241615,
   "v": [
    {
     "id": "taO2_XYX4M4",
     "t": "10 HOME RENOVATION TIPS for DIYers & Beginners *What I Wish I Knew Before* | XO, MaCenna"
    },
    {
-    "id": "HLxk66iX7e0",
-    "t": "Old House Inspection | Top 5 Issues"
+    "id": "KnMe4LC22lc",
+    "t": "My 20 Steps To A Perfect Renovation"
    },
    {
-    "id": "iIHLTFRhXyw",
-    "t": "Brett Reimagines a 1902 Queen Anne Victorian Layout | Restored Full Episode"
+    "id": "HLxk66iX7e0",
+    "t": "Old House Inspection | Top 5 Issues"
    }
   ]
  },
  "640": {
-  "u": 1797903047,
+  "u": 1798241620,
   "v": [
    {
-    "id": "rZ6qlYanzGo",
-    "t": "Volunteering Almost Sent Me to the Hospital | Storytime"
+    "id": "FR2z-qj71yY",
+    "t": "Volunteer Storytime: Meet Maxine"
    },
    {
-    "id": "niAAzeLcGM8",
-    "t": "Hospital Volunteering as a Teen: What I Wish I Knew First"
+    "id": "7o1OgXXJkBs",
+    "t": "Nighttime Storytime with our Teen Volunteer"
    },
    {
-    "id": "LUmba-SgFjA",
-    "t": "A Heartwarming Story: Volunteering & Community (B1 English Practice)"
+    "id": "chAqziP7KIg",
+    "t": "Find Meaning and Happiness through Volunteering | George Tavola | TEDxAlLuqtaED"
    }
   ]
  },
  "641": {
-  "u": 1797903051,
+  "u": 1798241623,
   "v": [
    {
     "id": "oPxLz5s4M0c",
@@ -10894,12 +10894,8 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "642": {
-  "u": 1797903055,
+  "u": 1798241627,
   "v": [
-   {
-    "id": "t1sClfPWt-0",
-    "t": "How to Play Spikeball for Beginners: Ultimate Guide"
-   },
    {
     "id": "tc1pEqCGWnw",
     "t": "Spikeball Basics: How to Play Roundnet"
@@ -10907,45 +10903,49 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "irgTrG6d6eA",
     "t": "How to play Spikeball"
+   },
+   {
+    "id": "t1sClfPWt-0",
+    "t": "How to Play Spikeball for Beginners: Ultimate Guide"
    }
   ]
  },
  "643": {
-  "u": 1797903059,
+  "u": 1798241631,
   "v": [
    {
     "id": "YkMMqOUNyKk",
     "t": "How to Play Ultimate Frisbee for Beginners"
    },
    {
-    "id": "JCmL4SsVXYY",
-    "t": "Most Common Throwing Mistakes in Ultimate Frisbee"
-   },
-   {
     "id": "KhCADyYDVyQ",
     "t": "How To Play Ultimate Frisbee"
+   },
+   {
+    "id": "lNQexzgzvw4",
+    "t": "How to Throw a Frisbee for Beginners"
    }
   ]
  },
  "644": {
-  "u": 1797903062,
+  "u": 1798241634,
   "v": [
    {
-    "id": "cjyT49wpKiM",
-    "t": "How to Throw a Flat Cornhole Bag // Cornhole 101 - Episode 2"
+    "id": "qPoXX1z_gMU",
+    "t": "How to play Cornhole"
    },
    {
     "id": "b10mBn5sFc0",
     "t": "Cornhole for Beginners"
    },
    {
-    "id": "3ByOwj4dlEg",
-    "t": "How to Play Cornhole | Official Cornhole Rules | American Cornhole Association"
+    "id": "cjyT49wpKiM",
+    "t": "How to Throw a Flat Cornhole Bag // Cornhole 101 - Episode 2"
    }
   ]
  },
  "645": {
-  "u": 1797903067,
+  "u": 1798241637,
   "v": [
    {
     "id": "mJV-nWmrIqc",
@@ -10956,13 +10956,13 @@ const BAKED_VIDEOS_EN = {
     "t": "All you need to know about Boccia | Sport Explained: Boccia | Paralympic Games"
    },
    {
-    "id": "yv4qqM6OOBE",
-    "t": "How to Play Bocce Ball for Beginners: Ultimate Guide"
+    "id": "DisHR5Cwack",
+    "t": "Boccia ramp play technique - Bridge II Sports"
    }
   ]
  },
  "646": {
-  "u": 1797903072,
+  "u": 1798241642,
   "v": [
    {
     "id": "wwGbCVdUAbA",
@@ -10973,30 +10973,30 @@ const BAKED_VIDEOS_EN = {
     "t": "How to Play Sepak Takraw for Beginners: Rules Guide"
    },
    {
-    "id": "N-ZInLq317c",
-    "t": "How to Play Sepak Takraw? also known as Sepak raga and Takraw is a modified variant of volleyball ."
+    "id": "2MyTJopbo4Y",
+    "t": "The Rules of Sepak Takraw - EXPLAINED!"
    }
   ]
  },
  "647": {
-  "u": 1797903076,
+  "u": 1798241647,
   "v": [
    {
     "id": "ybdGREjvluU",
     "t": "How to Play Kabaddi"
    },
    {
-    "id": "d-9eTjuXymY",
-    "t": "The Rules of Kabaddi - EXPLAINED!"
+    "id": "3bVrDKmOa90",
+    "t": "KABADDI SKILL....RIGHT COVER TACKLE."
    },
    {
-    "id": "MVAltI0P7Rs",
-    "t": "How to Play Kabaddi for Beginners | All Rules"
+    "id": "d-9eTjuXymY",
+    "t": "The Rules of Kabaddi - EXPLAINED!"
    }
   ]
  },
  "648": {
-  "u": 1797903080,
+  "u": 1798241652,
   "v": [
    {
     "id": "HfYAp8PeIjA",
@@ -11007,64 +11007,64 @@ const BAKED_VIDEOS_EN = {
     "t": "Jiu Jitsu For Dummies - An Introduction To Brazilian Jiu Jitsu"
    },
    {
-    "id": "khd9tFAyIyQ",
-    "t": "What to Focus On as a New BJJ White Belt with No Submissions"
+    "id": "bErptxD1jho",
+    "t": "Brazilian Jiu-Jitsu for Beginners (The First 6 BJJ Techniques Everyone MUST Learn) with the Gracies"
    }
   ]
  },
  "649": {
-  "u": 1797903085,
+  "u": 1798241655,
   "v": [
    {
-    "id": "7sLw5dHdRG4",
-    "t": "BEGINNER MUAY THAI - Full Class, 30 Minutes // No Equipment"
+    "id": "vXv6uvrUjKo",
+    "t": "Muay Thai Training 101: Full Beginner's Class"
+   },
+   {
+    "id": "lReh1gcr7ls",
+    "t": "Don't Start Muay Thai Until You Watch This."
    },
    {
     "id": "JXs3Hvs3bN0",
     "t": "Muay Thai Fundamentals for Beginners"
-   },
-   {
-    "id": "vXv6uvrUjKo",
-    "t": "Muay Thai Training 101: Full Beginner's Class"
    }
   ]
  },
  "650": {
-  "u": 1797903088,
+  "u": 1798241660,
   "v": [
    {
-    "id": "dVTbPKldR4Y",
-    "t": "Orienteering for Beginners"
-   },
-   {
-    "id": "qGqLuqnvROg",
-    "t": "THIS is How to Use a Compass and Map"
+    "id": "26Zc5AVkFis",
+    "t": "Start Orienteering || A Newcomer's Guide || Presented by Graham Gristwood"
    },
    {
     "id": "vFELhuwp8SQ",
     "t": "Intro to Orienteering"
+   },
+   {
+    "id": "7MQUIYsmQhc",
+    "t": "Compass 101 - How to Use a Baseplate Compass"
    }
   ]
  },
  "651": {
-  "u": 1797903092,
+  "u": 1798241665,
   "v": [
    {
     "id": "6axpWJ_j850",
     "t": "Learn Curling | Lessons For New Curlers | Discover Curling"
    },
    {
-    "id": "OHwGa1ODBvw",
-    "t": "The basics of curling in less than 4 minutes"
-   },
-   {
     "id": "IOk9SVzqHsk",
     "t": "CURLING - A 2 Minute Guide"
+   },
+   {
+    "id": "vgTwP2-Ha7E",
+    "t": "How to curl in two minutes"
    }
   ]
  },
  "652": {
-  "u": 1797903096,
+  "u": 1798241670,
   "v": [
    {
     "id": "0n-o71RUrQw",
@@ -11081,41 +11081,41 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "653": {
-  "u": 1797903099,
+  "u": 1798241674,
   "v": [
    {
-    "id": "I7xlwVZiVe0",
-    "t": "Accordion is *Nearly* the Easiest Instrument in the World"
+    "id": "cLgjPR-Ygbs",
+    "t": "First Time Playing the Accordion - What to Do? - What should I do when playing the accordion for ..."
    },
    {
     "id": "cvssDTDDgOU",
     "t": "How To Play The Accordion For Beginners | Accordion Life Academy"
    },
    {
-    "id": "z-ttnYz_ljE",
-    "t": "Buying Your First Accordion - Different Accordions, Different Sounds"
+    "id": "pBtKznMVur4",
+    "t": "How to Play Piano Accordion - Introduction for First Time Accordionist, Components, Basics"
    }
   ]
  },
  "654": {
-  "u": 1797903103,
+  "u": 1798241678,
   "v": [
    {
     "id": "mI-eC-K_2I8",
     "t": "Bagpipes 101 with Dave Johnston"
    },
    {
-    "id": "tqsprNu8y08",
-    "t": "Chanter Lesson 1: The Bagpipe Scale"
-   },
-   {
     "id": "JVEqEeYv3Xw",
     "t": "YES You Can Learn the Bagpipes! NO Do NOT Shop Amazon!"
+   },
+   {
+    "id": "jfpeB7Qda4E",
+    "t": "Starting with the Practice Chanter!  |  The Bagpipe BASICS Series Episode 1"
    }
   ]
  },
  "655": {
-  "u": 1797903108,
+  "u": 1798241682,
   "v": [
    {
     "id": "dWNjJ_kowTM",
@@ -11132,58 +11132,58 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "656": {
-  "u": 1797903112,
+  "u": 1798241687,
   "v": [
    {
-    "id": "ZgJIiors6LI",
-    "t": "Learn how to play the steel drum (steel pan) beginner level lesson 1"
+    "id": "_adE25-WqmY",
+    "t": "STEEL PAN LESSON - Basic Harmony"
    },
    {
     "id": "0GGh2k6ALL8",
     "t": "Beginners training #1"
    },
    {
-    "id": "PNknbYguFEM",
-    "t": "Tenor Pan | Intro to Steelpan"
+    "id": "ZgJIiors6LI",
+    "t": "Learn how to play the steel drum (steel pan) beginner level lesson 1"
    }
   ]
  },
  "657": {
-  "u": 1797903115,
+  "u": 1798241690,
   "v": [
    {
     "id": "fn4YhHdhhUU",
     "t": "Beginning Bluegrass Banjo - Lesson 01 - For absolute beginners"
    },
    {
-    "id": "Tm4ZJWTQXng",
-    "t": "Absolute Beginner Banjo Course! // 30 Days of Banjo: Day 1"
+    "id": "-nAo2pn6Seg",
+    "t": "Simple Bluegrass Banjo Lesson | The Basics You Need To Start Playing!"
    },
    {
-    "id": "RwRl9PInCjs",
-    "t": "BEST Banjo For Beginners! (plus 3 Huge mistakes first time buyers make)"
+    "id": "Tm4ZJWTQXng",
+    "t": "Absolute Beginner Banjo Course! // 30 Days of Banjo: Day 1"
    }
   ]
  },
  "658": {
-  "u": 1797903120,
+  "u": 1798241695,
   "v": [
    {
     "id": "ON2Skxdu6T0",
     "t": "How To Learn the Didgeridoo"
    },
    {
-    "id": "fAS1YuILXew",
-    "t": "How to Play the Didgeridoo (Lesson 1: The Drone)"
+    "id": "F1hnDwjuLGM",
+    "t": "How To Play Didgeridoo For Absolute Beginners with AJ Block"
    },
    {
-    "id": "0XlEkeot7HM",
-    "t": "Playing a Didgeridoo (David Hudson)"
+    "id": "fAS1YuILXew",
+    "t": "How to Play the Didgeridoo (Lesson 1: The Drone)"
    }
   ]
  },
  "659": {
-  "u": 1797903125,
+  "u": 1798241699,
   "v": [
    {
     "id": "wV8cDpJa2f4",
@@ -11200,24 +11200,24 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "660": {
-  "u": 1797903129,
+  "u": 1798241702,
   "v": [
    {
-    "id": "NLy-KHz-gJQ",
-    "t": "Argentine Tango 8 Step Basic with Instructions"
+    "id": "qrdE4jqXq_k",
+    "t": "Beginner Argentine Tango Basics"
    },
    {
-    "id": "4OGZ91NOLEI",
-    "t": "5 Argentine Tango figures for beginners."
+    "id": "lkLCq2NothU",
+    "t": "Argentine Tango lesson 01"
    },
    {
-    "id": "bfOQNZbFfWo",
-    "t": "6 Tango Moves You Must Learn (In Order)"
+    "id": "9WyB6fnVsKk",
+    "t": "Beginner Argentine Tango Class Notes (Figures)"
    }
   ]
  },
  "661": {
-  "u": 1797903132,
+  "u": 1798241706,
   "v": [
    {
     "id": "3K62qZ2hGyw",
@@ -11228,38 +11228,38 @@ const BAKED_VIDEOS_EN = {
     "t": "Learn BELLY DANCE in 15 Minutes | Beginner Choreography Tutorial 💕"
    },
    {
-    "id": "yO_RSlE_efA",
-    "t": "How to Belly Dance at Home (BEGINNER TUTORIAL) - Jensuya Belly Dance"
+    "id": "nEZfZCjCeqI",
+    "t": "Full 25-minute BELLY DANCE class for Beginners! 🌸 #bellydance"
    }
   ]
  },
  "662": {
-  "u": 1797903136,
+  "u": 1798241710,
   "v": [
    {
-    "id": "FVXpDmo2yPU",
-    "t": "MISSION KIDS | BECKY TEACHES YOU HOW TO IRISH DANCE ☘️"
-   },
-   {
-    "id": "PM5uEllr21o",
-    "t": "20190907 Gretchens Wedding Irish Dance"
+    "id": "TLhNKcA1i4c",
+    "t": "Irish Dancing Beginner Reel"
    },
    {
     "id": "3N2RsCuzFPg",
     "t": "Learn Your First Irish Dance Jig: START HERE!"
+   },
+   {
+    "id": "595AKDailds",
+    "t": "LEARN an EASY Irish Jig Step for St. Patrick's Day #WatchMEjig"
    }
   ]
  },
  "663": {
-  "u": 1797903139,
+  "u": 1798241713,
   "v": [
    {
-    "id": "X4B6mbOX804",
-    "t": "The Only Guide You Need to Start Sim Racing in 2026."
+    "id": "QRAhEaBMm2M",
+    "t": "The Complete Sim Racing Beginner's Guide (2026) - Tips For iRacing, LMU, Assetto Corsa, GT7, & More"
    },
    {
-    "id": "ceet6WpG3HE",
-    "t": "20 Tips for Sim Racing Beginners"
+    "id": "Bp3yWZXQBeM",
+    "t": "How to Start Sim Racing | Complete Beginner's Guide (PC, PlayStation, Xbox)"
    },
    {
     "id": "zpasEmXy0Ec",
@@ -11268,41 +11268,41 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "664": {
-  "u": 1797903144,
+  "u": 1798241718,
   "v": [
-   {
-    "id": "Me4LLrlpMMA",
-    "t": "The Evolution of the Hack and Slash Genre"
-   },
    {
     "id": "ncetjs_6Zf8",
     "t": "How To Make A Good Hack & Slash"
    },
    {
-    "id": "jvcgIf4URXs",
-    "t": "Action Hack & Slash Games Are Making a BIG COMEBACK"
+    "id": "Me4LLrlpMMA",
+    "t": "The Evolution of the Hack and Slash Genre"
+   },
+   {
+    "id": "QtJJHy3ODAo",
+    "t": "10 Best Hack and Slash Games We REALLY Enjoyed"
    }
   ]
  },
  "665": {
-  "u": 1797903148,
+  "u": 1798241723,
   "v": [
    {
     "id": "3f6r_qH2M2E",
     "t": "The 10 Best Battle Royale Games, Ranked"
    },
    {
-    "id": "mk311zG1fwQ",
-    "t": "How to Play Fortnite Zero Build for Beginners (Step-by-Step Guide)"
-   },
-   {
     "id": "IyWGkmXB_xc",
     "t": "FORTNITE ⚡Ultimate Beginners Guide To Battle Royale"
+   },
+   {
+    "id": "mk311zG1fwQ",
+    "t": "How to Play Fortnite Zero Build for Beginners (Step-by-Step Guide)"
    }
   ]
  },
  "666": {
-  "u": 1797903153,
+  "u": 1798241726,
   "v": [
    {
     "id": "49SNTTS3yRs",
@@ -11319,7 +11319,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "667": {
-  "u": 1797903157,
+  "u": 1798241730,
   "v": [
    {
     "id": "MS5jByTX_pk",
@@ -11330,30 +11330,30 @@ const BAKED_VIDEOS_EN = {
     "t": "6 Month Cubing Progression - Complete Beginner to 15 seconds"
    },
    {
-    "id": "F_EEnPZKTBE",
-    "t": "The Roadmap to Go From Beginner ➜ Sub 10 FAST!"
+    "id": "Ir3BkmVePNQ",
+    "t": "Solve the Rubik's Cube UNDER 60 SECONDS! (Beginner Method)"
    }
   ]
  },
  "668": {
-  "u": 1797903161,
+  "u": 1798241735,
   "v": [
    {
-    "id": "qVjo0gDl1Dk",
-    "t": "How to Play Carrom"
+    "id": "TnN0bHhbEHw",
+    "t": "Carrom shots for Beginners | Basic carrom shots | Part 2"
    },
    {
     "id": "dXgCLHPBcSA",
     "t": "Carrom Board Explained for New Players (Step-by-Step Guide!)"
    },
    {
-    "id": "TdrJS-TIznE",
-    "t": "TEN BASIC SHOTS FOR BEGINNERS || STREET CARROM || CARROM TEACHING CHANNEL ||"
+    "id": "R0inyabgB-Y",
+    "t": "Carrom Board Game Rules & Instructions | Learn How To Play Carrom Game"
    }
   ]
  },
  "669": {
-  "u": 1797903165,
+  "u": 1798241739,
   "v": [
    {
     "id": "45n4grIhx_I",
@@ -11370,7 +11370,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "670": {
-  "u": 1797903170,
+  "u": 1798241743,
   "v": [
    {
     "id": "13K131y5vxw",
@@ -11387,24 +11387,24 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "671": {
-  "u": 1797903175,
+  "u": 1798241748,
   "v": [
+   {
+    "id": "mg5GrZjK-5U",
+    "t": "I Raised a Mail-Order Ant Colony from 1 to 1,000 Ants"
+   },
+   {
+    "id": "7NMFuaDvQMg",
+    "t": "I MADE the COOLEST ANT FARM! | D colony"
+   },
    {
     "id": "o1421IyFKuU",
     "t": "How to Raise an Ant Colony 101 | The Ultimate Guide to Keeping Pet Ants"
-   },
-   {
-    "id": "paidRlLIEb4",
-    "t": "How To START Ant Keeping"
-   },
-   {
-    "id": "T88jTaJBraQ",
-    "t": "How to Start an Ant Colony the Right Way (Most Beginners Get This Wrong)"
    }
   ]
  },
  "672": {
-  "u": 1797903178,
+  "u": 1798241751,
   "v": [
    {
     "id": "AJHcmjBLxMM",
@@ -11421,32 +11421,32 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "673": {
-  "u": 1797903183,
+  "u": 1798241754,
   "v": [
-   {
-    "id": "J-EuU3KxrH0",
-    "t": "What You Need to Know Before Getting a Budgie! *THE TRUTH About Budgies as Pets*"
-   },
    {
     "id": "t_Q7WMntlMo",
     "t": "How to take Care of a Parakeet | Beginner's Guide to Pet Birds"
    },
    {
-    "id": "a4mNH27i8Hs",
-    "t": "Finches for beginners Top 10 Tips"
+    "id": "J-EuU3KxrH0",
+    "t": "What You Need to Know Before Getting a Budgie! *THE TRUTH About Budgies as Pets*"
+   },
+   {
+    "id": "fxzy-OrUFRI",
+    "t": "How to care for your Finches"
    }
   ]
  },
  "674": {
-  "u": 1797903186,
+  "u": 1798241758,
   "v": [
-   {
-    "id": "45dbz3uGF6k",
-    "t": "things you NEED to know BEFORE getting a turtle (watch this before you buy one)"
-   },
    {
     "id": "li2wWDyv1Tk",
     "t": "Top 5 Turtles For Beginner AND Expert Keepers"
+   },
+   {
+    "id": "45dbz3uGF6k",
+    "t": "things you NEED to know BEFORE getting a turtle (watch this before you buy one)"
    },
    {
     "id": "yw-daYhMdhU",
@@ -11455,46 +11455,42 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "675": {
-  "u": 1797903190,
+  "u": 1798241762,
   "v": [
    {
     "id": "vkxggodZzqc",
     "t": "How to get started in Dog Agility | Dog Tips and Tricks"
    },
    {
-    "id": "pYIzl8OivcU",
-    "t": "Teach Basic Agility To Your Dog At Home"
-   },
-   {
     "id": "AzGZx7LdWD0",
     "t": "Teach Your Dog the Weave Poles! - In Four Steps! - Dog Agility"
+   },
+   {
+    "id": "T8EY6dpion8",
+    "t": "NO EQUIPMENT AGILITY FOUNDATION EXERCISES FOR DOGS AND PUPPIES | Start here before starting agility"
    }
   ]
  },
  "676": {
-  "u": 1797903195,
+  "u": 1798241767,
   "v": [
    {
-    "id": "Dv-jFov4n90",
-    "t": "Washington DC Cherry Blossom Guide for Visitors 🌸"
+    "id": "-D0sd7rzpLA",
+    "t": "How to Hanami: A Beginner’s Guide to Cherry Blossoms Viewing in Japan"
    },
    {
-    "id": "URElx9A-0nk",
-    "t": "Cherry Blossom Viewing over the Centuries: Cherry Blossoms in Japanese Culture"
+    "id": "VBZIhTT_lIA",
+    "t": "How to See Cherry Blossoms in Japan 🌸 |  MUST-KNOW Tips, Advice from a Local"
    },
    {
-    "id": "KMG90JHyfL8",
-    "t": "Japan Cherry Blossom Guide (2027) | Everything You Need To Know!"
+    "id": "4bP-FeY3H8k",
+    "t": "Nobody Warned Me About These 5 Cherry Blossom Season Mistakes in Japan—So I Will"
    }
   ]
  },
  "677": {
-  "u": 1797903198,
+  "u": 1798241772,
   "v": [
-   {
-    "id": "MAYRJkJBftI",
-    "t": "The best autumn watercolor leaves I ever painted and yet it got no views!"
-   },
    {
     "id": "3boYYnydwP8",
     "t": "RIDICULOUSLY EASY Watercolor Autumn Leaves 🍂"
@@ -11502,28 +11498,32 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "ZioU_-NKv78",
     "t": "The 12 BEST Places To See Fall Foliage In The US | STUNNING American Fall Destinations"
+   },
+   {
+    "id": "JWva5AaDkXw",
+    "t": "The Real Reason Leaves Change Color In the Fall"
    }
   ]
  },
  "678": {
-  "u": 1797903202,
+  "u": 1798241777,
   "v": [
    {
     "id": "7vR4y-Ub6-M",
     "t": "20 Things I Wish I knew BEFORE Visiting Europe Christmas Markets!"
    },
    {
-    "id": "fg3yUEcJweA",
-    "t": "9 Days, 9 Countries, 9 Christmas Markets (part 1)"
-   },
-   {
     "id": "Ybin9LslZYY",
     "t": "8 Mistakes Americans Make at German Christmas Markets! 🇩🇪"
+   },
+   {
+    "id": "Wm3xuedeeUk",
+    "t": "What €100 Gets You at a German Christmas Market"
    }
   ]
  },
  "679": {
-  "u": 1797903206,
+  "u": 1798241781,
   "v": [
    {
     "id": "kpEAl4p2n18",
@@ -11540,7 +11540,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "680": {
-  "u": 1797903210,
+  "u": 1798241785,
   "v": [
    {
     "id": "mwXvvh6XXa0",
@@ -11557,7 +11557,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "681": {
-  "u": 1797903214,
+  "u": 1798241790,
   "v": [
    {
     "id": "GB0inpoti_4",
@@ -11568,13 +11568,13 @@ const BAKED_VIDEOS_EN = {
     "t": "KOKESHI: From Folk Art to Art Toy"
    },
    {
-    "id": "Y1lqRp2JhJA",
-    "t": "Kokeshi Dolls"
+    "id": "rpsI2H5iNKk",
+    "t": "Kokeshi Dolls: More Than Just a Souvenir // JMC305 Video"
    }
   ]
  },
  "682": {
-  "u": 1797903217,
+  "u": 1798241794,
   "v": [
    {
     "id": "00MCbBL48xU",
@@ -11591,7 +11591,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "683": {
-  "u": 1797903221,
+  "u": 1798241798,
   "v": [
    {
     "id": "9q7zo2d91f4",
@@ -11608,15 +11608,15 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "684": {
-  "u": 1797903224,
+  "u": 1798241801,
   "v": [
    {
     "id": "pagPuiuA9cY",
     "t": "How To Sharpen A Knife In About 5 Minutes With ONE Stone | EVERYTHING YOU NEED TO KNOW FAST! 2023"
    },
    {
-    "id": "h6faatE8b9Q",
-    "t": "How to Sharpen a Knife with a Whetstone – Sharpening Dull Kitchen Knife to Extremely Sharp"
+    "id": "j0t_zRcQWVs",
+    "t": "5 Knife Sharpening Tips For Beginners"
    },
    {
     "id": "yLlPiBSP_1U",
@@ -11625,7 +11625,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "685": {
-  "u": 1797903229,
+  "u": 1798241806,
   "v": [
    {
     "id": "VKBNDzCLzK8",
@@ -11642,8 +11642,12 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "686": {
-  "u": 1797903232,
+  "u": 1798241811,
   "v": [
+   {
+    "id": "YabMHZ_DiDA",
+    "t": "New to Watchmaking ? Setting Realistic Expectations"
+   },
    {
     "id": "4tl7xNPvmyM",
     "t": "Complete Beginner Watchmaking Tool Buying Guide"
@@ -11651,32 +11655,28 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "qeTGKTUNGvE",
     "t": "$2 Master Watch Tinkering and Repair at 50-year-old Shop"
-   },
-   {
-    "id": "YabMHZ_DiDA",
-    "t": "New to Watchmaking ? Setting Realistic Expectations"
    }
   ]
  },
  "687": {
-  "u": 1797903237,
+  "u": 1798241815,
   "v": [
    {
-    "id": "VojZiMdiBIQ",
-    "t": "Repairing a Split Table Top on Antique Furniture, a Fixing Furniture Restoration"
+    "id": "TdBMaNcuzPA",
+    "t": "How To Restore Furniture: A Beginner's Guide"
    },
    {
-    "id": "zqlNOQAUxQQ",
-    "t": "Wood Glue Mess! Bad Furniture Repair & How to Fix It #6 - Real Time Restoration by Fixing Furniture"
+    "id": "i_scjfRqcDI",
+    "t": "Furniture Refinishing for Beginners: The 10 Tools You Actually Need"
    },
    {
-    "id": "Kp2_ZCL7xnI",
-    "t": "Stop Stripping Old Furniture! Furniture Doesn't Always Need Refinishing"
+    "id": "O-DEF14yhGU",
+    "t": "Furniture Repair 101 - Thomas Johnson Antique Furniture Restoration"
    }
   ]
  },
  "688": {
-  "u": 1797903241,
+  "u": 1798241820,
   "v": [
    {
     "id": "VybzXU1dYk4",
@@ -11687,30 +11687,30 @@ const BAKED_VIDEOS_EN = {
     "t": "Formula 1, Explained for Rookies"
    },
    {
-    "id": "zYpKWBXhcik",
-    "t": "Everything You Need To Know About Formula One | Race, Rules & Details | F1 Explained"
+    "id": "AmBczHsWjZg",
+    "t": "How To Watch Formula 1 FOR BEGINNERS | F1 Explained!"
    }
   ]
  },
  "689": {
-  "u": 1797903244,
+  "u": 1798241825,
   "v": [
    {
     "id": "Rh_3D209fLg",
     "t": "How to Start Watching Boxing"
    },
    {
-    "id": "eWQTR3wlZuw",
-    "t": "Boxing Film Study for Beginners: Best Practices, Shortcuts, and Exercises for Observational Learning"
-   },
-   {
     "id": "lFRmkDtJyjQ",
     "t": "How to Start Boxing (Must Watch)"
+   },
+   {
+    "id": "TCu4S6kuVCE",
+    "t": "The Rules of Boxing - EXPLAINED!"
    }
   ]
  },
  "690": {
-  "u": 1797903249,
+  "u": 1798241829,
   "v": [
    {
     "id": "8IBRROYhVMw",
@@ -11727,7 +11727,7 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "691": {
-  "u": 1797903254,
+  "u": 1798241833,
   "v": [
    {
     "id": "PoRF_X_ei_8",
@@ -11738,35 +11738,31 @@ const BAKED_VIDEOS_EN = {
     "t": "Guess All the 195 Flags of the World 🚩 | Guess the Country Flag Quiz 2024"
    },
    {
-    "id": "dp_rHOfhuUs",
-    "t": "Guess All the 196 Flags of the World! | Guess the Flag Quiz 🚩🌎"
+    "id": "FHd1Ecsebqg",
+    "t": "🌍 Guess the Country Flag – Fun Learning Quiz for Kids!"
    }
   ]
  },
  "692": {
-  "u": 1797903258,
+  "u": 1798241838,
   "v": [
    {
     "id": "t50m8i9lhdY",
     "t": "Organizing My ENTIRE Sticker Collection"
    },
    {
-    "id": "VRttr5pgkIM",
-    "t": "reorganising my ENTIRE sticker collection"
-   },
-   {
     "id": "vcJ7o3Dk_KE",
     "t": "Watch This Before You Buy 2026 Panini FIFA World Cup Soccer Stickers | What To Chase & How To Buy"
+   },
+   {
+    "id": "VRttr5pgkIM",
+    "t": "reorganising my ENTIRE sticker collection"
    }
   ]
  },
  "693": {
-  "u": 1797903262,
+  "u": 1798241841,
   "v": [
-   {
-    "id": "VB5_tU_YfLc",
-    "t": "How I Take Product Photos | Small Business Photography Tips and Behind the Scenes!"
-   },
    {
     "id": "6FqqxHcAs14",
     "t": "Toy Photography for Beginners"
@@ -11774,28 +11770,32 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "V7z7BAZdt2M",
     "t": "PHOTOGRAPHY BASICS in 10 MINUTES"
+   },
+   {
+    "id": "82bt_1_HMOA",
+    "t": "13 Creative Exercises for Photographers"
    }
   ]
  },
  "694": {
-  "u": 1797903266,
+  "u": 1798241846,
   "v": [
-   {
-    "id": "6_5avMAcByg",
-    "t": "Guide to taking AMAZING Self Portraits (without wanting to pull your hair out)"
-   },
    {
     "id": "ujQjJRlMG_w",
     "t": "5 Self Portrait Photography Tips: Camera Setup, Ideas & More"
    },
    {
-    "id": "sXZWuNo6yps",
-    "t": "Self-Portraits in Small Home Studio, Window Light and LED"
+    "id": "6_5avMAcByg",
+    "t": "Guide to taking AMAZING Self Portraits (without wanting to pull your hair out)"
+   },
+   {
+    "id": "Z6_XUPfWkiM",
+    "t": "How To Start PORTRAIT Photography In 2025 | SunnyJeePhoto"
    }
   ]
  },
  "695": {
-  "u": 1797903270,
+  "u": 1798241850,
   "v": [
    {
     "id": "1o_uHSU0J8E",
@@ -11812,15 +11812,15 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "696": {
-  "u": 1797903275,
+  "u": 1798241854,
   "v": [
    {
-    "id": "h9MchpQnyFs",
-    "t": "How to Make Ita Bags for Beginners in 2026! | Ita Bag Manufacturing 101"
+    "id": "210mu02Kzk8",
+    "t": "Making an ITA BAG for my favourite film!! DIY badges, keychains and MORE!"
    },
    {
-    "id": "ZzzFnnkSclA",
-    "t": "The Ita Bag Debate"
+    "id": "55brAXtUwNU",
+    "t": "let's make an ita bag! my personal process + some tips i've learned ˖✦"
    },
    {
     "id": "x9bpBVIgW3c",
@@ -11829,177 +11829,177 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "697": {
-  "u": 1797903280,
+  "u": 1798241859,
   "v": [
+   {
+    "id": "N_MKGMaxRNQ",
+    "t": "10 Things I Learned My 1st Year In Sports Cards"
+   },
    {
     "id": "VXD4CMaV7R4",
     "t": "The ULTIMATE Beginner's Guide to Collecting Pokémon Cards"
    },
    {
-    "id": "Hy0ADT3U1qE",
-    "t": "Sports Card Investing & Collecting for Beginners (2026) Everything You Need to Know!"
-   },
-   {
-    "id": "N_MKGMaxRNQ",
-    "t": "10 Things I Learned My 1st Year In Sports Cards"
+    "id": "-3B40fGrwqU",
+    "t": "SPORTS CARDS 101: BEGINNER TIPS FOR SPORTS CARD COLLECTORS"
    }
   ]
  },
  "698": {
-  "u": 1797903284,
+  "u": 1798241864,
   "v": [
    {
-    "id": "GuY1e19KzAY",
-    "t": "100 GACHAPON Capsule Toys in AKIHABARA - TOKYO, JAPAN 🇯🇵"
+    "id": "Lmi3TInCyQw",
+    "t": "Cyn Workshop | Neko Neko Japan Capsule Toy Outlet"
    },
    {
-    "id": "7g1c8OqxDBw",
-    "t": "HOW TO START COLLECTING #fyp #hottoys #collection #actionfigures #collecting #marvel #spiderman"
+    "id": "JLiyd-Lxyhw",
+    "t": "Casio ring watches and more!"
    },
    {
-    "id": "a_y4ZUZr-_M",
-    "t": "MYSTERY Godzilla Capsule Toys! Which One Will I Get?! 😱 #shorts"
+    "id": "So3TZtTpUrY",
+    "t": "Cyn Workshop | Capsule Toys Short"
    }
   ]
  },
  "699": {
-  "u": 1797903287,
+  "u": 1798241867,
   "v": [
    {
-    "id": "jaDQ6S6p6Wk",
-    "t": "Homebrewing for Beginners: How to Make Beer at Home"
+    "id": "Voi7kOKxoss",
+    "t": "HOME BREWING 101: How to Brew Beer at Home [The Beginner's Guide]"
+   },
+   {
+    "id": "kvKCVD50Ybk",
+    "t": "How to make great beer in 3 easy steps - Homebrewing made simple"
    },
    {
     "id": "Kl-0whasOoU",
     "t": "HOME BREWERY : HOW TO MAKE COLA AT HOME"
-   },
-   {
-    "id": "Voi7kOKxoss",
-    "t": "HOME BREWING 101: How to Brew Beer at Home [The Beginner's Guide]"
    }
   ]
  },
  "700": {
-  "u": 1797903291,
+  "u": 1798241872,
   "v": [
-   {
-    "id": "cy7906RnYME",
-    "t": "Beginner Fountain Pen Inks"
-   },
    {
     "id": "WRluyGloQB4",
     "t": "7 Fountain Pen Inks You Can Actually Use at Work"
    },
    {
-    "id": "OYJIHnX_1Qg",
-    "t": "fountain pen inks 101 ✥ basics and ink/pen tour!"
+    "id": "cy7906RnYME",
+    "t": "Beginner Fountain Pen Inks"
+   },
+   {
+    "id": "iBa4nExQGT4",
+    "t": "Fountain Pen Inks: Everything You Need To Know"
    }
   ]
  },
  "701": {
-  "u": 1797903295,
+  "u": 1798241876,
   "v": [
    {
-    "id": "0MWRG2UGZAg",
-    "t": "Castle of the Hidden Seal Walkthrough WorldEscapeGames"
+    "id": "Mz7tLgrAQG4",
+    "t": "Wax Seals for Beginners - A Complete Step-by-Step Guide"
    },
    {
-    "id": "Mt1Fc6GJV5Y",
-    "t": "NEW UPDATE SACRED SEAL SKILL HERO | CASTLE CLASH"
+    "id": "u0e5EFbG_9A",
+    "t": "Dunvegan Castle Seal Trips"
    },
    {
-    "id": "qKNN_UMoQkQ",
-    "t": "How to Castle | Chess Basics"
+    "id": "onQLfNEdDz0",
+    "t": "seal castle 64"
    }
   ]
  },
  "702": {
-  "u": 1797903300,
+  "u": 1798241880,
   "v": [
    {
-    "id": "Smpn2p488TE",
-    "t": "Prepper Books: Overview of A Navy Seal’s Bug-in Guide | plus some gear! "
-   },
-   {
-    "id": "a9o1DzYA_kA",
-    "t": "Finding Survival Books That Are Actually WORTH Buying"
+    "id": "3BbfNKX34X0",
+    "t": "Railway books that I read | books for railway modellers| Technical, historical details"
    },
    {
     "id": "UnqU4exyU1s",
     "t": "A Prepping Book That is Usefull? A Navy SEAL's Bug-In Guide Review"
+   },
+   {
+    "id": "pI76FrZP9EA",
+    "t": "Getting Started With Train Sets & Model Railways | 2026 Beginner's Guide"
    }
   ]
  },
  "703": {
-  "u": 1797903305,
+  "u": 1798241884,
   "v": [
    {
     "id": "I-nLDznr-tI",
     "t": "New to ASMR? Click Here!"
    },
    {
-    "id": "hktoQV3TKvk",
-    "t": "How to get your first Tingle (asmr for dummies!)"
-   },
-   {
     "id": "7AyJEQmpOOo",
     "t": "So You Want To Be an ASMRtist"
+   },
+   {
+    "id": "UggfQ80AIus",
+    "t": "Trying ASMR for the first time!!"
    }
   ]
  },
  "704": {
-  "u": 1797903310,
+  "u": 1798241889,
   "v": [
    {
-    "id": "2MaOjCAnPn4",
-    "t": "The Art of a Quiet Mind with Positive Psychology ( Audiobook )"
+    "id": "TlV_tehrTFs",
+    "t": "How to Talk to Anyone Book Summary 📖 || Graded Reader || Improve Your English Fluency ✅️|| Audiobook"
    },
    {
-    "id": "YAlR5VWgvNM",
-    "t": "Jane Eyre story - Audiobook - learn English through story - Level 1 | story with subtitles."
+    "id": "p2X2FKavkLY",
+    "t": "How To Listen To Audiobooks as a Beginner (Top Audiobook Tips for Beginners)"
    },
    {
-    "id": "Heo96fQPtc0",
-    "t": "The Secret Garden | Full Audiobook unabridged | Yorkshire English * relax * asmr * sleep audiobook"
+    "id": "GPVPFp2AHrY",
+    "t": "The Power of Not Reacting: How to Control Your Emotions (Audiobook)"
    }
   ]
  },
  "705": {
-  "u": 1797903315,
+  "u": 1798241892,
   "v": [
    {
     "id": "R9Uu0JtvyMg",
     "t": "The Ultimate Guide to Master Short-Form Video Editing! (Easy Guide)"
    },
    {
-    "id": "wi3j31icmX4",
-    "t": "How to Start Short Form Content - Beginner's Guide to TikTok and Instagram"
+    "id": "udUXgrharEI",
+    "t": "Storytelling for Short Form Video: Create Attention-Grabbing Content!"
    },
    {
-    "id": "1EAus8qZeyM",
-    "t": "How to Make a YouTube Short - Complete Beginner Guide"
+    "id": "2NamVSMWHu0",
+    "t": "How To Make TikTok Videos (The COMPLETE Guide For Beginners!)"
    }
   ]
  },
  "706": {
-  "u": 1797903318,
+  "u": 1798241896,
   "v": [
    {
-    "id": "3k6Kw7PjhCs",
-    "t": "Super Easy and Quick Journal Idea - Paper Fans"
-   },
-   {
-    "id": "MXITTbeLDfA",
-    "t": "JOURNALING FOR BEGINNERS ✨» Easy + Effortless \"How To\" Guide for Starting A Journal Today"
+    "id": "r1K88bEMQbI",
+    "t": "Diary Of A Wimpy Kid: Cryophobia | Fan Fiction"
    },
    {
     "id": "KWWiAs5ZDV8",
     "t": "Diary Of A Wimpy Kid: The Box | Fan Fiction"
+   },
+   {
+    "id": "86C28FqTWYs",
+    "t": "The Apothecary Diaries S2 React To Future [🇷🇺/🇬🇧] // Gacha React // The Apothecary"
    }
   ]
  },
  "707": {
-  "u": 1797903323,
+  "u": 1798241900,
   "v": [
    {
     "id": "A_ZJ6WFHSmg",
@@ -12010,72 +12010,72 @@ const BAKED_VIDEOS_EN = {
     "t": "How to Start Stamp Collecting! What do You Really Need?"
    },
    {
-    "id": "2Gq6IqYo66I",
-    "t": "How to Start Your Stamp Collection Today!"
+    "id": "xY60eKIDmOA",
+    "t": "Are Your Stamps Worth Money? Here’s How To Tell"
    }
   ]
  },
  "708": {
-  "u": 1797903327,
+  "u": 1798241904,
   "v": [
+   {
+    "id": "iYOIchicJoY",
+    "t": "The Ultimate Beginner's Guide to Cassettes"
+   },
    {
     "id": "2J3qtgqFXGc",
     "t": "Cassette Tapes - Beginners Guide!"
    },
    {
-    "id": "apKagpW8dtA",
-    "t": "Cassette Decks for Dummies"
-   },
-   {
-    "id": "WNsN5hsfkBs",
-    "t": "A BEGINNER'S GUIDE TO CASSETTE TAPES - The Cassette Comeback and How it's BETTER the Second Time!"
+    "id": "h_eGBOKuCDI",
+    "t": "Avoid these 4 mistakes when buying used cassettes!"
    }
   ]
  },
  "709": {
-  "u": 1797903331,
+  "u": 1798241907,
   "v": [
    {
     "id": "Z3Vwx6eySwY",
     "t": "The Ultimate Beginner Guide To Model Cars"
    },
    {
-    "id": "CvIW61FV1gg",
-    "t": "My 5 Tips For Diecast Collecting"
-   },
-   {
     "id": "agJz2zNiRZk",
     "t": "Beginner's 🔰 Guide for 1/64 Scale Collector Grade Model Cars!"
+   },
+   {
+    "id": "CvIW61FV1gg",
+    "t": "My 5 Tips For Diecast Collecting"
    }
   ]
  },
  "710": {
-  "u": 1797903336,
+  "u": 1798241911,
   "v": [
    {
     "id": "2DVbargQCaY",
     "t": "The First, EASY Step To Draw Bodies (For Beginners)"
    },
    {
-    "id": "jAiIQqSmZiw",
-    "t": "How To Draw PEOPLE For Beginners - Fundamentals Urban Sketching Guide"
+    "id": "obBddxHG_fk",
+    "t": "How To Start Sculpting"
    },
    {
-    "id": "ip_EI4pvx1k",
-    "t": "How to go from drawing BOXES to BODIES"
+    "id": "nhDFQGOrEuQ",
+    "t": "HOW TO DRAW ANATOMY | breaking down the steps to drawing bodies 🌱"
    }
   ]
  },
  "711": {
-  "u": 1797903339,
+  "u": 1798241915,
   "v": [
    {
-    "id": "LJdBf39mw2Q",
-    "t": "Maneki-neko Explained in 4 minutes !! Japanese Luck Attracting Cat"
+    "id": "qx6Jke6sTDA",
+    "t": "Lucky charm fortune Chinese cat - waves you good luck!"
    },
    {
-    "id": "Q8_OHlwNmZE",
-    "t": "Casio G-Shock Japanese Good Luck Charm maneki neko Collection | DW5600TMN | GA100TMN"
+    "id": "KDJfBN9mu70",
+    "t": "Lucky Cat"
    },
    {
     "id": "l4nv62M_B6c",
@@ -12084,58 +12084,58 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "712": {
-  "u": 1797903343,
+  "u": 1798241919,
   "v": [
    {
-    "id": "Hy0ADT3U1qE",
-    "t": "Sports Card Investing & Collecting for Beginners (2026) Everything You Need to Know!"
+    "id": "VXD4CMaV7R4",
+    "t": "The ULTIMATE Beginner's Guide to Collecting Pokémon Cards"
    },
    {
     "id": "A2LVtEvlnVU",
     "t": "Zero Dam ALL Keycards Guide // Delta Force Operations Best Keycards"
    },
    {
-    "id": "cc7az5hQ91c",
-    "t": "🔥 Zero Dam Card Farming – Fast, Fun, and FULL of Loot!"
+    "id": "Hy0ADT3U1qE",
+    "t": "Sports Card Investing & Collecting for Beginners (2026) Everything You Need to Know!"
    }
   ]
  },
  "713": {
-  "u": 1797903348,
+  "u": 1798241923,
   "v": [
    {
     "id": "R7io1MUJ_BI",
     "t": "DIY Vintage Ephemera: Create Paper Clusters, PET Tapes & Vintage Patina for Junk Journals"
    },
    {
-    "id": "PrPoywV96rc",
-    "t": "Vintage Effect Embellishments Ephemera Using Wax Paper Junk Journal and Paper Crafts"
-   },
-   {
     "id": "QNlM0f1aAmM",
     "t": "EASY Journal Ephemera / Craft With Me - DIY Vintage Style - Digital Collage Club / Tim Holtz Dies"
+   },
+   {
+    "id": "q0tadYod_Uo",
+    "t": "Vintage Ephemera Ideas for Junk Journals - Using your Vintage Cheques and Papers"
    }
   ]
  },
  "714": {
-  "u": 1797903353,
+  "u": 1798241927,
   "v": [
    {
     "id": "c2Obm2cSUSc",
     "t": "Avoid THESE Beginner MISTAKES! When Buying Your FIRST Keycaps!"
    },
    {
-    "id": "krR6P_i69r4",
-    "t": "give me 15 minutes, and i'll explain every keycap..."
+    "id": "JEu4S4SGcgs",
+    "t": "Mechanical keyboard keycap sizes & profiles SIMPLIFIED"
    },
    {
-    "id": "9P74eCU19d0",
-    "t": "I Wish I Had Known This Before I Bought My First Custom Mechanical Keyboard | Beginners Guide"
+    "id": "kFKZY90wWLg",
+    "t": "What keycaps do you buy in 2023? (BUDGET FRIENDLY)"
    }
   ]
  },
  "715": {
-  "u": 1797903358,
+  "u": 1798241931,
   "v": [
    {
     "id": "bId35hOCOwA",
@@ -12146,13 +12146,13 @@ const BAKED_VIDEOS_EN = {
     "t": "How to Start a Fine Mineral Collection for Beginners"
    },
    {
-    "id": "KB-2pO7pSK8",
-    "t": "Mineral Identification"
+    "id": "Shz_PuepsQ0",
+    "t": "How to Start Mineral Collecting: A Better Way To Start Your Collection"
    }
   ]
  },
  "716": {
-  "u": 1797903363,
+  "u": 1798241935,
   "v": [
    {
     "id": "bCSwhtiqD2A",
@@ -12163,35 +12163,31 @@ const BAKED_VIDEOS_EN = {
     "t": "The 7 Levels of the Best Cooperative Board Games"
    },
    {
-    "id": "5PkO0EorDW0",
-    "t": "Top 10 Cooperative Board Games of All-Time (JT edition)"
+    "id": "LKubicmquj0",
+    "t": "The Ultimate Cooperative Board Games Guide 2026: 20 Games for Every Type of Player"
    }
   ]
  },
  "717": {
-  "u": 1797903368,
+  "u": 1798241939,
   "v": [
    {
-    "id": "4ZYCWUxBjCM",
-    "t": "Nucleum Board Game Unboxing & Component Overview, Heavy Euro from Board & Dice"
+    "id": "nmtLxR-X1ys",
+    "t": "Top 10 Heavy Euro Board Games"
+   },
+   {
+    "id": "Y6grD02Rmig",
+    "t": "Top 10 Epic Euro Games - with Tom Vasel"
    },
    {
     "id": "xtMd_Ct0pCE",
     "t": "Top 10 Euro Solo Board Games:  2025 Update - Straight Up Solo with John LaRuffa"
-   },
-   {
-    "id": "XjMVQkB6JRY",
-    "t": "Top 10 Thematic Euro Games"
    }
   ]
  },
  "718": {
-  "u": 1797903372,
+  "u": 1798241944,
   "v": [
-   {
-    "id": "crEXyYdeDWM",
-    "t": "What is deck building? + My top 10 deck building games! | BOARD GAME 101"
-   },
    {
     "id": "EKiCDMQv2UU",
     "t": "These are my favorite deck building board games! What are yours ?"
@@ -12199,11 +12195,15 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "7-v3Oj9ofFc",
     "t": "How to design a DECK BUILDING board game"
+   },
+   {
+    "id": "crEXyYdeDWM",
+    "t": "What is deck building? + My top 10 deck building games! | BOARD GAME 101"
    }
   ]
  },
  "719": {
-  "u": 1797903375,
+  "u": 1798241948,
   "v": [
    {
     "id": "jic0yrOxyDk",
@@ -12214,30 +12214,30 @@ const BAKED_VIDEOS_EN = {
     "t": "What is a Legacy Game?"
    },
    {
-    "id": "DRgsPZTQU_o",
-    "t": "Legacy of Yu in about 3 minutes"
+    "id": "SSoL0c_K4jc",
+    "t": "Top 10 Best Campaign & Legacy Board Games Ever: Best of All Time Ranked!"
    }
   ]
  },
  "720": {
-  "u": 1797903380,
+  "u": 1798241953,
   "v": [
    {
     "id": "XpT89rGbDAQ",
     "t": "5 Fun Two Player Abstract Board Games for New Gamers"
    },
    {
-    "id": "uY3OKhMa0XY",
-    "t": "Top 10 Multiplayer Abstract Games with Tom Vasel"
+    "id": "6vYEHdjlw3g",
+    "t": "How to Play Collapsi: NEW two player abstract game with playing cards!"
    },
    {
-    "id": "d_2vXJ1mDn8",
-    "t": "A classic two-player abstract strategy game that deserves more attention: Lines of Action!"
+    "id": "uY3OKhMa0XY",
+    "t": "Top 10 Multiplayer Abstract Games with Tom Vasel"
    }
   ]
  },
  "721": {
-  "u": 1797903384,
+  "u": 1798241958,
   "v": [
    {
     "id": "ovOP-CPogQo",
@@ -12254,42 +12254,46 @@ const BAKED_VIDEOS_EN = {
   ]
  },
  "722": {
-  "u": 1797903389,
+  "u": 1798241961,
   "v": [
    {
-    "id": "kOl5FTrz7v4",
-    "t": "Over 13 SOLO TTRPGs that Aren't Just Journals!"
+    "id": "edGC97xaV94",
+    "t": "How to pick your first solo TTRPG"
    },
    {
-    "id": "X13_aEHQnY4",
-    "t": "So You Want to Solo?  A Beginner's Guide to Solo RPGs!"
+    "id": "ZKCbBu0p4pc",
+    "t": "Solo TTRPG's for Beginners: and where to start? (2026)"
    },
    {
-    "id": "i7ByDNHcbGg",
-    "t": "The ONLY thing you need to play Solo TTRPGs"
+    "id": "PqoPn_gHIh8",
+    "t": "Solo RPGs: How to Get Started (Advice for Beginners)"
    }
   ]
  },
  "723": {
-  "u": 1797903393,
+  "u": 1798241965,
   "v": [
    {
     "id": "n6v8lEhslBg",
     "t": "Starting Historical Wargaming In 2026? 10 Wargames For You To Try!"
    },
    {
-    "id": "cwO-R4550Uo",
-    "t": "How to Wargame for CHEAP (not Warhammer)"
+    "id": "juoP9sPMWHQ",
+    "t": "If I Was Starting WARGAMING in 2024"
    },
    {
-    "id": "FvLr_cGSXOw",
-    "t": "6 Tips for Getting Started in Napoleonic Wargaming"
+    "id": "d0kpnyloy5k",
+    "t": "How to Start WW2 Wargaming (for free)"
    }
   ]
  },
  "724": {
-  "u": 1797903398,
+  "u": 1798241969,
   "v": [
+   {
+    "id": "KJPPlTQrqOY",
+    "t": "What is Shippo and How Does it Work?"
+   },
    {
     "id": "EHqAU0xNaMM",
     "t": "Get started with Shippo | Full guide"
@@ -12297,15 +12301,11 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "hV0p-EkgC4E",
     "t": "Shippo Tutorial for Beginners | Step-by-Step Guide to Streamlining Your Shipping Process 2026"
-   },
-   {
-    "id": "kABe7CdCe8Y",
-    "t": "Get started with Shippo | Quick start"
    }
   ]
  },
  "725": {
-  "u": 1797903402,
+  "u": 1798241973,
   "v": [
    {
     "id": "B5HQ_3ynLQg",
@@ -12316,13 +12316,13 @@ const BAKED_VIDEOS_EN = {
     "t": "Urushi Craft for Beginners: Tutorial 1. Fuki-Urushi Wooden Fountain Pen"
    },
    {
-    "id": "4oTIanwZQ80",
-    "t": "Urushi Tutorial for Beginners: Lesson 1.  The Types of Urushi Paint"
+    "id": "wQtLPDrh4tA",
+    "t": "Urushi Tools for Beginners: Starter Kit"
    }
   ]
  },
  "726": {
-  "u": 1797903407,
+  "u": 1798241978,
   "v": [
    {
     "id": "y40cudjj76o",
@@ -12333,35 +12333,31 @@ const BAKED_VIDEOS_EN = {
     "t": "Easy Kumihimo Bracelet | How to use a Kumihimo Disk | diy | Beginners | Arts and Crafts"
    },
    {
-    "id": "OGhJRM8sRmA",
-    "t": "Easy Kumihimo For The Beginner Part I"
+    "id": "AIFXhcaNJFs",
+    "t": "These Are The Top 4 Kumihimo Braiding Patterns for Beginners"
    }
   ]
  },
  "727": {
-  "u": 1797903410,
+  "u": 1798241983,
   "v": [
    {
     "id": "CsTYgUhooaU",
     "t": "Plum Blossom Knot (Ume Musubi) - Japanese Mizuhiki Paper Cord Knt"
    },
    {
-    "id": "R9KglVbJ5qQ",
-    "t": "How to Make Mizuhiki (UMEMUSUBI) in English"
+    "id": "harCSiLcBoQ",
+    "t": "Abalone knot 2 - Japanese paper cord craft"
    },
    {
-    "id": "N9gWAY8kXZs",
-    "t": "Abalone knot 1 - Japanese paper cord craft"
+    "id": "wcuSQiB28AU",
+    "t": "Making a pine knot using mizuhiki cords from Japan"
    }
   ]
  },
  "728": {
-  "u": 1797903415,
+  "u": 1798241986,
   "v": [
-   {
-    "id": "K77LUy7KeYc",
-    "t": "Preserving Flowers In Epoxy Resin - Easy DIY Guide"
-   },
    {
     "id": "evQpFm5HvOg",
     "t": "Dried Flowers | from Johnny's Selected Seeds"
@@ -12369,11 +12365,15 @@ const BAKED_VIDEOS_EN = {
    {
     "id": "tJLH5gtRzGk",
     "t": "17 Best flowers to grow for drying 🌸 dried floral harvesting tips"
+   },
+   {
+    "id": "ilUfZpWqk8o",
+    "t": "How to Press Flowers in a Book"
    }
   ]
  },
  "729": {
-  "u": 1797903419,
+  "u": 1798241991,
   "v": [
    {
     "id": "6YWW6RmhwP0",
@@ -12384,25 +12384,25 @@ const BAKED_VIDEOS_EN = {
     "t": "Paper Quilling For Beginners | Basic Shapes Tutorial + Make A Quilled Flower"
    },
    {
-    "id": "nsLHD7r60Pw",
-    "t": "Quilling Basic Shapes for Beginners Without Tools - Easy Tutorial and Pattern"
+    "id": "fCTtpImMwmg",
+    "t": "35 Paper Quilling Shapes: Art & Craft Tutorials by HandiWorks"
    }
   ]
  },
  "730": {
-  "u": 1797903424,
+  "u": 1798241995,
   "v": [
    {
     "id": "j-r6c_trSxY",
     "t": "4-Hole Japanese Bookbinding Tutorial"
    },
    {
-    "id": "CX8qOFis9qA",
-    "t": "Japanese Bookbinding Tutorial | Noble, Hemp Leaf & Tortoise Shell"
-   },
-   {
     "id": "DiIv8soblQU",
     "t": "How to Make a Beautiful Japanese Stab Binding — Step-by-Step Tutorial"
+   },
+   {
+    "id": "CX8qOFis9qA",
+    "t": "Japanese Bookbinding Tutorial | Noble, Hemp Leaf & Tortoise Shell"
    }
   ]
  },
