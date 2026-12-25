@@ -300,7 +300,7 @@ var L = {
   lucky:'🎁 First spin today: Rare or better!', luckyNY:function(y){ return '🎍 First spin of ' + y + ': Ultra rare or better!'; },
   nyTitle:function(y){ return 'My first spin of ' + y; }, nyShare:function(y,r,n){ return 'My hobby for ' + y + ', picked by the Hobby Gacha: ' + n + ' [' + r + ']. Guess I am doing this now. #HobbyGacha'; },
   tenShare:function(n,best,name){ return 'I did a 10-spin on the Hobby Gacha and got [' + best + '] ' + name + '! #HobbyGacha'; },
-  themeBtn:function(n){ return 'Theme of the week: ' + n; }, themeCoin:function(n){ return n + ' coin'; }, themes:{wa:'Japanese hobbies', home:'Cozy at home', food:'Food', think:'Brain games', calm:'Calm hobbies', make:'Making things', music:'Music', free:'Almost free', people:'Meeting people', grow:'Growing things', nature:'Nature', trip:'Travel and town walks', art:'Art', move:'Active hobbies'},
+  themeBtn:function(n, link){ return (link ? 'Theme: ' : 'Theme of the week: ') + n; }, themeCoin:function(n){ return n + ' coin'; }, themes:{wa:'Japanese hobbies', home:'Cozy at home', food:'Food', think:'Brain games', calm:'Calm hobbies', make:'Making things', music:'Music', free:'Almost free', people:'Meeting people', grow:'Growing things', nature:'Nature', trip:'Travel and town walks', art:'Art', move:'Active hobbies'},
   odds:'Odds', unseen:'Not found yet', showAll:'Show everything I found', cardTitle:'My hobby from the Hobby Gacha', soundOn:'Sound on', soundOff:'Sound off',
   make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'You can also turn the handle with your finger',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
@@ -845,7 +845,9 @@ $('collbtn').addEventListener('click', openColl);
 $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
 
 $('mainbtn').addEventListener('click', function(){ ac(); openCoin(); });
-(function(){ var t = themeNow(), nm = L.themes[t[0]]; $('theme').textContent = t[1] + ' ' + L.themeBtn(nm);
+(function(){ var q = (/[?&]t=(\w+)/.exec(location.search) || [])[1], hit = THEMES.filter(function(x){ return x[0] === q; })[0], t = hit || themeNow(), nm = L.themes[t[0]];
+  if(hit){ setTimeout(function(){ if(!coin && !busy){ coin = { key:'theme', em:t[1], name:L.themeCoin(nm), theme:t[0], qs:[] }; refreshUI(); track('gacha-theme-link'); } }, 60); }   /* 一覧ページから来た人には、そのテーマのコインを渡しておく */
+  $('theme').textContent = t[1] + ' ' + L.themeBtn(nm, !!hit);
   $('theme').addEventListener('click', function(){ if(busy || cgBusy || coin) return; ac(); coin = { key:'theme', em:t[1], name:L.themeCoin(nm), theme:t[0], qs:[] }; track('gacha-theme'); coinGet(); }); })();
 [].forEach.call(document.querySelectorAll('[data-t]'), function(el){ var k = el.getAttribute('data-t'); if(L.t[k]) el.innerHTML = L.t[k]; });
 $('brand').setAttribute('href', L.home);
