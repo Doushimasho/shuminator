@@ -1,12 +1,20 @@
 /*L_START*/
 var L = {
-  t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', again:'Spin again', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
+  t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
   adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', img:'../gacha-', key:'hobby-gacha-coll-en',
   dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return !!EN_H[j]; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
   amzUrl:function(j){ return EN_P[j] ? 'https://www.amazon.com/s?k=' + encodeURIComponent(EN_P[j]) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : '') : ''; },
+  tool:function(j){ var u = this.amzUrl(j); return u ? {t:EN_P[j], why:'', url:u} : null; },
+  fsV:'Step 1 ▶ Watch a video', fsHow:'See how to start', fsHowSub:'What to do first and what you need. A two-minute read', fsHowBtn:'Read the guide', fsTool:'Get your first thing: ', fsAmz:'See it on Amazon', fsCart:'', fsStart:'Your first steps',
   amzLabel:function(j){ return EN_P[j] + ' on Amazon'; }, stepEm:'🗾',
   step:function(j){ var v = EN_VIA[j]; return v ? {what:v[0] + ' (Viator)', url:v[1]} : null; },
-  make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'Tap the button or the machine to spin',
+  one:'Spin once', oneSub:'with this coin', ten:'Spin 10', tenSub:'1 Ultra rare or better', againOne:'Spin again', againTen:'Spin 10', sameCoin:'same coin', recoin:'Make a new coin',
+  tenTitle:'10-spin', tenDone:function(n){ return n ? n + ' new ' + (n === 1 ? 'hobby' : 'hobbies') + '!' : 'Your 10 hobbies'; }, tenTap:'Tap to open them all!', tenBack:'Back to your 10 hobbies', tenHint:'Which one caught your eye? Tap it to take the first step', shareImg:'Share image',
+  lucky:'🎁 First spin today: Rare or better!', luckyNY:function(y){ return '🎍 First spin of ' + y + ': Ultra rare or better!'; },
+  nyTitle:function(y){ return 'My first spin of ' + y; }, nyShare:function(y,r,n){ return 'My hobby for ' + y + ', picked by the Hobby Gacha: ' + n + ' [' + r + ']. Guess I am doing this now. #HobbyGacha'; },
+  tenShare:function(n,best,name){ return 'I did a 10-spin on the Hobby Gacha and got [' + best + '] ' + name + '! #HobbyGacha'; },
+  odds:'Odds', unseen:'Not found yet', showAll:'Show everything I found', cardTitle:'My hobby from the Hobby Gacha', soundOn:'Sound on', soundOff:'Sound off',
+  make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'You can also turn the handle with your finger',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
     {k:'mood', q:'How do you feel right now?', a:[['😌','Relaxed'],['🤩','Excited']]},
     {k:'place', q:'Where do you want to play?', a:[['🏠','At home'],['🌳','Outside']]},

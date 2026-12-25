@@ -341,6 +341,20 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:26px;line-he
 ${LINKS.KIT_CSS || ''}${LINKS.RK_CSS || ''}
 .lkit{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#e8641c}
 .kitgrid{display:grid;grid-template-columns:1fr;gap:4px}@media(min-width:700px){.kitgrid{grid-template-columns:1fr 1fr;gap:10px}}
+/* ===== 2026-12 明るいテーマ（トップ・ガチャと同じ、朝の空の色） ===== */
+html{background:#dfe4ff}
+:root{--gold:#a0407a;--ink:#3a2a55;--sakura:#b0407a;--dim:#6f6594}
+body{background:linear-gradient(180deg,#c9dcff 0,#e6dcff 700px,#ffe3ee 1700px,#fff1dd 100%) no-repeat #fff1dd}
+.brand{filter:drop-shadow(0 2px 1px rgba(120,60,20,.25))}
+.card{box-shadow:0 10px 30px rgba(90,60,140,.18);background:#fffaf0}
+.nav a,.item,.zpick,.mini{background:#fff;border:1px solid #e6d8f2;color:#4a3570;box-shadow:0 2px 0 #e9dcf5}
+.item:hover{background:#fbf6ff}
+#q,.gsel,.gsel2{background:#fff;border-color:#dccdf0;color:#3a2a55}#q::placeholder{color:#9a8fb8}
+.genre{border-bottom-color:#e3cfe8}
+.zpd,.gensub{color:#6f6594}.genh1{color:#453058}
+.slot{background:#fff;border-color:#f2c469}.slot-idle{color:#9a8fb8}.slot-run{color:#a594cc}.slot-hit{text-shadow:none;color:#e8590c}
+.rcard{box-shadow:0 6px 18px rgba(90,60,140,.16)}
+.fab{box-shadow:0 5px 14px rgba(150,50,100,.35)}
 `;
 
 function head(title, desc, canonical, extraJsonLd) {
@@ -370,6 +384,12 @@ ${extraJsonLd || ''}
 <body><div class="wrap">
 <a class="brand" href="${SITE}/">シュミネーター</a>`;
 }
+
+// 図鑑の動画：1本目を大きく、ページの中で再生する（first-step.js）
+const FS_JS = `<script src="${SITE}/first-step.js" defer></script>`;
+const VID_CSS = '<style>.vids.big{grid-template-columns:1fr 1fr}.vids.big .vid:first-child{grid-column:1/-1}.vid{position:relative}.vid img{aspect-ratio:16/9;object-fit:cover}.vid:before{content:"▶";position:absolute;left:50%;top:calc(50% - 14px);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(230,40,30,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px}.vids.big .vid:not(:first-child):before{width:34px;height:34px;font-size:13px}.buy{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#ffc65c,#ffa41c);border:1px solid #f09a12;color:#3a2200;font-style:normal;font-weight:700;font-size:13.5px;border-radius:9px;padding:6px 14px}.stepn{display:inline-block;background:#ff8a3d;color:#fff;border-radius:999px;font-size:11.5px;padding:1px 10px;margin-right:7px;letter-spacing:0;vertical-align:1px}</style>';
+const vidBox = (vs, id, name, ev) => `<div class="vids big">` + vs.map(v => `<a class="vid" data-fsv="${esc(v.id)}" data-fsid="${id}" data-fsn="${esc(name)}" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="${ev}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>`;
+const fsBar = (id, name) => `\n<div class="fs" data-fsid="${id}" data-fsn="${esc(name)}"><div class="fsbar"><p class="fsmsg"></p><div class="fsbtn2"><button type="button" data-fsb="w"></button><button type="button" data-fsb="d"></button></div></div></div>`;
 
 function meter(v, max) {
   let s = '';
@@ -406,7 +426,7 @@ function hobbyPage(h, i) {
     "inLanguage": "ja", "mainEntityOfPage": url
   })}</script>`;
 
-  let s = head(`${h[0]}とは｜趣味図鑑｜シュミネーター`, desc, url, jsonld + faqJson);
+  let s = head(`${h[0]}とは｜趣味図鑑｜シュミネーター`, desc, url, jsonld + faqJson + FS_JS + VID_CSS);
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(h[1])} › ${esc(h[2])}</p>`;
   s += `\n<a class="cta-top" href="${SITE}/?p=303">▶ あなたに眠る趣味を診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA;
   s += `\n<div class="card">`;
@@ -414,6 +434,9 @@ function hobbyPage(h, i) {
   s += `\n<h1>${esc(h[0])}</h1>`;
   s += `\n<div class="rule"></div>`;
   s += `\n<p class="desc">${esc(h[5])}</p>`;
+
+  if (vids.length) s += `\n<h2><span class="stepn">1歩目</span>まずは動画を見てみる</h2>` + vidBox(vids, id, h[0], 'hobby-video');
+  s += fsBar(id, h[0]);
 
   s += `\n<h2>こんな人に、眠っています</h2>\n<div class="chips">${cores.map(c => `<span class="chip">${esc(c)}タイプ</span>`).join('')}</div>`;
 
@@ -426,19 +449,20 @@ function hobbyPage(h, i) {
 
   {
     const steps = LINKS.partnerSteps(id);
-    s += `\n<h2>最初の一歩</h2>\n<p class="exp">道具をそろえる前に、教室や体験・講座で一度さわってみるのも手です。</p><div class="exps">`
-      + steps.map(st => `<a class="expbtn step" href="${esc(st.url)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="step-${st.key}" data-goatcounter-title="${esc(h[0])}">${esc(st.what)}<small>${esc(st.name)}・${esc(st.area)}</small></a>`).join('')
-      + `<a class="expbtn${steps.length ? ' sub' : ''}" href="https://www.google.com/search?q=${encodeURIComponent(h[0] + ' 体験 教室 初心者')}" target="_blank" rel="noopener nofollow" data-goatcounter-click="exp-search" data-goatcounter-title="${esc(h[0])}">「${esc(h[0])}」の体験・教室をさがす</a></div>`
+    s += `\n<h2><span class="stepn">${vids.length ? 2 : 1}歩目</span>一度さわってみる</h2>\n<p class="exp">道具をそろえる前に、教室や体験・講座でためしてみるのも手です。</p><div class="exps" data-fsid="${id}" data-fsn="${esc(h[0])}">`
+      + steps.map(st => `<a class="expbtn step" data-fs="h" href="${esc(st.url)}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="step-${st.key}" data-goatcounter-title="${esc(h[0])}">${esc(st.what)}<small>${esc(st.name)}・${esc(st.area)}</small></a>`).join('')
+      + `<a class="expbtn${steps.length ? ' sub' : ''}" data-fs="h" href="https://www.google.com/search?q=${encodeURIComponent(h[0] + ' 体験 教室 初心者')}" target="_blank" rel="noopener nofollow" data-goatcounter-click="exp-search" data-goatcounter-title="${esc(h[0])}">「${esc(h[0])}」の体験・教室をさがす</a></div>`
       + (steps.length ? `<p class="adnote">※紹介リンク（広告）を含みます。紹介の有無によって、診断の結果や趣味の並び順が変わることはありません。</p>` : '');
   }
 
   const kitHtml = LINKS.kitCardHtml ? LINKS.kitCardHtml(id, h[0], h[6]) : '';
   const hasKit = !!(LINKS.STARTER_KITS && LINKS.STARTER_KITS[id]);
   if (kitHtml || (h[6] && h[6].length)) {
-    s += `\n<h2>はじめるための道具</h2>`;
+    s += `\n<h2><span class="stepn">${vids.length ? 3 : 2}歩目</span>最初の1つをそろえる</h2><div data-fsid="${id}" data-fsn="${esc(h[0])}">`;
     if (kitHtml) s += (hasKit ? `\n<p class="exp">何を買えばいいか迷ったら、まずはこの一式から。届いた日に始められます。</p>` : `\n<p class="exp">何から買えばいいか迷ったら、まずはこの1つから。</p>`) + kitHtml;
     if (LINKS.rakutenReady && LINKS.rakutenReady() && h[6] && h[6].length) s += rkStripHtml(h);
     if (!(h[6] && h[6].length)) s += `<p class="adnote">Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。</p>`;
+    s = s.replace(/<a class="(kit(?:cart|sub[^"]*|book))"/g, '<a class="$1" data-fs="t"') + `</div>`;
   }
   if (h[6] && h[6].length) {
     s += (kitHtml ? `\n<p class="exp" style="margin-top:14px">${hasKit ? 'ひとつずつ選ぶなら' : 'そのほかに使うもの'}</p>` : '') + `\n<div class="tools">`;
@@ -452,14 +476,6 @@ function hobbyPage(h, i) {
       }
     });
     s += `</div><p class="adnote">※道具のリンクには広告(アフィリエイトリンク)を含みます。Amazonのアソシエイトとして、シュミネーターは適格販売により収入を得ています。</p>`;
-  }
-
-  if (vids.length) {
-    s += `\n<h2>まず観てみる</h2>\n<div class="vids">`;
-    vids.forEach(v => {
-      s += `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`;
-    });
-    s += `</div>`;
   }
 
   s += `\n<h2>この趣味のかたち</h2>\n<dl class="spec">`;
@@ -553,7 +569,7 @@ function zukanPage() {
     `世の中の趣味を${HOBBIES.length}種、20ジャンルに分類した図鑑。それぞれの始め方・道具・相性のいい趣味がわかります。`,
     url);
   s += `\n<p class="crumb">全${HOBBIES.length}種・20ジャンルの趣味図鑑</p>`;
-  s += `\n<h1 style="text-align:center;color:#fff3d0;font-size:20px;margin:6px 0 12px">趣味図鑑｜全${HOBBIES.length}種の一覧</h1>`;
+  s += `\n<h1 style="text-align:center;color:#453058;font-size:20px;margin:6px 0 12px">趣味図鑑｜全${HOBBIES.length}種の一覧</h1>`;
   s += `\n<div class="card" style="margin-bottom:16px">`
     + `<h2 style="margin-top:4px">どんなふうに楽しみたいか</h2><div class="picks">`
     + [["indoor-list","室内でできる"],["outdoor-list","外でやる"],["solo-list","一人で"],["social-list","仲間と"],
@@ -1271,7 +1287,7 @@ function listPage(cfg, items) {
   s += `\n<p class="crumb"><a href="${SITE}/zukan.html">趣味図鑑</a> › ${esc(cfg.title)}</p>`;
   if (cfg.teinengo) s += `\n<a class="cta-top" href="${SITE}/teinengo.html?p=${cfg.p || 440}">▶ 定年後の趣味・生きがい診断<small>13問・約3分・無料。あなたに合う趣味3つと、定年前からの始め方</small></a>`;
   else s += `\n<a class="cta-top" href="${SITE}/?p=330">▶ どれが自分に合うか、診断してもらう<small>質問に答えるだけ・3分・無料・全${HOBBIES.length}種から</small></a>` + GACHA_CTA + NY_CTA;
-  s += `\n<p style="text-align:center;margin:6px 0 0;font-size:13.5px"><a href="${SITE}/asobireki.html?p=433" style="color:#ffd9a8;font-weight:700">⏱ 1分で遊ぶなら：ハマった遊びで「年齢」と「合う趣味」を当てる診断 →</a></p>`;
+  s += `\n<p style="text-align:center;margin:6px 0 0;font-size:13.5px"><a href="${SITE}/asobireki.html?p=433" style="color:#a0407a;font-weight:700">⏱ 1分で遊ぶなら：ハマった遊びで「年齢」と「合う趣味」を当てる診断 →</a></p>`;
   s += `\n<div class="card">`;
   s += `\n<h1>${esc(cfg.h1)}</h1>`;
   s += `\n<div class="rule"></div>`;
@@ -2357,25 +2373,28 @@ function enHobbyPage(id) {
   const grp = EN_GROUPS.find(g => g[0] === e.g);
   const desc = `What is ${e.n}? ${e.d} How to start, what you need, and how the hobby deepens over time.`;
   const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":`${e.n}: what it is and how to start`,"inLanguage":"en","description":e.d,"mainEntityOfPage":url,"publisher":{"@type":"Organization","name":"Hobbinator"}})}</script>`;
-  let s = headEn(`${e.n}: what it is and how to start｜Hobbinator`, desc, url, ja, ld);
+  let s = headEn(`${e.n}: what it is and how to start｜Hobbinator`, desc, url, ja, ld + FS_JS + VID_CSS);
+  const ev3 = enVids(id);
   s += e.g ? `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › <a href="${EN_SITE}/japanese-hobbies.html#${e.g}">${esc(grp ? grp[1] : 'Japanese hobbies')}</a></p>`
     : `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › ${esc(DAI_EN[h[1]] || 'Hobbies')}</p>`;
   s += `\n<div class="card"><h1>${esc(e.n)}${e.jp ? '<span class="jpbadge">best in Japan</span>' : ''}</h1><p class="janame">${esc(h[0])}</p><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(e.d)}</p>`;
+  if (ev3.length) s += `\n<h2><span class="stepn">Step 1</span>Watch a video</h2>` + vidBox(ev3, id, e.n, 'en-video');
+  s += fsBar(id, e.n);
   s += `\n<h2>Made for people who love</h2><div class="chips">${cores.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>`;
   s += `\n<h2>At a glance</h2><dl class="spec">`
     + `<dt>What you get</dt><dd>${GAIN_EN[h[11]]}</dd><dt>Time per session</dt><dd>${SPAN_EN[h[12]]}</dd>`
     + `<dt>Learning curve</dt><dd>${CURVE_EN[h[13]]}</dd><dt>Indoors / outdoors</dt><dd>${meter(h[7], 5)} ${OUT_EN[h[7]]}</dd>`
     + `<dt>Cost to start</dt><dd>${meter(h[8], 5)} ${COST_EN[h[8]]}</dd><dt>Rarity</dt><dd>${meter(4 - h[10], 5)} ${RARE_EN[h[10]]}</dd></dl>`;
   if (e.k) s += `\n<h2>How it deepens</h2>\n<ol class="deep">` + e.k.map((d, k) => `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`).join('') + `</ol>`;
-  s += `\n<h2 id="start">What you need to start</h2>\n<div class="tools">`
-    + enTools(id).map(t => `<a class="tool" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></a>`).join('')
+  s += `\n<h2 id="start"><span class="stepn">Step ${ev3.length ? 2 : 1}</span>Get your first thing</h2>\n<div class="tools" data-fsid="${id}" data-fsn="${esc(e.n)}">`
+    + enTools(id).map(t => `<a class="tool" data-fs="t" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><em class="buy">See it on Amazon →</em></a>`).join('')
     + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
   const via = viatorFor(id);
   if (via) s += `\n<h2>Try it in Japan</h2><p style="font-size:14.5px">Planning a trip? Try it once with a local teacher or guide.</p>`
     + `<div class="tools"><a class="tool" href="${esc(via[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator" data-goatcounter-title="${esc(e.n)}"><b>${esc(via[0])}</b><span>Opens Viator, a booking site for tours and classes</span></a></div>`
     + `<p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
-  s += `\n<h2>See it first</h2>` + (enVids(id).length ? `<div class="vids">` + enVids(id).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="en-video"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>` : '') + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
+  s += `\n<h2>See more videos</h2>` + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
   // related: compatible hobbies that have English pages, then same group
   const rel = [];
   mates(i).forEach(j => { if (EN[j + 1] && rel.length < 4) rel.push(j + 1); });
@@ -2486,6 +2505,7 @@ if (EN_IDS.length) {
 <link rel="icon" type="image/png" sizes="32x32" href="${SITE}/favicon-32.png">
 `;
     g = g.slice(0, g.indexOf('<html lang="ja">')) + head + g.slice(g.indexOf('<script data-goatcounter'));
+    g = g.replace('<script src="first-step.js"></script>', '<script src="../first-step.js"></script>');
     g = g.replace('<script src="asobi_data.js"></script>\n<script src="teinengo_data.js"></script>\n<script src="links.js"></script>',
       '<script src="../asobi_data.js"></script>\n<script src="en_data.js"></script>\n<script>var EN_AMZ_TAG = ' + JSON.stringify(AMAZON_US_TAG) + '; var EN_DAI = ' + JSON.stringify(DAI_EN) + ';</script>');
     g = g.replace('id="brand">シュミネーター</a>', 'id="brand">Hobbinator</a>');
@@ -2546,9 +2566,10 @@ fs.writeFileSync('sagasu.html', sagasuPage());
   // 定年後の趣味・生きがい診断（teinengo.html）用
   const TNA = HOBBIES.map((h, i) => tnAttr(i + 1).join('')).join('');
   const TNT = HOBBIES.map(h => { const t = LINKS.kitMainTool ? LINKS.kitMainTool(h[6]) : (h[6] && h[6][0]); return (t && t[0]) || ''; });
+  const TNW = HOBBIES.map(h => { const t = LINKS.kitMainTool ? LINKS.kitMainTool(h[6]) : (h[6] && h[6][0]); return (t && t[1]) || ''; });
   const TND = HOBBIES.map(h => (h[15] && h[15].length === 3) ? h[15] : null);
   const TNV = HOBBIES.map(h => (VIDEOS[h[0]] && VIDEOS[h[0]].v) ? VIDEOS[h[0]].v.slice(0, 3).map(v => [v.id, v.t]) : null);
-  fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_VID=' + JSON.stringify(TNV) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
+  fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_WHY=' + JSON.stringify(TNW) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_VID=' + JSON.stringify(TNV) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
 }
 fs.writeFileSync('about.html', aboutPage());
 fs.writeFileSync('llms.txt', llmsTxt());
@@ -2957,6 +2978,24 @@ SEASONS.forEach(cfg => {
 });
 [TREND, NEWYEAR].forEach(cfg => { fs.writeFileSync(cfg.slug + '.html', seasonPage(cfg)); seasonUrls.push(cfg.slug + '.html'); });
 console.log('季節・流行ページ:', seasonUrls.length, '枚');
+
+// 手書きの古いページ（自動生成ではないもの）にも、明るいテーマを一度だけ足す
+const BRIGHT_CSS = `/* ===== 2026-12 明るいテーマ ===== */
+html{background:#dfe4ff}
+:root{--gold:#a0407a;--ink:#3a2a55;--sakura:#b0407a}
+body{background:linear-gradient(180deg,#c9dcff 0,#e6dcff 700px,#ffe3ee 1700px,#fff1dd 100%) no-repeat #fff1dd}
+.brand{filter:drop-shadow(0 2px 1px rgba(120,60,20,.25))}
+h1,h2{color:#453058;text-shadow:none}h2{border-bottom-color:#e3cfe8}
+.lead{color:#4a3f66}.byline,.rel,footer{color:#6f6594}footer{border-top-color:#e3cfe8}
+.hobby{background:#fffaf0;box-shadow:0 3px 12px rgba(90,60,140,.12)}
+`;
+['japanese-hobbies', 'lifelong-hobbies', 'solo-hobbies', 'indoor-hobbies', 'money-free-hobbies', 'easy-hobbies', 'hobby-finder'].forEach(n => {
+  try {
+    const f = n + '.html', t = fs.readFileSync(f, 'utf8');
+    if (t.includes('明るいテーマ') || !t.includes('</style>')) return;
+    fs.writeFileSync(f, t.replace('</style>', () => BRIGHT_CSS + '</style>')); console.log('明るいテーマを追加:', f);
+  } catch (e) { /* 手元にないページは飛ばす */ }
+});
 
 const urls = [
   [`${SITE}/`, '1.0'],
