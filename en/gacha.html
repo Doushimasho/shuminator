@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"H
 .rays{position:absolute;left:50%;top:52%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg);animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
-#mwrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:118px 0 200px}
+#mwrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:142px 0 196px}
 .recent{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:8px 2px 0;scrollbar-width:none}.recent::-webkit-scrollbar{display:none}
 .recent:empty{display:none}
 .recent .rl{flex:none;font-size:11px;font-weight:800;color:#8a5a8a;align-self:center}
@@ -42,6 +42,60 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"H
 #slotglow{position:absolute;left:73.2%;top:76.5%;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:radial-gradient(circle,#fff6b0 0,rgba(255,220,80,.6) 35%,transparent 70%);opacity:0;pointer-events:none}
 .tapme{position:absolute;left:50%;top:77%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(255,240,150,.9);animation:ping 1.4s ease-out infinite;pointer-events:none;display:none}
 .tapme.on{display:block}
+#machine{touch-action:none}
+#globe{position:absolute;left:21%;top:17.6%;width:58%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s}
+#globe.on{opacity:1}
+#machine #globe img{position:absolute;inset:auto;width:29%;height:auto}
+.top2{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px}
+.ibtn{width:42px;height:42px;border-radius:50%;border:2px solid #f3c6e0;background:#fff;font-size:19px;line-height:1;cursor:pointer;box-shadow:0 3px 0 #f0b5d6;display:flex;align-items:center;justify-content:center;padding:0}
+.lucky{margin:0 0 12px;background:linear-gradient(90deg,#ff4f8b,#ff9a3d);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:5px 14px;box-shadow:0 3px 0 #c23a5a;display:none;text-align:center}
+.lucky.on{display:block;animation:bob 1.6s ease-in-out infinite}
+.lucky.ny{background:linear-gradient(90deg,#d8202f,#e0a400);box-shadow:0 3px 0 #8a1420}
+.spins{display:none;gap:10px;width:100%;max-width:400px}
+.spins.on{display:flex}
+.spins .btn,.againbar .btn{min-width:0;flex:1;padding:12px 6px;font-size:18px;line-height:1.25}
+.btn small{display:block;font-size:11.5px;font-weight:800;opacity:.92}
+.btn.ten{background:linear-gradient(180deg,#b06bff,#7b3ff0);box-shadow:0 6px 0 #4a1fa8,0 10px 18px rgba(0,0,0,.35)}
+.btn.ten:active{box-shadow:0 2px 0 #4a1fa8}
+.againbar .row{display:flex;gap:10px}
+.lnk{background:none;border:none;color:#7a4a7a;font-family:inherit;font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+/* 10連 */
+#ten{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 40%,rgba(70,30,120,.86),rgba(20,8,46,.96))}
+#ten.on{display:flex}
+#ten h2{margin:0 0 8px;font-size:21px;font-weight:900;color:#ffe36e;text-shadow:0 2px 0 #7a2a6a}
+#tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px;flex:0 1 640px;grid-auto-rows:1fr;min-height:0}
+@media(min-width:760px){#tgrid{grid-template-columns:repeat(5,1fr);max-width:900px;flex-basis:380px}}
+.tcell{position:relative;border-radius:16px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;min-height:0;overflow:visible;border:0;padding:0;font-family:inherit;color:#3a2a20;cursor:pointer}
+.tcell .tcap{position:relative;height:88%;max-height:110px;aspect-ratio:1}
+.tcell .tcap img{width:100%;height:100%;display:block}
+.tcell .tcap:before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,var(--ac) 0,transparent 66%);opacity:.75;z-index:0}
+.tcell .tcap img{position:relative;z-index:1}
+.tcard{position:absolute;inset:0;border-radius:16px;padding:4px;display:flex;animation:cardin .45s cubic-bezier(.2,1.4,.4,1)}
+.tcard.r0{background:linear-gradient(135deg,#ff4fd8,#ffb800,#3be0ff,#8a5ad6)}.tcard.r1{background:linear-gradient(135deg,#ffe27a,#e0a400 60%,#fff1b0)}.tcard.r2{background:linear-gradient(135deg,#b48cff,#7b45e0)}.tcard.r3{background:linear-gradient(135deg,#7cc8ff,#2f86e0)}.tcard.r4{background:linear-gradient(135deg,#9be3a5,#4aa860)}
+.tcard .tin{position:relative;flex:1;min-width:0;border-radius:12px;background:#fffaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 6px;overflow:hidden}
+.tcard .te{font-size:clamp(20px,3.6vh,32px);line-height:1.1}
+.tcard .tn{font-weight:900;font-size:14px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tcard .ts{font-size:10.5px;color:#b07c00;font-weight:900;letter-spacing:-.02em}
+.tcard .tn{word-break:auto-phrase;flex:none;max-width:100%}.tcard .te,.tcard .ts{flex:none}
+@media(max-height:700px){.tcard .te{font-size:18px}.tcard .tn{font-size:12.5px;line-height:1.2}.tcard .ts{font-size:9.5px;line-height:1.1}}
+.hc-name{text-wrap:balance;word-break:auto-phrase}
+.tcard .newtag{position:absolute;left:4px;top:4px;margin:0;font-size:10px;padding:0 6px}
+#ten h2,#tbar{flex:none}
+#tbar{width:100%;max-width:440px;margin-top:12px;min-height:104px;text-align:center}
+#tbar .row{display:flex;gap:10px}
+#tbar .btn{min-width:0;flex:1;padding:12px 6px;font-size:16.5px;line-height:1.25}
+#tbar .close{color:#d9c9ff;margin-top:10px;padding:6px}
+#ttap{font-weight:900;font-size:19px;color:#ffe36e;padding-top:16px;animation:bob 1s ease-in-out infinite}
+.shr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shr .act{margin:8px 0;cursor:pointer;font-family:inherit;border:none}
+.a-img{background:linear-gradient(135deg,#ff6aa8,#ff9a3d);color:#fff}
+.dai{cursor:pointer;width:100%;background:none;border-width:0 0 1px;font-family:inherit;color:inherit;align-items:center;padding:8px 2px}
+.dai i{flex:1;height:7px;border-radius:9px;background:#eee3cf;margin:0 10px;overflow:hidden;max-width:84px;margin-left:auto}.dai i u{display:block;height:100%;background:linear-gradient(90deg,#ffb800,#ff4fd8)}
+.citem{position:relative}.stp{position:absolute;right:4px;top:3px;font-style:normal;font-size:16px}
+.mylist{margin:8px 0 2px;text-align:left;background:#fff3e2;border-radius:14px;padding:9px 11px;font-size:13px;font-weight:800;color:#a0502a}.mylist a{display:inline-block;margin:5px 5px 0 0;background:#fff;border:2px solid #ffd09a;border-radius:999px;padding:4px 11px;color:#3a2a20;text-decoration:none;font-size:13px}
+.citem.no{background:#f3ecdd;border-style:dashed;color:#b9a88c;cursor:default}
+.odds{font-size:12px;color:#8a7a68;margin:8px 0 2px;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.fcap,.holo,.lucky.on,#capw .aray{animation:none}}
 @keyframes ping{0%{transform:translate(-50%,-50%) scale(.8);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
 .shake{animation:shk .12s linear infinite}
 @keyframes shk{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-.6deg)}50%{transform:translate(2px,-1px) rotate(.5deg)}75%{transform:translate(-2px,2px) rotate(-.3deg)}100%{transform:translate(0,0)}}
@@ -59,7 +113,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"H
 #stage,.ui{transition:filter .4s}
 body.focus #stage,body.focus .ui{filter:blur(6px) saturate(.85)}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
-#tapcap{position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));text-align:center;font-weight:900;font-size:20px;color:#ffe36e;text-shadow:0 2px 0 #7a2a6a;z-index:7;display:none;animation:bob 1s ease-in-out infinite}
+#tapcap{pointer-events:none;position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));text-align:center;font-weight:900;font-size:20px;color:#ffe36e;text-shadow:0 2px 0 #7a2a6a;z-index:7;display:none;animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .coinfly{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff6b0,#f5c400 55%,#b08300);box-shadow:0 2px 0 #7a5a00,0 0 18px rgba(255,220,80,.8);z-index:7;pointer-events:none}
 .ui{position:fixed;left:0;right:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
@@ -91,7 +145,7 @@ h1{margin:0;font-size:0;line-height:0}
 @keyframes wdin{0%{transform:scale(1.8);opacity:0}100%{transform:none;opacity:1}}
 #coinget{position:fixed;inset:0;z-index:11;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(40,16,80,.55),rgba(10,4,28,.85));pointer-events:none}
 #coinget.on{display:flex}
-#coinget .big{width:min(52vw,220px);height:min(52vw,220px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(24vw,100px);background:radial-gradient(circle at 35% 30%,#fffbd0,#ffd23a 45%,#d99a00 80%,#a87000);box-shadow:0 0 0 8px #ffe57a inset,0 0 0 12px #c58a00 inset,0 0 60px rgba(255,210,80,.9);position:relative;overflow:hidden}
+#coinget .big{width:min(52vw,220px);height:min(52vw,220px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(24vw,100px);text-shadow:0 0 14px rgba(120,60,0,.75),0 3px 0 rgba(120,60,0,.45);background:radial-gradient(circle at 35% 30%,#fffbd0,#ffd23a 45%,#d99a00 80%,#a87000);box-shadow:0 0 0 8px #ffe57a inset,0 0 0 12px #c58a00 inset,0 0 60px rgba(255,210,80,.9);position:relative;overflow:hidden}
 #coinget .big:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 48%,transparent 60%);transform:translateX(-120%);animation:shine 1.2s .5s ease-in-out}
 @keyframes shine{to{transform:translateX(120%)}}
 #coinget .cname{margin-top:12px;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 #7a2a6a}
@@ -121,7 +175,8 @@ h1{margin:0;font-size:0;line-height:0}
 .hcard.r0{--rc:linear-gradient(135deg,#ff4fd8,#ffb800,#3be0ff,#8a5ad6)}.hcard.r1{--rc:linear-gradient(135deg,#ffe27a,#e0a400 60%,#fff1b0)}.hcard.r2{--rc:linear-gradient(135deg,#b48cff,#7b45e0)}.hcard.r3{--rc:linear-gradient(135deg,#7cc8ff,#2f86e0)}.hcard.r4{--rc:linear-gradient(135deg,#9be3a5,#4aa860)}
 .hc-in{background:#fffaf0;border-radius:13px;padding:10px 12px 12px;position:relative;z-index:1}
 .hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.hc-no{font-size:12px;color:#a08a70;font-weight:700}
+.hc-top .rar{font-size:clamp(12.5px,3.7vw,15px);padding:3px 12px}
+.hc-no{white-space:nowrap;font-size:12px;color:#a08a70;font-weight:700}
 .hc-art{position:relative;display:flex;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#fff1d6,#ffe0f0);align-items:center;justify-content:center;font-size:72px;text-decoration:none;cursor:pointer}
 .hc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hc-art b,.hc-art .hc-em{pointer-events:none}
@@ -149,7 +204,6 @@ h1{margin:0;font-size:0;line-height:0}
 .rrow span{background:#f3eefc;border-radius:8px;padding:2px 8px;color:#5a3a96;font-weight:700}
 .getb{background:linear-gradient(90deg,#fff1b8,#ffe0f4);border:2px solid #f5c400;border-radius:14px;padding:10px;margin:8px 0;font-weight:900;font-size:15.5px;color:#7a4b12}
 #cimg{width:100%;border-radius:14px;margin-top:10px;display:none}
-/* 広告休憩 */
 .adbox{background:#fff;color:#3a2a20;border-radius:20px;max-width:380px;width:100%;padding:18px;text-align:center}
 .adlabel{font-size:11px;color:#a08a70;letter-spacing:.1em}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-size:44px;font-weight:900;color:#fff;text-shadow:0 4px 0 #b8327a,0 0 24px #ffe36e;opacity:0;pointer-events:none;transition:all .35s;z-index:9}
@@ -160,6 +214,7 @@ h1{margin:0;font-size:0;line-height:0}
 <div id="stage"><div id="fcaps"></div>
   <div id="mwrap"><div id="machine">
     <img id="mimg" alt="">
+    <div id="globe"></div>
     <div id="mplate"><img id="mplateimg" alt=""></div>
     <div id="slotglow"></div>
     <img id="himg" alt="">
@@ -176,10 +231,13 @@ h1{margin:0;font-size:0;line-height:0}
   <a class="brand" href="./" id="brand">Hobbinator</a>
   <h1 data-t="title">趣味ガチャ</h1><img class="logo" id="logo" alt="">
   <p class="quote" data-t="quote">人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。</p>
+  <div class="top2"><button class="ibtn" id="snd" aria-label="sound">🔊</button></div>
   <button class="coll" id="collbtn">📖 <span data-t="collection">コレクション</span> <span id="ccount">0</span> / <span id="ctotal">1060</span></button>
 </div>
 <div class="ui bottom">
   <div class="coinbox" id="coinbox" style="display:none"><span class="coin" id="coinicon">🪙</span><span id="coinname"></span></div>
+  <div class="lucky" id="lucky"></div>
+  <div class="spins" id="spins"><button class="btn gold" id="sp1"></button><button class="btn ten" id="sp10"></button></div>
   <button class="btn" id="mainbtn">コインを作る</button>
   <p class="hint" id="hint">3つの質問に答えて、あなたのコインを作ろう</p>
   <div class="recent" id="recent"></div>
@@ -195,9 +253,11 @@ h1{margin:0;font-size:0;line-height:0}
 
 <div class="panel" id="p-res"><div class="sheet" id="ressheet" style="padding:14px 14px 0">
   <div class="card" id="rescard"></div>
-  <div class="againbar"><button class="btn" id="again" style="font-size:18px;min-width:0;width:100%" data-t="again">もう1回まわす</button>
-  <button class="close" id="rclose" data-t="back">ガチャにもどる</button></div>
+  <div class="againbar"><div class="row"><button class="btn gold" id="again"></button><button class="btn ten" id="again10"></button></div>
+  <button class="lnk" id="recoin"></button><button class="close" id="rclose" data-t="back" style="margin-top:0">ガチャにもどる</button></div>
 </div></div>
+
+<div id="ten"><h2 id="tttl"></h2><div id="tgrid"></div><div id="tbar"></div></div>
 
 <div class="panel" id="p-coll"><div class="sheet">
   <h2>📖 <span data-t="collection">コレクション</span></h2>
@@ -208,31 +268,37 @@ h1{margin:0;font-size:0;line-height:0}
   <button class="btn gold" id="cshot" style="min-width:0;width:100%;font-size:16px;padding:12px;margin:6px 0">📸 <span data-t="img">画像にして保存・シェア</span></button>
   <img id="cimg" alt="">
   <p class="small" id="cimghint" style="display:none" data-t="imgHint">画像を長押しでも保存できます</p>
-  <div id="cdai" style="margin-top:10px"></div>
+  <div id="cmy"></div>
+  <p class="odds" id="codds"></p>
+  <div id="cdai" style="margin-top:6px"></div>
+  <button class="lnk" id="call" style="display:none"></button>
   <div class="cgrid" id="cgrid"></div>
   <button class="close" id="cclose" data-t="close">とじる</button>
-</div></div>
-
-<div class="panel" id="p-ad"><div class="adbox">
-  <p class="adlabel" data-t="adLabel">ちょっとひと休み・PR</p>
-  <div id="adbody"></div>
-  <button class="btn gold" id="adskip" style="min-width:0;width:100%;margin-top:10px" disabled>あと <span id="adsec">5</span> 秒</button>
 </div></div>
 
 <script src="../asobi_data.js"></script>
 <script src="en_data.js"></script>
 <script>var EN_AMZ_TAG = "hobbinator-20"; var EN_DAI = {"自然":"Nature","体を動かす":"Active","暮らし":"Everyday life","旅・まち":"Travel and town walks","アート・美":"Art","食":"Food and drink","言葉・物語":"Words and stories","観る":"Watching","ものづくり":"Making things","盤上・卓上":"Tabletop games","音楽":"Music","テック":"Tech","ゲーム":"Video games","知・学び":"Learning","整える":"Wellbeing","乗り物":"Vehicles","装う":"Fashion","舞台・演芸":"Performing","人・まち・貢献":"Community and volunteering","ふしぎ":"Mysteries"};</script>
+<script src="../first-step.js"></script>
 <script>
 /* ======================= 設定（英語版はここを差し替える） ======================= */
 /*L_START*/
 var L = {
-  t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', again:'Spin again', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
+  t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
   adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', img:'../gacha-', key:'hobby-gacha-coll-en',
   dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return !!EN_H[j]; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
   amzUrl:function(j){ return EN_P[j] ? 'https://www.amazon.com/s?k=' + encodeURIComponent(EN_P[j]) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : '') : ''; },
+  tool:function(j){ var u = this.amzUrl(j); return u ? {t:EN_P[j], why:'', url:u} : null; },
+  fsV:'Step 1 ▶ Watch a video', fsHow:'See how to start', fsHowSub:'What to do first and what you need. A two-minute read', fsHowBtn:'Read the guide', fsTool:'Get your first thing: ', fsAmz:'See it on Amazon', fsCart:'', fsStart:'Your first steps',
   amzLabel:function(j){ return EN_P[j] + ' on Amazon'; }, stepEm:'🗾',
   step:function(j){ var v = EN_VIA[j]; return v ? {what:v[0] + ' (Viator)', url:v[1]} : null; },
-  make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'Tap the button or the machine to spin',
+  one:'Spin once', oneSub:'with this coin', ten:'Spin 10', tenSub:'1 Ultra rare or better', againOne:'Spin again', againTen:'Spin 10', sameCoin:'same coin', recoin:'Make a new coin',
+  tenTitle:'10-spin', tenDone:function(n){ return n ? n + ' new ' + (n === 1 ? 'hobby' : 'hobbies') + '!' : 'Your 10 hobbies'; }, tenTap:'Tap to open them all!', tenBack:'Back to your 10 hobbies', tenHint:'Which one caught your eye? Tap it to take the first step', shareImg:'Share image',
+  lucky:'🎁 First spin today: Rare or better!', luckyNY:function(y){ return '🎍 First spin of ' + y + ': Ultra rare or better!'; },
+  nyTitle:function(y){ return 'My first spin of ' + y; }, nyShare:function(y,r,n){ return 'My hobby for ' + y + ', picked by the Hobby Gacha: ' + n + ' [' + r + ']. Guess I am doing this now. #HobbyGacha'; },
+  tenShare:function(n,best,name){ return 'I did a 10-spin on the Hobby Gacha and got [' + best + '] ' + name + '! #HobbyGacha'; },
+  odds:'Odds', unseen:'Not found yet', showAll:'Show everything I found', cardTitle:'My hobby from the Hobby Gacha', soundOn:'Sound on', soundOff:'Sound off',
+  make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'You can also turn the handle with your finger',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
     {k:'mood', q:'How do you feel right now?', a:[['😌','Relaxed'],['🤩','Excited']]},
     {k:'place', q:'Where do you want to play?', a:[['🏠','At home'],['🌳','Outside']]},
@@ -261,7 +327,6 @@ var DAI_EM = {'自然':'🌿','体を動かす':'🏃','暮らし':'🏡','旅�
 var COINS0 = { '000':['🌙','月のコイン'], '001':['🎐','風鈴のコイン'], '010':['🍃','葉っぱのコイン'], '011':['🏕️','たき火のコイン'], '100':['⭐','星のコイン'], '101':['🎪','お祭りのコイン'], '110':['⛰️','山のコイン'], '111':['☀️','太陽のコイン'] };
 var COINS = L.coins || COINS0;
 var CAP_COL = [0xff4fd8, 0xffb800, 0x8a5ad6, 0x3c8fd6, 0x6aa84f];
-var AD_EVERY = 3;   /* 何回まわすごとに「ひと休み」を出すか */
 
 /* ======================= 状態 ======================= */
 function $(id){ return document.getElementById(id); }
@@ -273,9 +338,15 @@ var coin = null, busy = false, ans = {}, qi = 0;
 function collCount(){ return Object.keys(coll).length; }
 function refreshUI(){
   $('ccount').textContent = collCount();
-  if(coin){ $('coinbox').style.display = 'flex'; $('coinicon').textContent = coin.em; $('coinname').textContent = coin.name; $('mainbtn').textContent = L.spin; $('mainbtn').className = 'btn gold'; $('hint').textContent = L.spinHint; $('tapme').classList.add('on'); }
-  else { $('tapme').classList.remove('on'); $('coinbox').style.display = 'none'; $('mainbtn').textContent = L.make; $('mainbtn').className = 'btn'; $('hint').textContent = L.makeHint; }
+  if(coin){ $('coinbox').style.display = 'flex'; $('coinicon').textContent = coin.em; $('coinname').textContent = coin.name; $('mainbtn').style.display = 'none'; $('spins').classList.add('on'); $('hint').textContent = L.spinHint; $('tapme').classList.add('on'); }
+  else { $('tapme').classList.remove('on'); $('coinbox').style.display = 'none'; $('spins').classList.remove('on'); $('mainbtn').style.display = ''; $('mainbtn').textContent = L.make; $('hint').textContent = L.makeHint; }
+  var y = nyYear(), el = $('lucky'); el.className = 'lucky' + (y ? ' ny on' : dayFirst() ? ' on' : ''); el.textContent = y ? L.luckyNY(y) : L.lucky;
 }
+
+/* 今日の1回目（レア以上が確定）と、1月1〜7日の初ガチャ（激レア以上が確定） */
+function dayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function dayFirst(){ return store.get('shumi-gacha-day', '') !== dayKey(); }
+function nyYear(){ var d = new Date(), y = d.getFullYear(); return (d.getMonth() === 0 && d.getDate() <= 7 && store.get('shumi-gacha-ny', 0) !== y) ? y : 0; }
 
 /* ======================= コインづくり ======================= */
 var QS = [], lastCoin = null, lastHit = null;
@@ -346,19 +417,23 @@ var QF = {
   watch: function(h, v, kz, ci){ return (+v[ci('愛でる')] >= 2 || +v[ci('推す')] >= 2) ? -1 : (+v[ci('上達')] >= 2 || +v[ci('躍動')] >= 2) ? 1 : 0; },
   find:  function(h, v, kz, ci){ return +v[ci('発見')] >= 2 ? -1 : +v[ci('上達')] >= 2 ? 1 : 0; }
 };
-function pick(){
-  var ci = function(n){ return AH_CORES.indexOf(n); };
+/* レア度ごとの出やすさ（%）。先にレア度を決め、その中からコインの答えに合うものを選ぶ */
+var ODDS = [3, 12, 30, 40, 15];
+function pickTier(max){ var t = 0, k; for(k = 0; k <= max; k++) t += ODDS[k]; var r = Math.random()*t; for(k = 0; k <= max; k++){ r -= ODDS[k]; if(r <= 0) return k; } return max; }
+function pick(max){
+  var tier = pickTier(max === undefined ? 4 : max), ci = function(n){ return AH_CORES.indexOf(n); };
   var w = [], tot = 0;
   for(var j = 0; j < AH.length; j++){
     var h = AH[j], hv = h[2], s = 1, kz = h[3];
-    if(!L.allow(j)){ w.push(0); continue; }
+    if(!L.allow(j) || h[6] !== tier){ w.push(0); continue; }
     var cc = coin || lastCoin;
     if(cc && cc.qs) cc.qs.forEach(function(x){ var f = QF[x[0]]; if(f){ var v = f(h, hv, kz, ci); if(v !== 0) s *= (x[1] === 0) === (v < 0) ? 1.9 : .45; } });
-    s *= [0.5, 1, 2, 3, 4][h[6]] || 1;      /* 珍しい趣味ほど出にくい */
+    if(!coll[j+1]) s *= 3;                  /* まだ持っていない趣味を出やすく */
     w.push(s); tot += s;
   }
   var r = Math.random() * tot;
   for(var k = 0; k < w.length; k++){ r -= w[k]; if(r <= 0) return k; }
+  for(var z = AH.length - 1; z > 0; z--) if(w[z]) return z;
   return AH.length - 1;
 }
 
@@ -397,35 +472,136 @@ function flash(ms, op){ return anim($('flash'), [{opacity:op||1},{opacity:0}], {
 
 /* ---- 回す ---- */
 var RCOL = ['#ff3b6b','#ffc21a','#8a4dff','#1f9dff','#35c26a'], RSPK = [['#ff4fd8','#ffe36e','#3be0ff','#fff'],['#ffe36e','#fff3b0','#ffb800'],['#c9a8ff','#fff'],['#9fd6ff','#fff'],['#bdf0c8','#fff']];
-function startSpin(){
+var firstNY = 0, tenMode = false, tenRes = [];
+function startSpin(ten, cranked){
   if(busy || cgBusy) return; if(!coin){ openCoin(); return; }
   spins++; store.set('shumi-gacha-spins', spins);
-  if(spins > 1 && (spins-1) % AD_EVERY === 0){ adBreak(go); } else go();
-  function go(){ busy = true; track('gacha-spin'); pending = pick(); $('mainbtn').disabled = true; $('hint').textContent = ''; $('tapme').classList.remove('on'); run(); }
+  go();
+  function go(){
+    busy = true; tenMode = !!ten; track(ten ? 'gacha-ten' : 'gacha-spin');
+    firstNY = nyYear(); var lim = firstNY ? 1 : dayFirst() ? 2 : 4;
+    if(firstNY) store.set('shumi-gacha-ny', firstNY);
+    store.set('shumi-gacha-day', dayKey());
+    if(ten){ tenRes = []; for(var k = 0; k < 10; k++){ var g = 0, x; do { x = pick(k === 0 ? lim : 4); } while(tenRes.indexOf(x) >= 0 && ++g < 30); tenRes.push(x); }
+      if(!tenRes.some(function(x){ return AH[x][6] <= 1; })) tenRes[9] = pick(1);
+      tenRes = shuffle(tenRes); }
+    else pending = pick(lim);
+    $('spins').classList.remove('on'); $('hint').textContent = ''; $('tapme').classList.remove('on'); $('lucky').classList.remove('on'); run(cranked);
+  }
 }
-async function run(){
+/* 透明なドームの中で、カプセルが跳ねる */
+function jumble(ms){
+  var g = $('globe'), h = ''; for(var i = 0; i < 13; i++) h += '<img src="'+IMG+'cap'+(i % 5)+'.webp" alt="">'; g.innerHTML = h; g.classList.add('on');
+  [].forEach.call(g.children, function(im, i){
+    var x0 = 6 + Math.random()*66, y0 = 44 + Math.random()*26, kf = [{left:x0+'%', top:y0+'%', transform:'rotate(0)'}];
+    for(var k = 1; k <= 5; k++) kf.push({left:(6 + Math.random()*66)+'%', top:(k % 2 ? 14 + Math.random()*26 : 46 + Math.random()*26)+'%', transform:'rotate('+(k*(i%2?150:-150))+'deg)'});
+    im.animate(kf, {duration:ms, easing:'cubic-bezier(.4,.1,.6,.9)', fill:'forwards'});
+  });
+  setTimeout(function(){ g.classList.remove('on'); }, ms - 200);
+}
+function buzz(p){ try{ if(navigator.vibrate && !muted) navigator.vibrate(p); }catch(e){} }
+async function run(cranked){
+  /* コインが飛んで入る（指でハンドルを回したときは、もう入っている） */
+  if(!cranked) await coinIn();
+  lastCoin = coin; coin = null; refreshUI(); $('mainbtn').style.display = 'none'; $('hint').textContent = ''; $('lucky').classList.remove('on');
+  if(!cranked){
+    await wait(180);
+    /* ハンドルを回す（ガチャ、ガチャ） */
+    $('machine').classList.add('shake'); sCrank(); jumble(1450); buzz([30,60,30,60,30]);
+    var hp = mpt(P.handle), mw = $m().width; sfxImg('clunk', hp.x + mw*.28, hp.y - mw*.18, mw*.5, 650); setTimeout(function(){ sfxImg('clunk', hp.x - mw*.26, hp.y - mw*.3, mw*.5, 650); }, 620);
+    await anim($('himg'), [{transform:'rotate(0)'},{transform:'rotate(200deg)', offset:.45},{transform:'rotate(180deg)', offset:.55},{transform:'rotate(380deg)', offset:.92},{transform:'rotate(360deg)'}], {duration:1300, easing:'ease-in-out'});
+    $('machine').classList.remove('shake');
+  }
+  if(tenMode){ await runTen(); return; }
   var rar = AH[pending][6];
-  /* コインが飛んで入る */
-  var from = $('coinicon').getBoundingClientRect(), to = mpt(P.slot), c = document.createElement('div');
-  c.className = 'coinfly'; c.textContent = coin.em; document.body.appendChild(c);
-  var fx0 = from.left + from.width/2, fy0 = from.top + from.height/2, mx = (fx0 + to.x)/2, my = Math.min(fy0, to.y) - 120;
-  await anim(c, [{transform:'translate('+fx0+'px,'+fy0+'px) rotateY(0) scale(1)'},{transform:'translate('+mx+'px,'+my+'px) rotateY(540deg) scale(1.25)', offset:.5},{transform:'translate('+to.x+'px,'+to.y+'px) rotateY(1080deg) scale(.35)'}], {duration:700, easing:'ease-in'});
-  c.remove(); sClink(); anim($('slotglow'), [{opacity:1},{opacity:0}], {duration:600});
-  lastCoin = coin; coin = null; refreshUI(); $('coinbox').style.display = 'none'; $('mainbtn').style.visibility = 'hidden'; $('hint').textContent = '';
-  await wait(250);
-  /* ハンドルを回す（ガチャ、ガチャ） */
-  $('machine').classList.add('shake'); sCrank();
-  var hp = mpt(P.handle), mw = $m().width; sfxImg('clunk', hp.x + mw*.28, hp.y - mw*.18, mw*.5, 650); setTimeout(function(){ sfxImg('clunk', hp.x - mw*.26, hp.y - mw*.3, mw*.5, 650); }, 700);
-  await anim($('himg'), [{transform:'rotate(0)'},{transform:'rotate(200deg)', offset:.45},{transform:'rotate(180deg)', offset:.55},{transform:'rotate(380deg)', offset:.92},{transform:'rotate(360deg)'}], {duration:1500, easing:'ease-in-out'});
-  $('machine').classList.remove('shake');
   /* カプセルが出てくる：最初は緑か青。タンタンタンのあと、レア度まで1段ずつ昇格 */
   var start = Math.max(rar, Math.random() < .5 ? 4 : 3), seq = []; for(var r = start; r >= rar; r--) seq.push(r);
   await dropCap(seq[0]);
   await wait(120); await tanTan(seq.length > 1);
   for(var k = 1; k < seq.length; k++){ await rankUp(seq[k]); if(k < seq.length - 1){ await wait(100); await tanTan(true); } }
   if(seq.length === 1){ var c0 = { x: innerWidth/2, y: innerHeight*.47 }; spark(c0.x, c0.y, 18, RSPK[rar], 6, 45, 6); tone(660, .3, 'triangle', .12); }
-  capState = 1; $('tapcap').textContent = L.open; $('tapcap').style.display = 'block';
+  setTimeout(function(){ capState = 1; }, 60); $('tapcap').textContent = L.open; $('tapcap').style.display = 'block';
 }
+async function coinIn(){
+  var from = $('coinicon').getBoundingClientRect(), to = mpt(P.slot), c = document.createElement('div');
+  c.className = 'coinfly'; c.textContent = coin.em; document.body.appendChild(c); $('coinbox').style.visibility = 'hidden';
+  var fx0 = from.left + from.width/2, fy0 = from.top + from.height/2, mx = (fx0 + to.x)/2, my = Math.min(fy0, to.y) - 120;
+  await anim(c, [{transform:'translate('+fx0+'px,'+fy0+'px) rotateY(0) scale(1)'},{transform:'translate('+mx+'px,'+my+'px) rotateY(540deg) scale(1.25)', offset:.5},{transform:'translate('+to.x+'px,'+to.y+'px) rotateY(1080deg) scale(.35)'}], {duration:600, easing:'ease-in'});
+  c.remove(); $('coinbox').style.visibility = ''; sClink(); anim($('slotglow'), [{opacity:1},{opacity:0}], {duration:600});
+}
+/* ---- 指でハンドルを回す ---- */
+(function(){
+  var on = false, last = 0, turn = 0, tick = 0, inserted = false, moved = false, done = false;
+  function ang(e){ var c = mpt(P.handle); return Math.atan2(e.clientY - c.y, e.clientX - c.x)*180/Math.PI; }
+  function near(e){ var c = mpt(P.handle), d = Math.hypot(e.clientX - c.x, e.clientY - c.y); return d < Math.max(60, $m().width*.24) && d > 8; }
+  function set(a){ $('himg').style.transform = 'rotate('+a+'deg)'; }
+  $('machine').addEventListener('pointerdown', function(e){ ac(); if(busy || cgBusy || !coin || !near(e)) return; on = true; moved = false; done = false; turn = 0; tick = 0; last = ang(e); try{ $('machine').setPointerCapture(e.pointerId); }catch(x){} });
+  $('machine').addEventListener('pointermove', function(e){
+    if(!on || done) return; var a = ang(e), d = a - last; if(d > 180) d -= 360; if(d < -180) d += 360; last = a; turn = Math.max(-20, turn + d);
+    if(Math.abs(turn) > 12 && !moved){ moved = true; $('tapme').classList.remove('on'); if(!inserted){ inserted = true; coinIn(); } }
+    set(turn);
+    var t = Math.floor(turn/40); if(t > tick){ tick = t; tone(200 + (t%2)*60, .05, 'square', .07); buzz(12); if(t % 3 === 1) jumble(700); $('machine').animate([{transform:'translateX(0)'},{transform:'translateX('+(t%2?3:-3)+'px)'},{transform:'none'}], {duration:110}); }
+    if(turn >= 330){ done = true; on = false; inserted = false; sClink(); buzz([40,30,60]); var hp = mpt(P.handle), mw = $m().width; sfxImg('clunk', hp.x + mw*.28, hp.y - mw*.18, mw*.5, 650); anim($('himg'), [{transform:'rotate('+turn+'deg)'},{transform:'rotate(360deg)'}], {duration:160}).then(function(){ set(0); }); track('gacha-handle'); startSpin(false, true); }
+  });
+  function up(){
+    if(!on) return; on = false; var t = turn; turn = 0;
+    if(moved){ anim($('himg'), [{transform:'rotate('+t+'deg)'},{transform:'rotate(0)'}], {duration:300, easing:'cubic-bezier(.3,1.4,.5,1)'}); set(0); inserted = false; if(coin) $('tapme').classList.add('on'); }
+    else { set(0); startSpin(); }
+  }
+  $('machine').addEventListener('pointerup', up); $('machine').addEventListener('pointercancel', up);
+})();
+/* ---- 10連 ---- */
+var tState = 0, tFast = false;
+async function runTen(){
+  var g = $('tgrid'); g.innerHTML = ''; $('tbar').innerHTML = ''; $('tttl').textContent = firstNY ? L.nyTitle(firstNY) : L.tenTitle; tState = 1; tFast = false;
+  $('ten').classList.add('on'); var show = [];
+  for(var i = 0; i < 10; i++){
+    var rar = AH[tenRes[i]][6], st = Math.max(rar, Math.random() < .5 ? 4 : 3); show.push(st);
+    var c = document.createElement('button'); c.className = 'tcell'; c.setAttribute('data-k', i); c.innerHTML = '<span class="tcap" style="--ac:'+RCOL[st]+'"><img src="'+IMG+'cap'+st+'.webp" alt=""></span>'; g.appendChild(c);
+    c.firstChild.animate([{transform:'translateY(-70vh) rotate(-200deg)', opacity:0},{transform:'translateY(0) rotate(0)', opacity:1, offset:.7},{transform:'translateY(-14px)', offset:.85},{transform:'none'}], {duration:tFast ? 180 : 420, easing:'ease-in'});
+    tone(420 + i*45, .09, 'triangle', .1); await wait(tFast ? 25 : 120);
+  }
+  await wait(tFast ? 80 : 380);
+  /* レア度まで昇格 */
+  var ups = tenRes.map(function(x, k){ return k; }).filter(function(k){ return show[k] > AH[tenRes[k]][6]; }).sort(function(a, b){ return AH[tenRes[b]][6] - AH[tenRes[a]][6]; });
+  for(var u = 0; u < ups.length; u++){
+    var k = ups[u], rr = AH[tenRes[k]][6], cell = g.children[k], cap = cell.firstChild, q = cap.getBoundingClientRect();
+    if(rr <= 1 && !tFast) await anim(cap, [{transform:'none'},{transform:'rotate(-9deg) scale(1.08)'},{transform:'rotate(9deg) scale(1.08)'},{transform:'rotate(-9deg) scale(1.1)'},{transform:'none'}], {duration:420});
+    cap.style.setProperty('--ac', RCOL[rr]); cap.firstChild.src = IMG + 'cap' + rr + '.webp';
+    spark(q.left + q.width/2, q.top + q.height/2, rr <= 1 ? 26 : 12, RSPK[rr], rr <= 1 ? 8 : 5, 45, 7); tone(700 + (4-rr)*170, .22, 'triangle', .12); if(rr === 0){ flash(500, .8); buzz([50,40,90]); }
+    cap.animate([{transform:'scale(1.35)', filter:'brightness(2)'},{transform:'none', filter:'brightness(1)'}], {duration:260});
+    await wait(tFast ? 40 : rr <= 1 ? 380 : 170);
+  }
+  tState = 2; $('tbar').innerHTML = '<div id="ttap">'+L.tenTap+'</div>';
+}
+async function openTen(){
+  tState = 3; $('tbar').innerHTML = ''; tFast = false; var g = $('tgrid'), nn = 0, st0 = daiStats(), r0 = rankOf(collCount());
+  var order = tenRes.map(function(x, k){ return k; }).sort(function(a, b){ return AH[tenRes[b]][6] - AH[tenRes[a]][6]; });
+  for(var o = 0; o < 10; o++){
+    var k = order[o], j = tenRes[k], h = AH[j], rar = h[6], isNew = !coll[j+1], cell = g.children[k], q = cell.getBoundingClientRect(); if(isNew) nn++;
+    coll[j+1] = (coll[j+1] || 0) + 1; addRecent(j+1, rar);
+    if(rar <= 1 && !tFast){ await wait(260); if(rar === 0) flash(500, .9); }
+    sPop(rar <= 1 ? rar : 4); spark(q.left + q.width/2, q.top + q.height/2, rar <= 1 ? 30 : 12, RSPK[rar], 7, 45, 7);
+    cell.innerHTML = '<span class="tcard r'+rar+'">'+(rar <= 1 ? '<span class="holo" style="border-radius:16px"></span>' : '')+'<span class="tin">'+(isNew ? '<span class="newtag">'+L.newt+'</span>' : '')+'<span class="te">'+(DAI_EM[h[1]]||'🎁')+'</span><span class="tn">'+esc(L.name(j))+'</span><span class="ts">'+L.star[rar]+'</span></span></span>';
+    await wait(tFast ? 30 : rar <= 1 ? 420 : 150);
+  }
+  store.set(KEY, coll); refreshUI(); track('gacha-ten-result');
+  var st1 = daiStats(), gb = Object.keys(st1.got).filter(function(d){ return tierOf(st1.got[d], st1.tot[d]) > tierOf(st0.got[d], st0.tot[d]); }), r1 = rankOf(collCount());
+  $('tttl').textContent = (firstNY ? L.nyTitle(firstNY) + (L.sfx === 'en' ? ': ' : '：') : '') + L.tenDone(nn);
+  var best = order[9], jb = tenRes[best];
+  $('tbar').innerHTML = '<p style="margin:0 0 8px;font-size:12.5px;font-weight:700;color:#e7dcff">'+(r1 !== r0 ? '🎖️ '+esc(r1)+'　' : '')+gb.slice(0, 2).map(function(d){ var t = tierOf(st1.got[d], st1.tot[d]); return TIER_EM[t]+' '+esc(L.badgeGot(L.dai(d), L.tiers[t])); }).join(' ')+(r1 !== r0 || gb.length ? '<br>' : '')+L.tenHint+'</p>'
+    + '<div class="row"><button class="btn ten" id="t10">'+L.againTen+'<small>'+L.sameCoin+'</small></button><button class="btn" id="tsh" style="background:linear-gradient(180deg,#ff6aa8,#f0418a);box-shadow:0 6px 0 #a81f5a">📸 '+L.shareImg+'</button></div><button class="close" id="tcl">'+L.t.back+'</button>';
+  $('t10').onclick = function(e){ e.stopPropagation(); closeTen(); again(true); };
+  $('tsh').onclick = function(e){ e.stopPropagation(); track('gacha-ten-share'); shareCanvas(tenCard(), firstNY ? L.nyShare(firstNY, L.rar[AH[jb][6]], L.name(jb)) : L.tenShare(10, L.rar[AH[jb][6]], L.name(jb)), 'gt'); };
+  $('tcl').onclick = function(e){ e.stopPropagation(); closeTen(); };
+  tState = 4; busy = false; $('mainbtn').style.display = '';
+}
+function closeTen(){ $('ten').classList.remove('on'); tState = 0; refreshUI(); }
+$('ten').addEventListener('click', function(e){
+  if(tState === 1 || tState === 3){ tFast = true; return; }
+  if(tState === 2){ openTen(); return; }
+  if(tState === 4){ var c = e.target.closest('.tcell'); if(c){ pending = tenRes[+c.getAttribute('data-k')]; showResult(true); } }
+});
 function setCap(r){ capRar = r; $('capw').classList.toggle('rb', r === 0); $('capimg').src = IMG + 'cap' + r + '.webp'; $('capw').style.setProperty('--ac', RCOL[r]); }
 function capT(x, y, s, rot){ var S = parseFloat(getComputedStyle($('capw')).width); return 'translate('+(x - S/2)+'px,'+(y - S/2)+'px) scale('+s+') rotate('+(rot||0)+'deg)'; }
 async function dropCap(r){
@@ -467,16 +643,17 @@ async function openCapsule(){
   anim($('captop'), [{transform:'none', opacity:1},{transform:'translate(-40%,-90%) rotate(-50deg)', opacity:0}], {duration:600, easing:'ease-out', fill:'forwards'});
   await anim($('capbot'), [{transform:'none', opacity:1},{transform:'translate(30%,70%) rotate(30deg)', opacity:0}], {duration:600, easing:'ease-out', fill:'forwards'});
   w.style.display = 'none'; w.classList.remove('glow'); $('dim').classList.remove('on'); document.body.classList.remove('focus');
-  showResult(); capState = 0;
-  $('coinbox').style.display = ''; refreshUI();
+  showResult(); capState = 0; refreshUI();
 }
-$('capw').addEventListener('click', openCapsule);
-$('himg').addEventListener('click', function(){ ac(); if(!busy && coin) startSpin(); });
+document.addEventListener('click', function(){ if(capState === 1) openCapsule(); });   /* 画面のどこをタップしても開く */
 /* ---- 効果音（WebAudio。最初のタップで有効になる） ---- */
-var AC = null;
+var AC = null, muted = store.get('shumi-gacha-mute', 0);
 var MASTER = null;
-function ac(){ try{ if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); MASTER = AC.createGain(); MASTER.gain.value = .45; MASTER.connect(AC.destination); } if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
+function ac(){ try{ if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); MASTER = AC.createGain(); MASTER.gain.value = muted ? 0 : .45; MASTER.connect(AC.destination); } if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
 function tone(f, d, type, vol, slide){ var a = ac(); if(!a) return; var o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if(slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + d); }
+function drawSnd(){ $('snd').textContent = muted ? '🔇' : '🔊'; $('snd').setAttribute('aria-label', muted ? L.soundOff : L.soundOn); }
+$('snd').addEventListener('click', function(e){ e.stopPropagation(); muted = muted ? 0 : 1; store.set('shumi-gacha-mute', muted); ac(); if(MASTER) MASTER.gain.value = muted ? 0 : .45; drawSnd(); if(!muted) sClink(); });
+drawSnd();
 function sClink(){ tone(1800, .12, 'triangle', .12); setTimeout(function(){ tone(2400, .18, 'triangle', .1); }, 70); }
 function sCrank(){ for(var i = 0; i < 6; i++) setTimeout(function(){ tone(220, .05, 'square', .06); }, i*170); }
 function sDrop(){ tone(500, .25, 'sine', .15, 140); setTimeout(function(){ tone(300, .12, 'sine', .1, 200); }, 260); }
@@ -494,10 +671,10 @@ function tierOf(g, t){ if(!g) return -1; if(g >= t) return 3; for(var k = 2; k >
 function rankOf(n){ var r = L.ranks[0][1]; L.ranks.forEach(function(x){ if(n >= x[0]) r = x[1]; }); return r; }
 
 /* ======================= 結果 ======================= */
-function showResult(){
-  var j = pending, h = AH[j], id = j+1, rar = h[6], isNew = !coll[id];
+function showResult(fromTen){
+  var j = pending, h = AH[j], id = j+1, rar = h[6], isNew = !fromTen && !coll[id];
   var st0 = daiStats(), t0 = tierOf(st0.got[h[1]], st0.tot[h[1]]), r0 = rankOf(collCount());
-  coll[id] = (coll[id] || 0) + 1; store.set(KEY, coll); refreshUI();
+  if(!fromTen){ coll[id] = (coll[id] || 0) + 1; store.set(KEY, coll); }
   var st1 = daiStats(), t1 = tierOf(st1.got[h[1]], st1.tot[h[1]]), r1 = rankOf(collCount());
   var gotb = (t1 > t0 ? '<div class="getb">'+TIER_EM[t1]+' '+esc(L.badgeGot(L.dai(h[1]), L.tiers[t1]))+'</div>' : '') + (r1 !== r0 ? '<div class="getb">🎖️ '+esc(r1)+'</div>' : '');
   if(gotb) setTimeout(function(){ [784,988,1175,1568].forEach(function(f,k){ setTimeout(function(){ tone(f, .3, 'square', .06); }, k*130); }); }, 900);
@@ -505,26 +682,85 @@ function showResult(){
   var vidUnused = vs ? '<a class="vthumb" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b></a>' : '';
   var amzUrl = L.amzUrl(j), st = L.step(j);
   var em = DAI_EM[h[1]]||'🎁';
-  var art = vs ? '<div class="hc-vlabel">▶ '+L.vlabel+'</div><a class="hc-art" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b><span class="hc-em">'+em+'</span></a>' : '';
+  var art = vs ? '<div class="hc-vlabel">'+L.fsV+'</div><a class="hc-art" data-fsv="'+esc(vs[0][0])+'" data-fsid="'+id+'" data-fsn="'+esc(L.name(j))+'" href="https://www.youtube.com/watch?v='+esc(vs[0][0])+'" target="_blank" rel="noopener" data-goatcounter-click="gacha-video"><img src="https://i.ytimg.com/vi/'+esc(vs[0][0])+'/hqdefault.jpg" alt=""><b>▶</b><span class="hc-em">'+em+'</span></a>' : '';
+  var tl = L.tool(j), fr = [{k:'h', title:L.fsHow, sub:L.fsHowSub, btns:[{label:L.fsHowBtn, url:L.site+L.hobbyPath+id+'.html?p=470#start', main:true, ev:'gacha-more'}].concat(st ? [{label:(L.stepEm||'🏫')+' '+st.what, url:st.url, ad:true, ev:'gacha-step'}] : [])}];
+  if(tl) fr.push({k:'t', title:L.fsTool+tl.t, sub:tl.why, btns:[{label:'🛒 '+L.fsAmz, url:tl.url, amz:true, ad:true, ev:'gacha-amz'}].concat(tl.cart ? [{label:L.fsCart, url:tl.cart, ad:true, ev:'gacha-cart'}] : [])});
+  var fsRows = FS.rows({id:id, name:L.name(j), from:vs ? 2 : 1, rows:fr}) + '<p class="small" style="margin:2px 0 8px">'+L.adNote+'</p>';
   lastHit = j; var others = []; for(var t = 0; t < 30 && others.length < 3; t++){ var o = pick(); if(o !== j && others.indexOf(o) < 0) others.push(o); }
-  $('rescard').innerHTML = '<div class="hcard r'+rar+'">'+(rar <= 1 ? '<div class="holo"></div>' : '')+'<div class="hc-in"><div class="hc-top"><span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span><span class="hc-no">'+(isNew?'<span class="newtag">'+L.newt+'</span> ':'')+'No.'+id+'</span></div>'
+  $('rescard').innerHTML = (firstNY && !fromTen ? '<div class="getb" style="margin-top:0">🎍 '+esc(L.nyTitle(firstNY))+'</div>' : '') + gotb + '<div class="hcard r'+rar+'">'+(rar <= 1 ? '<div class="holo"></div>' : '')+'<div class="hc-in"><div class="hc-top"><span class="rar r'+rar+'">'+L.star[rar]+' '+L.rar[rar]+'</span><span class="hc-no">'+(isNew?'<span class="newtag">'+L.newt+'</span> ':'')+'No.'+id+'</span></div>'
     + (vs ? '' : '<div style="font-size:54px;text-align:center;line-height:1.2">'+em+'</div>')
-    + '<div class="hc-name" style="font-size:'+(function(n){ var w = n.length; return w > 30 ? 21 : w > 22 ? 24 : w > 14 ? 28 : 34; })(L.name(j))+'px">'+esc(L.name(j))+'</div><div class="hc-genre">'+em+' '+esc(L.dai(h[1]))+'</div>'
+    + '<div class="hc-name" style="font-size:'+(function(n){ var w = n.length; return w > 30 ? 21 : w > 22 ? 24 : w > (L.sfx === 'en' ? 14 : 9) ? 27 : 34; })(L.name(j))+'px">'+esc(L.name(j))+'</div><div class="hc-genre">'+em+' '+esc(L.dai(h[1]))+'</div>'
     + '<p class="hdesc2">'+esc(L.desc(j))+'</p>'
     + art + '</div></div>'
-    + (st ? '<a class="act a-try" href="'+esc(st.url)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-step">'+(L.stepEm||'🏫')+' '+esc(st.what)+'</a>' : '')
-    + (amzUrl ? '<a class="act a-amz" href="'+esc(amzUrl)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-amz">🛒 '+(L.amzLabel?esc(L.amzLabel(j)):L.amz)+'</a>' : '')
-    + '<a class="act a-more" href="'+L.site+L.hobbyPath+id+'.html?p=470#start" data-goatcounter-click="gacha-more">📖 '+L.more+'</a>'
+    + fsRows
+    + '<div class="shr"><button class="act a-img" id="ishare">📸 '+L.shareImg+'</button><a class="act a-x" id="xshare" href="#" data-goatcounter-click="gacha-share">𝕏 '+L.share+'</a></div>'
     + '<p class="deepnote">'+L.deepNote+'</p><a class="act a-deep" href="'+L.deepUrl+'" data-goatcounter-click="gacha-deep">🔮 '+L.deep+'</a>'
-    + '<a class="act a-x" id="xshare" href="#" data-goatcounter-click="gacha-share">𝕏 '+L.share+'</a>'
     + (others.length ? '<div class="more3"><p>'+L.others+'</p>'+others.map(function(o){ return '<a href="'+L.site+L.hobbyPath+(o+1)+'.html?p=474" data-goatcounter-click="gacha-other">'+(DAI_EM[AH[o][1]]||'')+' '+esc(L.name(o))+'</a>'; }).join('')+'</div>' : '')
-    + gotb + '<p class="small">'+L.adNote+'</p>';
-  addRecent(id, rar);
-  $('xshare').onclick = function(e){ e.preventDefault(); var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(L.shareText(L.rar[rar], L.name(j))) + '&url=' + encodeURIComponent(L.site + '/gacha.html?p=gx'); var w = window.open(u, '_blank'); if(!w) location.href = u; };
-  $('p-res').classList.add('on'); $('ressheet').scrollTop = 0; track('gacha-result'); busy = false; $('mainbtn').disabled = false; $('mainbtn').style.visibility = 'visible';
+    + '';
+  if(!fromTen) addRecent(id, rar);
+  var ny = fromTen ? 0 : firstNY, stext = ny ? L.nyShare(ny, L.rar[rar], L.name(j)) : L.shareText(L.rar[rar], L.name(j));
+  $('ishare').onclick = function(){ track('gacha-cardimg'); shareCanvas(hobbyCard(j, ny), stext, 'gi'); };
+  $('xshare').onclick = function(e){ e.preventDefault(); var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(stext) + '&url=' + encodeURIComponent(L.site + '/gacha.html?p=gx'); var w = window.open(u, '_blank'); if(!w) location.href = u; };
+  document.querySelector('.againbar .row').style.display = $('recoin').style.display = fromTen ? 'none' : ''; $('rclose').textContent = fromTen ? L.tenBack : L.t.back; $('rclose').style.fontSize = fromTen ? '16px' : '';
+  FS.refresh(); $('p-res').classList.add('on'); $('ressheet').scrollTop = 0; if(!fromTen){ track('gacha-result'); busy = false; $('mainbtn').style.display = ''; refreshUI(); }
 }
-$('again').addEventListener('click', function(){ $('p-res').classList.remove('on'); openCoin(); });
-$('rclose').addEventListener('click', function(){ $('p-res').classList.remove('on'); });
+/* あとから作ったリンクは解析が自動で数えないので、ここで数える */
+document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-goatcounter-click]'); if(a && !a.hasAttribute('data-fsev')) track(a.getAttribute('data-goatcounter-click')); });
+/* 同じコインで、もう一度 */
+function again(ten){ if(busy) return; ac(); $('p-res').classList.remove('on'); stopVid(); if(!lastCoin){ openCoin(); return; } coin = lastCoin; refreshUI(); track(ten ? 'gacha-again10' : 'gacha-again'); setTimeout(function(){ startSpin(ten); }, 250); }
+$('again').innerHTML = L.againOne + '<small>' + L.sameCoin + '</small>'; $('again10').innerHTML = L.againTen + '<small>' + L.tenSub + '</small>'; $('recoin').textContent = L.recoin;
+$('sp1').innerHTML = L.one + '<small>' + L.oneSub + '</small>'; $('sp10').innerHTML = L.ten + '<small>' + L.tenSub + '</small>';
+$('again').addEventListener('click', function(){ again(false); }); $('again10').addEventListener('click', function(){ again(true); });
+$('recoin').addEventListener('click', function(){ $('p-res').classList.remove('on'); stopVid(); openCoin(); });
+$('sp1').addEventListener('click', function(){ ac(); startSpin(); }); $('sp10').addEventListener('click', function(){ ac(); startSpin(true); });
+$('rclose').addEventListener('click', function(){ $('p-res').classList.remove('on'); stopVid(); });
+function stopVid(){ var f = document.querySelector('#rescard .fsplay iframe'); if(f) f.remove(); }
+
+/* ======================= シェア用の画像 ======================= */
+var CF = '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif';
+function cFit(x, t, px, maxW, wt){ for(; px > 20; px -= 2){ x.font = wt + ' ' + px + 'px ' + CF; if(x.measureText(t).width <= maxW) return px; } return px; }
+function cWrap(x, t, maxW, max){ var en = L.sfx === 'en', parts = en ? t.split(' ') : t.split(''), sep = en ? ' ' : '', lines = [], cur = ''; for(var i = 0; i < parts.length; i++){ var n = cur ? cur + sep + parts[i] : parts[i]; if(x.measureText(n).width > maxW && cur && !(!en && /[、。，．）」』！？ー]/.test(parts[i]))){ lines.push(cur); cur = parts[i]; } else cur = n; } if(cur) lines.push(cur); if(lines.length > max){ lines = lines.slice(0, max); lines[max-1] = lines[max-1].slice(0, -1) + '…'; } return lines; }
+function rr(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a+r, b); x.arcTo(a+w, b, a+w, b+h, r); x.arcTo(a+w, b+h, a, b+h, r); x.arcTo(a, b+h, a, b, r); x.arcTo(a, b, a+w, b, r); x.closePath(); }
+var RGRAD = [['#ff4fd8','#ffb800','#3be0ff','#8a5ad6'],['#ffe27a','#e0a400','#fff1b0'],['#b48cff','#7b45e0'],['#7cc8ff','#2f86e0'],['#9be3a5','#4aa860']];
+function rGrad(x, a, b, w, h, r){ var g = x.createLinearGradient(a, b, a+w, b+h), c = RGRAD[r]; c.forEach(function(k, i){ g.addColorStop(i/(c.length-1), k); }); return g; }
+function cBase(title){
+  var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#ffd6ec'); g.addColorStop(.5, '#fff1d8'); g.addColorStop(1, '#cdeeff'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = 'rgba(255,255,255,.7)'; for(var a = 18; a < 1080; a += 48) for(var b = 18; b < 1350; b += 48){ x.beginPath(); x.arc(a, b, 4, 0, 7); x.fill(); }
+  x.textAlign = 'center'; var lg = $('logo'); if(lg.complete && lg.naturalWidth){ var lw = 470, lh = lw*lg.naturalHeight/lg.naturalWidth; x.drawImage(lg, 540 - lw/2, 34, lw, lh); }
+  x.fillStyle = '#7a3a72'; cFit(x, title, 40, 960, '900'); x.fillText(title, 540, 232);
+  x.fillStyle = '#7a4a7a'; x.font = '800 30px ' + CF; x.fillText(L.site.replace('https://', '') + '/gacha.html', 540, 1312); return [c, x];
+}
+function hobbyCard(j, ny){
+  var h = AH[j], r = h[6], b = cBase(ny ? '🎍 ' + L.nyTitle(ny) : L.cardTitle), c = b[0], x = b[1], X = 90, Y = 270, W = 900, H = 980;
+  x.save(); x.shadowColor = 'rgba(90,30,80,.35)'; x.shadowBlur = 50; x.shadowOffsetY = 18; x.fillStyle = rGrad(x, X, Y, W, H, r); rr(x, X, Y, W, H, 60); x.fill(); x.restore();
+  x.fillStyle = '#fffaf0'; rr(x, X+28, Y+28, W-56, H-56, 40); x.fill();
+  x.fillStyle = rGrad(x, X+64, Y+64, 380, 72, r); rr(x, X+64, Y+64, 380, 72, 36); x.fill(); x.fillStyle = '#fff'; cFit(x, L.star[r] + ' ' + L.rar[r], 38, 340, '900'); x.fillText(L.star[r] + ' ' + L.rar[r], X+254, Y+114);
+  x.textAlign = 'right'; x.fillStyle = '#a08a70'; x.font = '800 32px ' + CF; x.fillText('No.' + (j+1), X+W-70, Y+112); x.textAlign = 'center';
+  var cap = new Image(); cap.src = IMG + 'cap' + r + '.webp';
+  x.font = '230px ' + CF; x.fillText(DAI_EM[h[1]]||'🎁', 540, Y+440);
+  var nm = L.name(j); x.fillStyle = '#2a1a10'; var px = cFit(x, nm, 96, W-130, '900'); 
+  if(px < 56){ x.font = '900 60px ' + CF; cWrap(x, nm, W-130, 2).forEach(function(t, i){ x.fillText(t, 540, Y+560+i*72); }); } else x.fillText(nm, 540, Y+600);
+  x.fillStyle = '#7a6a58'; x.font = '800 34px ' + CF; x.fillText(L.dai(h[1]), 540, Y+700);
+  x.fillStyle = '#4a3a30'; x.font = '700 38px ' + CF; cWrap(x, L.desc(j), W-170, 3).forEach(function(t, i){ x.fillText(t, 540, Y+776+i*58); });
+  return c;
+}
+function tenCard(){
+  var b = cBase(firstNY ? '🎍 ' + L.nyTitle(firstNY) : L.tenTitle), c = b[0], x = b[1];
+  tenRes.forEach(function(j, k){ var h = AH[j], r = h[6], X = 60 + (k%2)*490, Y = 268 + Math.floor(k/2)*200, W = 470, H = 184;
+    x.fillStyle = rGrad(x, X, Y, W, H, r); rr(x, X, Y, W, H, 30); x.fill(); x.fillStyle = '#fffaf0'; rr(x, X+10, Y+10, W-20, H-20, 22); x.fill();
+    x.fillStyle = '#2a1a10'; x.font = '72px ' + CF; x.fillText(DAI_EM[h[1]]||'🎁', X+74, Y+116);
+    x.textAlign = 'left'; x.font = '900 27px ' + CF; if(x.measureText(L.name(j)).width <= W-160) cFit(x, L.name(j), 36, W-160, '900'); else x.font = '900 32px ' + CF; var ls = cWrap(x, L.name(j), W-160, 2); ls.forEach(function(t, i){ x.fillText(t, X+134, Y+(ls.length > 1 ? 68 : 90)+i*42); });
+    x.fillStyle = '#c08a00'; x.font = '900 26px ' + CF; x.fillText(L.star[r], X+134, Y+150); x.textAlign = 'center'; });
+  return c;
+}
+function shareCanvas(c, text, p){
+  var url = L.site + '/gacha.html?p=' + p;
+  c.toBlob(function(b){
+    if(!b) return; var f = window.File ? new File([b], L.imgFile, {type:'image/png'}) : null;
+    if(f && navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f], text:text + ' ' + url}).catch(function(){}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = L.imgFile; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
 
 /* ======================= 最近出た趣味 ======================= */
 var RKEY = (L.key || 'shumi-gacha-coll') + '-recent', recent = store.get(RKEY, []);
@@ -539,11 +775,22 @@ function openColl(){
   var rc = [0,0,0,0,0]; ids.forEach(function(id){ rc[AH[id-1][6]]++; });
   $('crar').innerHTML = rc.map(function(c, r){ return '<span>'+L.rar[r]+' '+c+'</span>'; }).join('');
   var st = daiStats();
-  $('cdai').innerHTML = Object.keys(st.tot).map(function(d){ var t = tierOf(st.got[d], st.tot[d]); return '<div class="dai"><span>'+(DAI_EM[d]||'')+' '+L.dai(d)+' <span class="badge">'+(t >= 0 ? TIER_EM[t] : '')+'</span></span><b>'+(st.got[d]||0)+' / '+st.tot[d]+'</b></div>'; }).join('');
-  $('cgrid').innerHTML = n ? ids.map(function(id){ var h = AH[id-1]; return '<a class="citem r'+h[6]+'" href="'+L.site+L.hobbyPath+id+'.html?p=471"><span>'+(DAI_EM[h[1]]||'🎁')+'</span>'+esc(L.name(id-1))+'<br><small style="color:#a08a70">'+L.star[h[6]]+'</small></a>'; }).join('') : '<p class="sub" style="grid-column:1/-1">'+L.collNone+'</p>';
+  $('cdai').innerHTML = Object.keys(st.tot).map(function(d){ var t = tierOf(st.got[d], st.tot[d]); return '<button class="dai" data-d="'+esc(d)+'"><span>'+(DAI_EM[d]||'')+' '+L.dai(d)+' <span class="badge">'+(t >= 0 ? TIER_EM[t] : '')+'</span></span><i><u style="width:'+Math.round((st.got[d]||0)*100/st.tot[d])+'%"></u></i><b>'+(st.got[d]||0)+' / '+st.tot[d]+' ›</b></button>'; }).join('');
+  $('cmy').innerHTML = [['w','🔖',FS.T.cW],['d','🎉',FS.T.cD]].map(function(k){ var ls = FS.list(k[0]); return ls.length ? '<div class="mylist">'+k[1]+' '+k[2]+' '+ls.length+'<br>'+ls.slice(0, 12).map(function(x){ return '<a href="'+L.site+L.hobbyPath+x.id+'.html?p=fs">'+esc(x.n)+'</a>'; }).join('')+'</div>' : ''; }).join('');
+  $('codds').textContent = L.odds + (L.sfx === 'en' ? ': ' : '：') + ODDS.map(function(o, r){ return L.rar[r] + ' ' + o + '%'; }).join(' ・ ');
+  drawGrid(ids);
   $('cshot').style.display = n ? 'block' : 'none'; $('cimg').style.display = 'none'; $('cimghint').style.display = 'none';
   $('p-coll').classList.add('on'); track('gacha-coll');
 }
+function cItem(id){ var h = AH[id-1], fo = FS.get(id); return '<a class="citem r'+h[6]+'" href="'+L.site+L.hobbyPath+id+'.html?p=471">'+(fo.d ? '<em class="stp">🎉</em>' : fo.w ? '<em class="stp">🔖</em>' : '')+'<span>'+(DAI_EM[h[1]]||'🎁')+'</span>'+esc(L.name(id-1))+'<br><small style="color:#a08a70">'+L.star[h[6]]+'</small></a>'; }
+function drawGrid(ids){ $('call').style.display = 'none'; $('cdai').style.display = ''; $('cgrid').innerHTML = ids.length ? ids.map(cItem).join('') : '<p class="sub" style="grid-column:1/-1">'+L.collNone+'</p>'; }
+/* ジャンルを開くと、まだ出ていない趣味は「？」で並ぶ */
+$('cdai').addEventListener('click', function(e){
+  var b = e.target.closest('.dai'); if(!b) return; var d = b.getAttribute('data-d'), h = '';
+  AH.forEach(function(x, j){ if(x[1] !== d || !L.allow(j)) return; h += coll[j+1] ? cItem(j+1) : '<div class="citem no"><span>❔</span>？？？<br><small>'+L.star[x[6]]+'</small></div>'; });
+  $('cdai').style.display = 'none'; $('call').style.display = ''; $('call').textContent = '← ' + L.showAll; $('cgrid').innerHTML = '<p class="sub" style="grid-column:1/-1;margin:0;font-weight:900;color:#6b3fb0;font-size:16px">'+(DAI_EM[d]||'')+' '+esc(L.dai(d))+'</p>' + h; track('gacha-dai');
+});
+$('call').addEventListener('click', openColl);
 /* コレクションを1枚の画像にする */
 function collImage(){
   var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
@@ -581,23 +828,7 @@ $('cshot').addEventListener('click', function(){
 $('collbtn').addEventListener('click', openColl);
 $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
 
-/* ======================= ひと休み（広告枠） =======================
-   Google の H5 ゲーム広告（Ad Placement API）が承認されたら、ここで adBreak() を呼ぶ。
-   それまでは、自分のおすすめ（紹介リンク）を5秒見せる。 */
-function adBreak(done){
-  if(!L.ads){ done(); return; }
-  if(typeof window.adBreak === 'function' && window.__h5ads){ window.adBreak({ type: 'next', name: 'gacha-break', afterAd: done, adBreakDone: function(){ done(); } }); return; }
-  var ids = Object.keys(typeof STARTER_KITS !== 'undefined' ? STARTER_KITS : {}).map(Number).filter(function(i){ return i <= AH.length; });
-  var id = ids[Math.floor(Math.random()*ids.length)], k = id && kitInfo(id);
-  $('adbody').innerHTML = k ? '<h2 style="margin:6px 0;color:#6b3fb0;font-size:19px">'+L.adTitle+'</h2><div style="font-size:44px">'+(DAI_EM[AH[id-1][1]]||'🎁')+'</div><b style="font-size:18px">'+esc(k.t)+'</b><p style="font-size:14px;margin:6px 0">'+esc(k.why)+'</p><a class="act a-amz" href="'+esc(k.view)+'" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="gacha-adclick">🛒 '+(L.amzLabel?esc(L.amzLabel(j)):L.amz)+'</a><p class="small">'+L.adNote+'</p>' : '';
-  if(!k){ done(); return; }
-  var sec = 5; $('adskip').disabled = true; $('adskip').innerHTML = L.adWait(5);
-  $('p-ad').classList.add('on'); track('gacha-adbreak');
-  var iv = setInterval(function(){ sec--; if(sec > 0){ $('adsec').textContent = sec; } else { clearInterval(iv); $('adskip').disabled = false; $('adskip').textContent = L.adDone; } }, 1000);
-  $('adskip').onclick = function(){ $('p-ad').classList.remove('on'); done(); };
-}
-
-$('mainbtn').addEventListener('click', function(){ ac(); coin ? startSpin() : openCoin(); });
+$('mainbtn').addEventListener('click', function(){ ac(); openCoin(); });
 [].forEach.call(document.querySelectorAll('[data-t]'), function(el){ var k = el.getAttribute('data-t'); if(L.t[k]) el.innerHTML = L.t[k]; });
 $('brand').setAttribute('href', L.home);
 $('ctotal').textContent = AH.filter(function(h, j){ return L.allow(j); }).length;

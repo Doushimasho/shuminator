@@ -203,6 +203,25 @@ body.playing .logo{font-size:22px;-webkit-text-stroke:1px #6a3a12;filter:drop-sh
 .yt{display:block;background:#fff;border:1.5px solid #e2d6b8;border-radius:12px;padding:11px 14px;margin-bottom:9px;color:#c4302b;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 2px 0 #e2d6b8}
 .yt:hover{border-color:#c4302b}
 .yt img{width:100%;border-radius:8px;margin-bottom:6px;display:block}
+/* 結果：動画を主役に（1本目を大きく、残りは2列） */
+#r-videos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#r-videos .yt{margin:0;padding:7px;min-width:0;font-size:12.5px;line-height:1.45}
+#r-videos .yt:first-child,#r-videos .yt-s{grid-column:1/-1;font-size:14px}
+#r-videos .yt-s{padding:12px 14px}
+#r-videos .yt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#r-videos .yt img{aspect-ratio:16/9;object-fit:cover;background:#eadfc8}
+.stepn{display:inline-block;background:#ff8a3d;color:#fff;border-radius:999px;font-size:11.5px;padding:2px 10px;margin-right:7px}
+#r-kit .kitcart,#r-kit .kitmain{font-size:16px}
+/* 結果：なぜこの趣味なのか */
+.why{background:linear-gradient(135deg,#f3ecff,#ffeef6);border:1.5px solid #e2d2f5;border-radius:16px;padding:13px 14px 12px;margin:14px 0 2px}
+.why h3{margin:0 0 7px;font-size:14.5px;color:#6b3fa0}
+.why .wr{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.6;color:#3a2a55}
+.why ul{list-style:none;margin:0;padding:0}
+.why li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:#4a3f60;padding:5px 0}
+.why li b{flex:none;background:#e8590c;color:#fff;border-radius:999px;font-size:11.5px;padding:2px 10px;margin-top:1px}
+.why li b.n{background:#41508f}
+.why .wm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;font-weight:700;color:#6b3fa0}
+.why .wm i{flex:1;height:9px;border-radius:9px;background:#fff;overflow:hidden}.why .wm i u{display:block;height:100%;background:linear-gradient(90deg,#ffb14d,#ff5f9e)}
 .core{display:inline-block;background:linear-gradient(180deg,#5b3f78,#40295c);color:#ffd45e;font-size:14px;font-weight:700;border-radius:999px;padding:8px 17px;margin:4px;letter-spacing:.03em;border:1.5px solid rgba(255,212,94,.45);box-shadow:0 3px 8px rgba(0,0,0,.28)}
 /* 第二幕:夜明け前の空へ */
 .opt{
@@ -406,6 +425,7 @@ footer{color:#6a6290}
       </p>
     </div>
     <button class="primary" onclick="startGame()" data-sub="Just answer yes or no · about 3 min · free">Find my hobby</button>
+    <div id="fs-home"></div>
     <a href="gacha.html?p=e30" class="gachabtn">🎰 Spin the Hobby Gacha<small>Make a coin, spin, and collect hobbies</small></a>
     <p class="small" style="color:var(--ink-dim);margin:6px 0 2px">Picks from over 1,000 hobbies | Up to 24 questions to the first guess</p>
     <div class="menu">
@@ -543,37 +563,39 @@ footer{color:#6a6290}
       <h2 class="hobby-name" id="r-name"></h2>
       <div class="core-wrap" id="r-core"></div>
       <p class="hobby-desc" id="r-desc"></p>
-      <div class="tools" id="r-deep-box">
-        <h3>▼ How this hobby deepens</h3>
-        <ol class="deep" id="r-deep"></ol>
+      <div id="r-why"></div>
+      <div class="tools">
+        <h3 id="fs-h1"><span class="stepn">Step 1</span>Watch a video</h3>
+        <div id="r-videos"></div>
       </div>
       <div class="tools">
-        <h3>▼ Your first step</h3>
+        <h3><span class="stepn">Step 2</span>See how to start</h3>
         <div id="r-start"></div>
       </div>
       <div class="tools">
-        <h3>▼ What you need to start</h3>
+        <h3><span class="stepn">Step 3</span>Get your first thing</h3>
         <div id="r-kit"></div>
         <p class="small" id="r-tools-lead" style="display:none;margin-top:12px">Or pick one by one</p>
         <div id="r-tools"></div>
         <p class="small" id="r-rakuten"></p>
         <p class="small" id="r-amznote">Check prices and reviews at the link. Some links are affiliate links.</p>
       </div>
-      <div class="tools">
-        <h3>▼ Watch a video first</h3>
-        <div id="r-videos"></div>
+      <div id="r-fsbar"></div>
+      <div class="share">
+        <button class="primary" onclick="downloadShareImage()">Save share image</button>
+        <button class="primary sh-btn" id="sh-any" onclick="shareAny()">Share</button>
+      <button class="primary x-btn" onclick="shareX()">Share on X</button>
+      </div>
+      <p id="share-hint" style="text-align:center;font-size:12px;color:var(--ink-dim);min-height:16px;margin:6px 0 0"></p>
+      <div class="tools" id="r-deep-box">
+        <h3>▼ How this hobby deepens</h3>
+        <ol class="deep" id="r-deep"></ol>
       </div>
       <div class="tools">
         <h3>▼ People who love this also get along with</h3>
         <div class="list" id="r-mates"></div>
       </div>
     </div>
-    <div class="share">
-      <button class="primary" onclick="downloadShareImage()">Save share image</button>
-      <button class="primary sh-btn" id="sh-any" onclick="shareAny()">Share</button>
-      <button class="primary x-btn" onclick="shareX()">Share on X</button>
-    </div>
-    <p id="share-hint" style="text-align:center;font-size:12px;color:var(--ink-dim);min-height:16px;margin:6px 0 0"></p>
     <p style="text-align:center;margin:10px 0 0"><a id="zukan-link" href="zukan.html" style="color:#ffb7c5;font-size:13.5px;text-decoration:underline">▶ Read the full guide to this hobby</a></p>
     <p style="text-align:center;margin:14px 0 0"><button class="toplink" onclick="notThisOne()">Not feeling it… show me another</button></p>
     <button class="more" onclick="searchMore()">Keep this one! Find me another hobby too</button>
@@ -627,6 +649,7 @@ To show fonts and video thumbnails we load outside services (Google Fonts, YouTu
 
 <script src="game_data.js"></script>
 <script>var EN_AMZ_TAG = "hobbinator-20"; function partnerSteps(id){ var v = (typeof EN_VIA !== "undefined") && EN_VIA[id]; return v ? [{key:"viator", url:v[1], what:v[0], name:"Viator", area:"tours and classes"}] : []; }</script>
+<script src="../first-step.js"></script>
 <script>
 // videos.jsは毎日自動更新されるため、1時間単位でキャッシュを更新して最新のサムネイルを反映
 
@@ -1120,14 +1143,14 @@ async function renderVideos(h){
   const fixed=h[5];
   // データ側で動画を固定指定している場合(将来の厳選用)
   if(Array.isArray(fixed)&&fixed.length&&typeof fixed[0]==="object"){
-    box.innerHTML=fixed.slice(0,3).map(v=>`<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
+    box.innerHTML=fixed.slice(0,3).map(v=>`<a class="yt" data-fsv="${v.id}" data-fsid="${resultIdx+1}" data-fsn="${esc(h[0])}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
     return;
   }
   // 焼き込み済みデータ(videos.js:GitHub Actionsで自動更新)があればサムネイル表示
   const bk=(typeof BAKED_VIDEOS!=="undefined")&&BAKED_VIDEOS[h[0]];
   const bkArr=bk?(Array.isArray(bk)?bk:bk.v):null;
   if(bkArr&&bkArr.length){
-    box.innerHTML=bkArr.slice(0,3).map(v=>`<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
+    box.innerHTML=bkArr.slice(0,3).map(v=>`<a class="yt" data-fsv="${v.id}" data-fsid="${resultIdx+1}" data-fsn="${esc(h[0])}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
     return;
   }
   const themes=ytThemes(h);
@@ -1159,6 +1182,25 @@ function ytThemes(h){ return [[h[0]+" how to start","How to start"],[h[0]+" for 
 
 /* ---- 結果 ---- */
 /* ---- 「なぜこの趣味が出たのか」を言語化する ---- */
+/* 実際に答えた質問の中から、この趣味に決めた手がかりになったものを3つ見せる */
+const WHY_T={h:"🔍 Why this hobby?",yes:"Yes",no:"No",m:"Match with your answers",read:c=>""};
+function renderWhy(i){
+  const box=document.getElementById("r-why"); if(!box) return; box.innerHTML="";
+  if(answers.length<5) return;
+  const h=HOBBIES[i]; let sum=0,n=0;
+  const rows=answers.map(o=>{
+    const v=val(h,o.q), fit=1-Math.abs(v-o.a); sum+=fit; n++;
+    let mean=0; HOBBIES.forEach(x=>{ mean+=val(x,o.q); }); mean/=HOBBIES.length;
+    const yes=o.a>0.5;
+    return {o,yes,s:(o.a===0.5||fit<0.7||o.q.kind==="niche")?0:Math.abs(v-mean)*fit*((o.a===1||o.a===0)?1:0.6)*(yes?1.5:1)};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
+  if(!rows.length) return;
+  const c=answers.filter(o=>o.q.kind==="core"&&o.a>=0.75&&(h[3][o.q.core]||0)>=3).sort((a,b)=>(b.a-a.a)||((h[3][b.q.core]||0)-(h[3][a.q.core]||0)))[0];
+  const pct=Math.round(sum/n*100), read=c&&WHY_T.read(c.q.core);
+  box.innerHTML='<div class="why"><h3>'+WHY_T.h+'</h3>'+(read?'<p class="wr">'+esc(read)+'</p>':'')
+    +'<ul>'+rows.map(x=>'<li><b class="'+(x.yes?'':'n')+'">'+(x.yes?WHY_T.yes:WHY_T.no)+'</b><span>'+esc(x.o.q.text.replace(/\n/g,document.documentElement.lang==="en"?" ":""))+'</span></li>').join("")+'</ul>'
+    +(pct>=60?'<div class="wm"><span>'+WHY_T.m+'</span><i><u style="width:'+pct+'%"></u></i><span>'+pct+'%</span></div>':'')+'</div>';
+}
 
 /* ---- 「ピンとこない」:この結果を除外して次の候補へ ---- */
 function notThisOne(){
@@ -1199,10 +1241,10 @@ function showResult(i){
     const steps=(typeof partnerSteps==="function")?partnerSteps(i+1):[];
     const esc2=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
     document.getElementById("r-start").innerHTML =
-      '<p class="snote">Curious? Take just one small step.</p>'
-      + steps.map(st=>'<a class="stbtn" style="background:#fbeef3" href="'+esc2(st.url)+'" target="_blank" rel="noopener nofollow sponsored" onclick="track(\'step-'+st.key+'\')">'+esc2(st.what)+'<small style="display:block;font-weight:400;font-size:12px;color:#8a7a90;margin-top:2px">'+esc2(st.name)+' · '+esc2(st.area)+'</small></a>').join("")
-      + '<a class="stbtn" href="https://www.google.com/search?q='+encodeURIComponent(hbn+" beginner class near me")+'" target="_blank" rel="noopener nofollow">Find a class or a trial near you</a>'
-      + '<a class="stbtn" href="https://www.google.com/search?q='+encodeURIComponent(hbn+" how to get started")+'" target="_blank" rel="noopener nofollow">Look up how to get started</a>'
+      '<p class="snote">What to do first and what you need. A two-minute read.</p>'
+      + '<a class="stbtn" data-fs="h" style="background:#7a4a9a;color:#fff;border-color:#7a4a9a" href="hobby/'+(i+1)+'.html?p=e35#start">Read the guide</a>'
+      + steps.map(st=>'<a class="stbtn" data-fs="h" style="background:#fbeef3" href="'+esc2(st.url)+'" target="_blank" rel="noopener nofollow sponsored" onclick="track(\'step-'+st.key+'\')">'+esc2(st.what)+'<small style="display:block;font-weight:400;font-size:12px;color:#8a7a90;margin-top:2px">'+esc2(st.name)+' · '+esc2(st.area)+'</small></a>').join("")
+      + '<a class="stbtn" data-fs="h" href="https://www.google.com/search?q='+encodeURIComponent(hbn+" beginner class near me")+'" target="_blank" rel="noopener nofollow">Find a class or a trial near you</a>'
       + (steps.length?'<p class="small">Includes affiliate links. They never change your result.</p>':'');
   }
   document.getElementById("r-desc").textContent=h[5];
@@ -1211,7 +1253,7 @@ function showResult(i){
   const hb=h[0].split(/\s*\(/)[0];
   h[6].forEach(([q,note])=>{
     if(!q) return;
-    const a=document.createElement("a"); a.className="tool";
+    const a=document.createElement("a"); a.className="tool"; a.setAttribute("data-fs","t");
     const kw=q;
     a.href="https://www.amazon.com/s?k="+encodeURIComponent(kw)+(EN_AMZ_TAG?"&tag="+EN_AMZ_TAG:"");
     a.target="_blank"; a.rel="noopener nofollow sponsored"; a.onclick=()=>track("shop-amazon");
@@ -1233,6 +1275,11 @@ function showResult(i){
     const rk=(typeof rakutenSearch==="function")?rakutenSearch(hb+" 初心者"):"";
     document.getElementById("r-rakuten").innerHTML = rk ? '<a href="'+rk.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener nofollow sponsored" onclick="track(\'shop-rakuten\')" style="font-weight:700">楽天で「'+hb.replace(/</g,"&lt;")+'」の道具を探す →</a>' : "";
   }
+  // はじめの一歩：動画→始め方→道具の記録と「やってみたい」
+  { const box=document.querySelector("#scr-result .qcard"); box.setAttribute("data-fsid",i+1); box.setAttribute("data-fsn",h[0]);
+    [].forEach.call(document.querySelectorAll("#r-kit a[class^=kit]"),a=>a.setAttribute("data-fs","t"));
+    const fb=document.getElementById("r-fsbar"); if(window.FS){ fb.innerHTML=FS.bar(); FS.refresh(); } }
+  renderWhy(i);
   renderVideos(h);
   renderMates(i);
   shareBlob=null; getShareBlob(b=>{ shareBlob=b; });   // 先読みしてキャッシュ
@@ -1415,6 +1462,11 @@ function wrapText(x,text,cx,cy,maxW,lh,maxLines){
 }
 function downloadShareImage(){
   track("share-image");
+  // スマホ（日本語版）：共有メニューを開き、画像つきでLINEやInstagramにも送れる。写真への保存もここから
+  if(typeof shareAny!=="function" && shareBlob && window.File && navigator.canShare && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    const f=new File([shareBlob],"shuminator.png",{type:"image/png"});
+    if(navigator.canShare({files:[f]})){ navigator.share({files:[f],text:""}).catch(()=>{}); return; }
+  }
   if(shareBlob){ saveBlob(shareBlob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); return; }
   getShareBlob(blob=>{ if(blob) saveBlob(blob,`hobbinator_${HOBBIES[resultIdx][0]}.png`); else alert("Could not make the image. Please reload and try again."); });
 }
