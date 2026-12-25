@@ -17,6 +17,8 @@
     mw: '入れておきました。次に来たとき、続きから始められます。', md: 'おめでとうございます。人生に、趣味がひとつ増えました。', next: 'つぎはこれ', yt: 'YouTubeで開く',
     homeT: '🔖 やってみたい趣味', homeQ: function (n) { return '「' + n + '」、もうやってみましたか？'; }, homeV: '続きを見る', did2: '🎉 やってみた！', later: '外す', cW: 'やってみたい', cD: 'やってみた'
   };
+  /* 投稿者の設定で、ほかのサイトの中では再生できない動画（2026-12-25に2,087本を確認して31本）。これはYouTubeで開く */
+  var NOEMB = ' yiglmgek7wE EwhsjebISqg 6g0HKHUMsZo 6BhT-cBGhEg 1c0BrvJNrx4 G4ryNp_R72k t7fMlsdeDpc olWw6xoB1-Q ILxZ5dW3-XQ srFE2sxaOJ4 jJqjfNE9nbs 8v22KoslwbI SNZjMi-eD1Q nqTL1Hec6pw 25iMrJDyIDk pO_pjW_qmcg VVxkIlzh_KE Ium46T4QpSE D0gjAcPKkmg r0wvdhOfFIY A39PcJvP2vE NzNx_q9IpvI XI60nUEIkLo jAouo8mALPA bId35hOCOwA AM0tfQ1fUXs yVy6IRO3rUI 9tx40k42RO0 u8lnnMSmCAY VKhhgZy9CXg B-cjqizLDjU ';
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
@@ -60,7 +62,7 @@
     var v = t.closest('a[data-fsv]');
     if (v) {
       set(v.getAttribute('data-fsid'), 'v', 1, v.getAttribute('data-fsn'));
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || NOEMB.indexOf(' ' + v.getAttribute('data-fsv') + ' ') >= 0) return;
       e.preventDefault(); play(v); return;
     }
     var box = t.closest('[data-fsid]'); if (!box) return;

@@ -13,6 +13,7 @@ var L = {
   lucky:'🎁 First spin today: Rare or better!', luckyNY:function(y){ return '🎍 First spin of ' + y + ': Ultra rare or better!'; },
   nyTitle:function(y){ return 'My first spin of ' + y; }, nyShare:function(y,r,n){ return 'My hobby for ' + y + ', picked by the Hobby Gacha: ' + n + ' [' + r + ']. Guess I am doing this now. #HobbyGacha'; },
   tenShare:function(n,best,name){ return 'I did a 10-spin on the Hobby Gacha and got [' + best + '] ' + name + '! #HobbyGacha'; },
+  themeBtn:function(n){ return 'Theme of the week: ' + n; }, themeCoin:function(n){ return n + ' coin'; }, themes:{wa:'Japanese hobbies', home:'Cozy at home', food:'Food', think:'Brain games', calm:'Calm hobbies', make:'Making things', music:'Music', free:'Almost free', people:'Meeting people', grow:'Growing things', nature:'Nature', trip:'Travel and town walks', art:'Art', move:'Active hobbies'},
   odds:'Odds', unseen:'Not found yet', showAll:'Show everything I found', cardTitle:'My hobby from the Hobby Gacha', soundOn:'Sound on', soundOff:'Sound off',
   make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'You can also turn the handle with your finger',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
