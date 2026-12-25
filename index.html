@@ -667,7 +667,8 @@ footer{color:#6a6290}
 <script src="./first-step.js"></script>
 <script>
 // videos.jsは毎日自動更新されるため、1時間単位でキャッシュを更新して最新のサムネイルを反映
-document.write('<script src="./videos.js?v='+Math.floor(Date.now()/3600000)+'"><\/script>');
+// 動画データは結果画面でだけ使うので、画面の表示を待たせずに裏で読み込む
+(function(){var v=document.createElement('script');v.async=true;v.src='./videos.js?v='+Math.floor(Date.now()/3600000);document.head.appendChild(v);})();
 </script>
 <script>
 /* ============================================================
@@ -683,9 +684,9 @@ document.write('<script src="./videos.js?v='+Math.floor(Date.now()/3600000)+'"><
 // ① 立ち絵:シュミネーター.htmlと同じフォルダにPNGを置く前提のファイル名指定
 //    serioushappy は第二幕(本番)専用のドヤ顔として自動で切り替わります
 const CHARACTER_IMAGES = {
-  normal:"normal.png", thinking:"thinking.png", idea:"idea.png",
-  happy:"happy.png", sorry:"sorry.png",
-  serious:"serious.png", gyafun:"gyafun.png", serioushappy:"serioushappy.png"
+  normal:"normal.webp", thinking:"thinking.webp", idea:"idea.webp",
+  happy:"happy.webp", sorry:"sorry.webp",
+  serious:"serious.webp", gyafun:"gyafun.webp", serioushappy:"serioushappy.webp"
 };
 // ② Amazonアソシエイトのタグ
 const AMAZON_TAG = "doushimasho44-22";
@@ -1449,7 +1450,7 @@ function renderShareCanvas(withPortrait, done){
     let fin=false;
     const go=p=>{ if(!fin){fin=true; drawAll(p);} };
     const pi=new Image(); pi.onload=()=>go(pi); pi.onerror=()=>go(null);
-    pi.src=(act===2?CHARACTER_IMAGES.serioushappy:CHARACTER_IMAGES.happy)||"happy.png";
+    pi.src=(act===2?CHARACTER_IMAGES.serioushappy:CHARACTER_IMAGES.happy)||"happy.webp";
     setTimeout(()=>go(null),2000);
   }else drawAll(null);
 }

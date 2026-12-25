@@ -391,6 +391,48 @@ const VID_CSS = '<style>.vids.big{grid-template-columns:1fr 1fr}.vids.big .vid:f
 const vidBox = (vs, id, name, ev) => `<div class="vids big">` + vs.map(v => `<a class="vid" data-fsv="${esc(v.id)}" data-fsid="${id}" data-fsn="${esc(name)}" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-goatcounter-click="${ev}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="${esc(v.t)}"><span>${esc(v.t)}</span></a>`).join('') + `</div>`;
 const fsBar = (id, name) => `\n<div class="fs" data-fsid="${id}" data-fsn="${esc(name)}"><div class="fsbar"><p class="fsmsg"></p><div class="fsbtn2"><button type="button" data-fsb="w"></button><button type="button" data-fsb="d"></button></div></div></div>`;
 
+/* ===== 一覧ページの1件ずつを「見る・知る・そろえる」のカードに =====
+   どの一覧も <a class="litem"> で作ってから、最後にここでまとめて変える。
+   ・写真を押すと、その場で動画が再生される　・始め方　・最初の1つ（Amazon） */
+const THEME_OF = { 'making-hobbies':'make', 'active-hobbies':'move', 'food-hobbies':'food', 'music-hobbies':'music', 'art-hobbies':'art', 'nature-hobbies':'nature', 'travel-hobbies':'trip',
+  'cheap-list':'free', 'nomoney-hobbies':'free', 'home-hobbies':'home', 'indoor-list':'home', 'rainy-hobbies':'home', 'winter-hobbies':'home', 'remote-work-hobbies':'home', 'night-hobbies':'calm', 'quiet-list':'calm', 'stress-hobbies':'calm', 'mindfulness-hobbies':'calm',
+  'brain-hobbies':'think', 'tabletop-hobbies':'think', 'friends-hobbies':'people', 'social-list':'people', 'community-hobbies':'people', 'grow-list':'grow', 'create-list':'make',
+  'craft-hobbies':'make', 'cheap-hobbies':'free', 'hobbies-to-do-at-home':'home', 'rainy-day-hobbies':'home', 'relaxing-hobbies':'calm', 'mindful-hobbies':'calm', 'hobbies-to-do-at-night':'calm', 'hobbies-that-make-you-smarter':'think', 'hobbies-to-make-friends':'people', 'outdoor-hobbies':'nature', 'japanese-hobbies':'wa' };
+const LIST_CSS = `<style>.litem{padding:11px 12px}.lvid{position:relative;flex:0 0 112px;display:block;line-height:0}.lvid .lthumb{width:112px;height:auto;aspect-ratio:16/9}.lvid:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:rgba(230,40,30,.92);color:#fff;font-size:12px;line-height:32px;text-align:center;padding-left:2px}
+a.lbody{text-decoration:none;color:inherit}.lact{display:flex;gap:7px;margin-top:9px}.lact a{flex:1 1 0;min-width:0;text-align:center;border-radius:10px;padding:9px 8px;font-size:13px;font-weight:700;line-height:1.35;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.lgo{flex:0 0 34%!important;background:#fff;border:1.5px solid #cdb9e6;color:#6b3fa0}.lamz{background:linear-gradient(180deg,#ffd283,#ffb03a);border:1.5px solid #f0a02a;color:#3a2200}.litem .fsplay{margin-top:9px}.litem.off{display:none}
+.lfil{margin:4px 0 12px;padding:11px 12px;background:#f6f0ff;border-radius:14px}.lfil p{margin:0 0 7px;font-size:13px;font-weight:700;color:#6b3fa0}.lfil button{font-family:inherit;font-size:13px;font-weight:700;border-radius:999px;border:1.5px solid #cdb9e6;background:#fff;color:#5a3a96;padding:7px 13px;margin:0 6px 6px 0;cursor:pointer}.lfil button.on{background:#7b45e0;border-color:#7b45e0;color:#fff}.lfil small{display:block;font-size:12px;color:#7d726a}
+.lmid{background:linear-gradient(135deg,#fff3d6,#ffe0f0);border:2px solid #f5c26b;border-radius:16px;padding:14px;text-align:center}.lmid b{display:block;font-size:15.5px;color:#5a2a00;margin-bottom:8px}.lmid a{display:block;border-radius:12px;padding:11px;margin-top:8px;font-weight:700;font-size:14.5px;text-decoration:none}.lmid .m1{background:linear-gradient(180deg,#ff7db0,#e0568a);color:#fff}.lmid .m2{background:#fff;color:#a0502a;border:2px solid #ffc27a}
+@media(max-width:420px){.lvid{flex-basis:96px}.lvid .lthumb{width:96px}}</style>`;
+const LIST_FILTER_JS = `<script>(function(){var f=document.querySelector('.lfil');if(!f)return;var on={},it=[].slice.call(document.querySelectorAll('.llist>.litem')),n=f.querySelector('b');f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');if(on[k])delete on[k];else on[k]=+b.getAttribute('data-m');b.classList.toggle('on');var c=0;it.forEach(function(x){var ok=Object.keys(on).every(function(k){return +x.getAttribute('data-'+k)<=on[k]});x.classList.toggle('off',!ok);if(ok)c++});n.textContent=c;var m=document.querySelector('.lmid');if(m)m.style.display=Object.keys(on).length?'none':'';try{goatcounter.count({path:'list-filter',event:true})}catch(z){}})})()</script>`;
+function listTool(id, en) {
+  if (en) { const t = enTools(id)[0]; return t && t[0] ? [t[0], amazonUS(t[0])] : null; }
+  const k = LINKS.kitInfo && LINKS.kitInfo(id); if (k) return [k.t, k.view];
+  const h = HOBBIES[id - 1], t = LINKS.kitMainTool ? LINKS.kitMainTool(h[6]) : (h[6] && h[6][0]); if (!t || !t[0]) return null;
+  const base = h[0].split(/[・(（【]/)[0]; return [t[0], amazon(t[0].includes(base) ? t[0] : base + ' ' + t[0])];
+}
+function enrichList(html, opt) {
+  opt = opt || {}; const en = !!opt.en; let n = 0;
+  html = html.replace(/<a class="litem" href="([^"]*\/hobby\/(\d+)\.html[^"]*)">([\s\S]*?)<\/a>/g, (m, href, idS, inner) => {
+    const id = +idS, h = HOBBIES[id - 1], name = en ? EN[id].n : h[0], fs2 = `data-fsid="${id}" data-fsn="${esc(name)}"`;
+    const v = en ? enVids(id)[0] : (VIDEOS[h[0]] && VIDEOS[h[0]].v && VIDEOS[h[0]].v[0]), t = listTool(id, en);
+    let x = inner.replace(/<div class="lbody">([\s\S]*?)<\/div><\/div>/, (q, b) => `<a class="lbody" href="${href}">${b}</a></div>`);
+    if (v) x = x.replace(/<img class="lthumb"[^>]*>/, img => `<a class="lvid" data-fsv="${esc(v.id)}" ${fs2} href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" aria-label="${esc(name)}">${img}</a>`);
+    x += `<div class="lact"><a class="lgo" href="${href}#start">${en ? 'How to start' : '始め方'}</a>` + (t ? `<a class="lamz" data-fs="t" href="${esc(t[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="list-amazon" data-goatcounter-title="${esc(name)}">🛒 ${esc(t[0])}</a>` : '') + `</div>`;
+    n++;
+    let out = `<div class="litem" ${fs2} data-c="${h[8]}" data-v="${h[13]}" data-o="${h[7]}" data-s="${h[12]}">${x}</div>`;
+    if (opt.mid && n === 8) out += opt.mid;
+    return out;
+  });
+  if (!n) return html;
+  if (opt.filter && n >= 15) {
+    const F = en ? [['c', 1, '💰 Cheap to start'], ['v', 1, '⚡ Fun right away'], ['o', 1, '🏠 At home'], ['s', 1, '⏱ An hour or two']] : [['c', 1, '💰 お金をかけず'], ['v', 1, '⚡ すぐ楽しい'], ['o', 1, '🏠 家でできる'], ['s', 1, '⏱ 1〜2時間で']];
+    html = html.replace('<div class="llist">', `<div class="lfil"><p>${en ? `Narrow it down: <b>${n}</b> hobbies` : `しぼり込む：いま <b>${n}</b> 件`}</p>` + F.map(f => `<button type="button" data-k="${f[0]}" data-m="${f[1]}">${f[2]}</button>`).join('') + `<small>${en ? 'Tap a photo to watch a video right here. Amazon buttons are affiliate links.' : '写真を押すと、その場で動画が見られます。🛒は紹介リンク（広告）です。'}</small></div><div class="llist">`).replace('</body>', () => LIST_FILTER_JS + '</body>');
+  } else html = html.replace('<div class="llist">', `<p class="adnote" style="margin:0 0 8px">${en ? 'Tap a photo to watch a video right here. Amazon buttons are affiliate links.' : '写真を押すと、その場で動画が見られます。🛒は紹介リンク（広告）です。'}</p><div class="llist">`);
+  return html.replace('</head>', () => LIST_CSS + (html.includes('/first-step.js"') ? '' : FS_JS) + '</head>');
+}
+const listMid = slug => `<div class="lmid"><b>多くて迷ったら、選んでもらうのも手です</b><a class="m1" href="${SITE}/?p=498">🔮 3分で、自分に合う趣味を見抜いてもらう</a><a class="m2" href="${SITE}/gacha.html?p=499${THEME_OF[slug] ? '&t=' + THEME_OF[slug] : ''}">🎰 ${THEME_OF[slug] ? 'このテーマだけの' : ''}趣味ガチャを回す</a></div>`;
+
 function meter(v, max) {
   let s = '';
   for (let i = 0; i < max; i++) s += (i <= v ? '●' : '<i>●</i>');
@@ -1022,6 +1064,7 @@ const LIST_PAGES = [
 ];
 
 // 条件で絞るページ
+LIST_PAGES.forEach(c => { const n = HOBBIES.filter(h => h[1] === c.genre).length; ['title', 'h1'].forEach(k => { c[k] = c[k].replace(/\d+選/, n + '選'); }); });
 const COND_PAGES = [
   {slug:"indoor-list", title:"室内でできる趣味40選", h1:"室内でできる趣味40選｜天気に左右されない",
    kw:"室内 趣味", lead:"雨の日も、寒い日も、外に出たくない日も。家の中で完結する趣味を集めました。",
@@ -1267,6 +1310,8 @@ function themeKitsHtml(idxList, label, max) {
 }
 
 function listPage(cfg, items) {
+  // 「72選」などの数字は、実際の件数に自動でそろえる
+  { const fix = t => t.replace(/\d+選/, items.length + '選'); cfg = Object.assign({}, cfg, { title: fix(cfg.title), h1: fix(cfg.h1) }); }
   const url = `${SITE}/${cfg.slug}.html`;
   const faq = [
     [`${cfg.kw}にはどんなものがありますか?`, `${items.length}種類を紹介しています。全${HOBBIES.length}種の趣味データベースから、${cfg.kw}に該当するものを選びました。それぞれに始め方と「どう深くなっていくか」も掲載しています。`],
@@ -2506,7 +2551,7 @@ if (EN_IDS.length) {
 `;
     g = g.slice(0, g.indexOf('<html lang="ja">')) + head + g.slice(g.indexOf('<script data-goatcounter'));
     g = g.replace('<script src="first-step.js"></script>', '<script src="../first-step.js"></script>');
-    g = g.replace('<script src="asobi_data.js"></script>\n<script src="teinengo_data.js"></script>\n<script src="links.js"></script>',
+    g = g.replace('<script src="asobi_data.js"></script>\n<script src="en/gacha_data.js"></script>\n<script src="links.js"></script>',
       '<script src="../asobi_data.js"></script>\n<script src="en_data.js"></script>\n<script>var EN_AMZ_TAG = ' + JSON.stringify(AMAZON_US_TAG) + '; var EN_DAI = ' + JSON.stringify(DAI_EN) + ';</script>');
     g = g.replace('id="brand">シュミネーター</a>', 'id="brand">Hobbinator</a>');
     fs.writeFileSync(path.join('en', 'gacha.html'), g); enUrls.push(`${EN_SITE}/gacha.html`);
@@ -2569,6 +2614,9 @@ fs.writeFileSync('sagasu.html', sagasuPage());
   const TNW = HOBBIES.map(h => { const t = LINKS.kitMainTool ? LINKS.kitMainTool(h[6]) : (h[6] && h[6][0]); return (t && t[1]) || ''; });
   const TND = HOBBIES.map(h => (h[15] && h[15].length === 3) ? h[15] : null);
   const TNV = HOBBIES.map(h => (VIDEOS[h[0]] && VIDEOS[h[0]].v) ? VIDEOS[h[0]].v.slice(0, 3).map(v => [v.id, v.t]) : null);
+  // ガチャ用の軽いデータ（動画は1本目のIDだけ。teinengo_data.js の4分の1ほど）
+  fs.mkdirSync('en', { recursive: true });
+  fs.writeFileSync(path.join('en', 'gacha_data.js'), '/* 日本語の趣味ガチャ用（build_pages.js が自動生成。自動でコミットされる en/ に置いている） */\nvar TN_VID=' + JSON.stringify(TNV.map(v => v ? [[v[0][0]]] : 0)) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_WHY=' + JSON.stringify(TNW) + ';\n');
   fs.writeFileSync('teinengo_data.js', '/* 定年後の趣味・生きがい診断用（build_pages.js が自動生成。直すときは teinengo_master.js を） */\nvar TN_ATTR=' + JSON.stringify(TNA) + ';\nvar TN_TOOL=' + JSON.stringify(TNT) + ';\nvar TN_WHY=' + JSON.stringify(TNW) + ';\nvar TN_DEEP=' + JSON.stringify(TND) + ';\nvar TN_VID=' + JSON.stringify(TNV) + ';\nvar TN_SPEC=' + JSON.stringify(TN.START_SPECIFIC) + ';\nvar TN_DAI=' + JSON.stringify(TN.START_DAI) + ';\n');
 }
 fs.writeFileSync('about.html', aboutPage());
@@ -2579,7 +2627,7 @@ const listUrls = [];
 LIST_PAGES.forEach(cfg => {
   const items = HOBBIES.filter(h => h[1] === cfg.genre)
     .sort((a,b) => (b[10]!==undefined?b[10]:2) - (a[10]!==undefined?a[10]:2));
-  fs.writeFileSync(cfg.slug + '.html', listPage(cfg, items));
+  fs.writeFileSync(cfg.slug + '.html', enrichList(listPage(cfg, items), { filter: true, mid: listMid(cfg.slug) }));
   listUrls.push(cfg.slug + '.html');
 });
 // 定年後のページ：若い人向けの流行りもの・ゲームは一覧から外し、同じジャンルは4つまでにして幅を出す
@@ -2716,7 +2764,7 @@ if (SENIOR_CSS) {
 }
 [...COND_PAGES, ...SITU_PAGES].forEach(cfg => {
   const items = cfg.teinengo ? pickTeinengo(cfg) : HOBBIES.filter(cfg.filter).sort(cfg.sort).slice(0, cfg.n);
-  fs.writeFileSync(cfg.slug + '.html', cfg.teinengo && SENIOR_CSS ? seniorListPage(cfg, items) : listPage(cfg, items));
+  fs.writeFileSync(cfg.slug + '.html', cfg.teinengo && SENIOR_CSS ? seniorListPage(cfg, items) : enrichList(listPage(cfg, items), { filter: true, mid: listMid(cfg.slug) }));
   listUrls.push(cfg.slug + '.html');
 });
 console.log('一覧ページ:', listUrls.length, '枚');
@@ -2875,9 +2923,9 @@ function enRoundupPage(cfg) {
   return s;
 }
 if (EN_IDS.length) {
-  EN_ROUNDUPS.forEach(cfg => { fs.writeFileSync(path.join('en', cfg.slug + '.html'), enRoundupPage(cfg)); enUrls.push(`${EN_SITE}/${cfg.slug}.html`); });
+  EN_ROUNDUPS.forEach(cfg => { fs.writeFileSync(path.join('en', cfg.slug + '.html'), enrichList(enRoundupPage(cfg), { en: true, filter: !cfg.groups })); enUrls.push(`${EN_SITE}/${cfg.slug}.html`); });
   console.log('英語のまとめページ:', EN_ROUNDUPS.length, '枚');
-  fs.writeFileSync(path.join('en', 'no-hobbies.html'), enNoHobbyPage()); enUrls.push(`${EN_SITE}/no-hobbies.html`);
+  fs.writeFileSync(path.join('en', 'no-hobbies.html'), enrichList(enNoHobbyPage(), { en: true })); enUrls.push(`${EN_SITE}/no-hobbies.html`);
   fs.writeFileSync(path.join('en', 'press.html'), pressPage(true));
   fs.writeFileSync(path.join('en', 'streamers.html'), enStreamerPage()); enUrls.push(`${EN_SITE}/streamers.html`);
 }
@@ -2886,7 +2934,7 @@ if (EN_IDS.length) {
 fs.mkdirSync('next', { recursive: true });
 const recUrls = [];
 REC_TARGETS.forEach(si => {
-  const html = recPage(si);
+  let html = recPage(si); if (html) html = enrichList(html);
   if (!html) return;
   fs.writeFileSync(path.join('next', (si + 1) + '.html'), html);
   recUrls.push('next/' + (si + 1) + '.html');
@@ -2967,16 +3015,16 @@ function noHobbyPage() {
   return s.replace('<style>' + STYLE + '</style>', '<style>' + STYLE + REC_CSS + '</style>');
 }
 
-fs.writeFileSync('shumi-ga-nai.html', noHobbyPage());
+fs.writeFileSync('shumi-ga-nai.html', enrichList(noHobbyPage()));
 fs.writeFileSync('press.html', pressPage(false));
 
 // 季節ページ
 const seasonUrls = [];
 SEASONS.forEach(cfg => {
-  fs.writeFileSync(cfg.slug + '.html', seasonPage(cfg));
+  fs.writeFileSync(cfg.slug + '.html', enrichList(seasonPage(cfg), { mid: listMid(cfg.slug) }));
   seasonUrls.push(cfg.slug + '.html');
 });
-[TREND, NEWYEAR].forEach(cfg => { fs.writeFileSync(cfg.slug + '.html', seasonPage(cfg)); seasonUrls.push(cfg.slug + '.html'); });
+[TREND, NEWYEAR].forEach(cfg => { fs.writeFileSync(cfg.slug + '.html', enrichList(seasonPage(cfg), { mid: listMid(cfg.slug) })); seasonUrls.push(cfg.slug + '.html'); });
 console.log('季節・流行ページ:', seasonUrls.length, '枚');
 
 // 手書きの古いページ（自動生成ではないもの）にも、明るいテーマを一度だけ足す

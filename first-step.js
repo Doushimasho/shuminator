@@ -55,6 +55,8 @@
   function play(a) {
     var id = a.getAttribute('data-fsv'), w = document.createElement('div'); w.className = 'fsplay' + (a.classList.contains('hc-art') ? ' inart' : '');
     w.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="YouTube"></iframe><a href="https://www.youtube.com/watch?v=' + encodeURIComponent(id) + '" target="_blank" rel="noopener">' + T.yt + ' ↗</a>';
+    var it = a.classList.contains('lvid') && a.closest('.litem');
+    if (it) { [].forEach.call(document.querySelectorAll('.litem .fsplay'), function (x) { x.remove(); }); a.closest('.lrow').insertAdjacentElement('afterend', w); return; }   // 一覧：カードの幅いっぱいで再生
     a.replaceWith(w);
   }
   document.addEventListener('click', function (e) {

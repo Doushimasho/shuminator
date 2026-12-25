@@ -279,7 +279,7 @@ h1{margin:0;font-size:0;line-height:0}
 </div></div>
 
 <script src="asobi_data.js"></script>
-<script src="teinengo_data.js"></script>
+<script src="en/gacha_data.js"></script>
 <script src="links.js"></script>
 <script src="first-step.js"></script>
 <script>
@@ -298,7 +298,7 @@ var L = {
   lucky:'🎁 今日の1回目は、レア以上が確定！', luckyNY:function(y){ return '🎍 ' + y + '年の初ガチャは、激レア以上が確定！'; },
   nyTitle:function(y){ return y + '年の初ガチャ'; }, nyShare:function(y,r,n){ return y + '年の初ガチャは【' + r + '】「' + n + '」！ 今年はこれをやってみる。 #趣味ガチャ #シュミネーター'; },
   tenShare:function(n,best,name){ return '趣味ガチャを10連したら【' + best + '】「' + name + '」が出た！ #趣味ガチャ #シュミネーター'; },
-  themeBtn:function(n){ return '今週のテーマガチャ「' + n + '」'; }, themeCoin:function(n){ return n + 'のコイン'; }, themes:{wa:'和の趣味', home:'おうち時間', food:'食の趣味', think:'頭を使う趣味', calm:'ほっとする趣味', make:'ものづくり', music:'音楽の趣味', free:'お金がかからない趣味', people:'人とつながる趣味', grow:'育てる趣味', nature:'自然の趣味', trip:'旅とまち歩き', art:'アートの趣味', move:'体を動かす趣味'},
+  themeBtn:function(n, link){ return (link ? 'テーマガチャ「' : '今週のテーマガチャ「') + n + '」'; }, themeCoin:function(n){ return n + 'のコイン'; }, themes:{wa:'和の趣味', home:'おうち時間', food:'食の趣味', think:'頭を使う趣味', calm:'ほっとする趣味', make:'ものづくり', music:'音楽の趣味', free:'お金がかからない趣味', people:'人とつながる趣味', grow:'育てる趣味', nature:'自然の趣味', trip:'旅とまち歩き', art:'アートの趣味', move:'体を動かす趣味'},
   odds:'出やすさ', unseen:'まだ見ぬ趣味', showAll:'集めた趣味をぜんぶ見る', cardTitle:'趣味ガチャで出た趣味', soundOn:'音あり', soundOff:'音なし',
   make:'コインを作る', spin:'ガチャをまわす', makeHint:'3つの質問に答えて、あなたのコインを作ろう', spinHint:'ハンドルを指でぐるっと回してもOK',
   open:'カプセルをタップ！', coinOf:'のコイン', stepLabel:'しつもん ', sfx:'ja', qs:[
@@ -842,7 +842,9 @@ $('collbtn').addEventListener('click', openColl);
 $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
 
 $('mainbtn').addEventListener('click', function(){ ac(); openCoin(); });
-(function(){ var t = themeNow(), nm = L.themes[t[0]]; $('theme').textContent = t[1] + ' ' + L.themeBtn(nm);
+(function(){ var q = (/[?&]t=(\w+)/.exec(location.search) || [])[1], hit = THEMES.filter(function(x){ return x[0] === q; })[0], t = hit || themeNow(), nm = L.themes[t[0]];
+  if(hit){ setTimeout(function(){ if(!coin && !busy){ coin = { key:'theme', em:t[1], name:L.themeCoin(nm), theme:t[0], qs:[] }; refreshUI(); track('gacha-theme-link'); } }, 60); }   /* 一覧ページから来た人には、そのテーマのコインを渡しておく */
+  $('theme').textContent = t[1] + ' ' + L.themeBtn(nm, !!hit);
   $('theme').addEventListener('click', function(){ if(busy || cgBusy || coin) return; ac(); coin = { key:'theme', em:t[1], name:L.themeCoin(nm), theme:t[0], qs:[] }; track('gacha-theme'); coinGet(); }); })();
 [].forEach.call(document.querySelectorAll('[data-t]'), function(el){ var k = el.getAttribute('data-t'); if(L.t[k]) el.innerHTML = L.t[k]; });
 $('brand').setAttribute('href', L.home);
