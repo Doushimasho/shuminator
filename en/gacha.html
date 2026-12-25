@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"H
 .rays{position:absolute;left:50%;top:52%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg);animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
-#mwrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:142px 0 196px}
+#mwrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:142px 0 238px}
 .recent{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:8px 2px 0;scrollbar-width:none}.recent::-webkit-scrollbar{display:none}
 .recent:empty{display:none}
 .recent .rl{flex:none;font-size:11px;font-weight:800;color:#8a5a8a;align-self:center}
@@ -59,6 +59,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"H
 .btn.ten:active{box-shadow:0 2px 0 #4a1fa8}
 .againbar .row{display:flex;gap:10px}
 .lnk{background:none;border:none;color:#7a4a7a;font-family:inherit;font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+.theme{margin-top:8px;border:2px solid #ffc27a;background:#fff;color:#a0502a;font-family:inherit;font-weight:900;font-size:13px;line-height:1.3;border-radius:999px;padding:6px 15px;cursor:pointer;box-shadow:0 3px 0 #ffd9a8;max-width:100%}
+.sheet{scrollbar-width:thin;scrollbar-color:#e0d0b0 transparent}
 /* 10連 */
 #ten{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 40%,rgba(70,30,120,.86),rgba(20,8,46,.96))}
 #ten.on{display:flex}
@@ -240,6 +242,7 @@ h1{margin:0;font-size:0;line-height:0}
   <div class="spins" id="spins"><button class="btn gold" id="sp1"></button><button class="btn ten" id="sp10"></button></div>
   <button class="btn" id="mainbtn">コインを作る</button>
   <p class="hint" id="hint">3つの質問に答えて、あなたのコインを作ろう</p>
+  <button class="theme" id="theme"></button>
   <div class="recent" id="recent"></div>
 </div>
 <div id="toast"></div>
@@ -297,6 +300,7 @@ var L = {
   lucky:'🎁 First spin today: Rare or better!', luckyNY:function(y){ return '🎍 First spin of ' + y + ': Ultra rare or better!'; },
   nyTitle:function(y){ return 'My first spin of ' + y; }, nyShare:function(y,r,n){ return 'My hobby for ' + y + ', picked by the Hobby Gacha: ' + n + ' [' + r + ']. Guess I am doing this now. #HobbyGacha'; },
   tenShare:function(n,best,name){ return 'I did a 10-spin on the Hobby Gacha and got [' + best + '] ' + name + '! #HobbyGacha'; },
+  themeBtn:function(n){ return 'Theme of the week: ' + n; }, themeCoin:function(n){ return n + ' coin'; }, themes:{wa:'Japanese hobbies', home:'Cozy at home', food:'Food', think:'Brain games', calm:'Calm hobbies', make:'Making things', music:'Music', free:'Almost free', people:'Meeting people', grow:'Growing things', nature:'Nature', trip:'Travel and town walks', art:'Art', move:'Active hobbies'},
   odds:'Odds', unseen:'Not found yet', showAll:'Show everything I found', cardTitle:'My hobby from the Hobby Gacha', soundOn:'Sound on', soundOff:'Sound off',
   make:'Make a coin', spin:'Spin the machine', makeHint:'Answer 3 quick questions to make your coin', spinHint:'You can also turn the handle with your finger',
   open:'Tap the capsule!', pop:'POOF!', coinOf:' coin', stepLabel:'Question ', sfx:'en', qs:[
@@ -326,6 +330,16 @@ var L = {
 var DAI_EM = {'自然':'🌿','体を動かす':'🏃','暮らし':'🏡','旅・まち':'🗺️','アート・美':'🎨','食':'🍳','言葉・物語':'📖','観る':'🎭','ものづくり':'🧶','盤上・卓上':'♟️','音楽':'🎵','テック':'💻','ゲーム':'🎮','知・学び':'📚','整える':'🍵','乗り物':'🚃','装う':'👘','舞台・演芸':'🎤','人・まち・貢献':'🤝','ふしぎ':'🔮'};
 var COINS0 = { '000':['🌙','月のコイン'], '001':['🎐','風鈴のコイン'], '010':['🍃','葉っぱのコイン'], '011':['🏕️','たき火のコイン'], '100':['⭐','星のコイン'], '101':['🎪','お祭りのコイン'], '110':['⛰️','山のコイン'], '111':['☀️','太陽のコイン'] };
 var COINS = L.coins || COINS0;
+/* 今週のテーマガチャ：毎週月曜に入れ替わる。2026-12-28の週が「和」から始まる（h＝AHの1行、c＝魅力の核） */
+var THEMES = [
+  ['wa','🎍',function(h){ return h[10] === 0; }], ['home','🧣',function(h){ return h[4] <= 1 && h[7] === 4; }], ['food','🍳',function(h){ return h[1] === '食'; }],
+  ['think','♟️',function(h, c){ return h[1] === '盤上・卓上' || c('攻略') >= 3; }], ['calm','🍵',function(h, c){ return c('静穏') >= 3; }], ['make','🧶',function(h){ return h[1] === 'ものづくり'; }],
+  ['music','🎵',function(h){ return h[1] === '音楽'; }], ['free','🪙',function(h){ return h[5] === 0; }], ['people','🤝',function(h, c){ return c('繋がる') >= 3; }],
+  ['grow','🌱',function(h, c){ return c('育てる') >= 2; }], ['nature','🌿',function(h){ return h[1] === '自然'; }], ['trip','🗺️',function(h){ return h[1] === '旅・まち'; }],
+  ['art','🎨',function(h){ return h[1] === 'アート・美'; }], ['move','🏃',function(h){ return h[1] === '体を動かす'; }]
+];
+function themeNow(){ var d = new Date(), t = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 28))/6048e5), n = THEMES.length; return THEMES[((t % n) + n) % n]; }
+function themeFit(k, h){ for(var i = 0; i < THEMES.length; i++) if(THEMES[i][0] === k) return THEMES[i][2](h, function(n){ return +h[2][AH_CORES.indexOf(n)]; }); return true; }
 var CAP_COL = [0xff4fd8, 0xffb800, 0x8a5ad6, 0x3c8fd6, 0x6aa84f];
 
 /* ======================= 状態 ======================= */
@@ -340,6 +354,7 @@ function refreshUI(){
   $('ccount').textContent = collCount();
   if(coin){ $('coinbox').style.display = 'flex'; $('coinicon').textContent = coin.em; $('coinname').textContent = coin.name; $('mainbtn').style.display = 'none'; $('spins').classList.add('on'); $('hint').textContent = L.spinHint; $('tapme').classList.add('on'); }
   else { $('tapme').classList.remove('on'); $('coinbox').style.display = 'none'; $('spins').classList.remove('on'); $('mainbtn').style.display = ''; $('mainbtn').textContent = L.make; $('hint').textContent = L.makeHint; }
+  $('theme').style.display = coin ? 'none' : '';
   var y = nyYear(), el = $('lucky'); el.className = 'lucky' + (y ? ' ny on' : dayFirst() ? ' on' : ''); el.textContent = y ? L.luckyNY(y) : L.lucky;
 }
 
@@ -425,12 +440,13 @@ function pick(max){
   var w = [], tot = 0;
   for(var j = 0; j < AH.length; j++){
     var h = AH[j], hv = h[2], s = 1, kz = h[3];
-    if(!L.allow(j) || h[6] !== tier){ w.push(0); continue; }
     var cc = coin || lastCoin;
+    if(!L.allow(j) || h[6] !== tier || (cc && cc.theme && !themeFit(cc.theme, h))){ w.push(0); continue; }
     if(cc && cc.qs) cc.qs.forEach(function(x){ var f = QF[x[0]]; if(f){ var v = f(h, hv, kz, ci); if(v !== 0) s *= (x[1] === 0) === (v < 0) ? 1.9 : .45; } });
     if(!coll[j+1]) s *= 3;                  /* まだ持っていない趣味を出やすく */
     w.push(s); tot += s;
   }
+  if(!tot) return pick(tier < 4 && max === undefined ? undefined : Math.max(0, tier - 1));   /* そのレア度に合う趣味がないときは引き直す */
   var r = Math.random() * tot;
   for(var k = 0; k < w.length; k++){ r -= w[k]; if(r <= 0) return k; }
   for(var z = AH.length - 1; z > 0; z--) if(w[z]) return z;
@@ -486,7 +502,7 @@ function startSpin(ten, cranked){
       if(!tenRes.some(function(x){ return AH[x][6] <= 1; })) tenRes[9] = pick(1);
       tenRes = shuffle(tenRes); }
     else pending = pick(lim);
-    $('spins').classList.remove('on'); $('hint').textContent = ''; $('tapme').classList.remove('on'); $('lucky').classList.remove('on'); run(cranked);
+    $('spins').classList.remove('on'); $('theme').style.display = 'none'; $('hint').textContent = ''; $('tapme').classList.remove('on'); $('lucky').classList.remove('on'); run(cranked);
   }
 }
 /* 透明なドームの中で、カプセルが跳ねる */
@@ -503,7 +519,7 @@ function buzz(p){ try{ if(navigator.vibrate && !muted) navigator.vibrate(p); }ca
 async function run(cranked){
   /* コインが飛んで入る（指でハンドルを回したときは、もう入っている） */
   if(!cranked) await coinIn();
-  lastCoin = coin; coin = null; refreshUI(); $('mainbtn').style.display = 'none'; $('hint').textContent = ''; $('lucky').classList.remove('on');
+  lastCoin = coin; coin = null; refreshUI(); $('mainbtn').style.display = $('theme').style.display = 'none'; $('hint').textContent = ''; $('lucky').classList.remove('on');
   if(!cranked){
     await wait(180);
     /* ハンドルを回す（ガチャ、ガチャ） */
@@ -829,6 +845,8 @@ $('collbtn').addEventListener('click', openColl);
 $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
 
 $('mainbtn').addEventListener('click', function(){ ac(); openCoin(); });
+(function(){ var t = themeNow(), nm = L.themes[t[0]]; $('theme').textContent = t[1] + ' ' + L.themeBtn(nm);
+  $('theme').addEventListener('click', function(){ if(busy || cgBusy || coin) return; ac(); coin = { key:'theme', em:t[1], name:L.themeCoin(nm), theme:t[0], qs:[] }; track('gacha-theme'); coinGet(); }); })();
 [].forEach.call(document.querySelectorAll('[data-t]'), function(el){ var k = el.getAttribute('data-t'); if(L.t[k]) el.innerHTML = L.t[k]; });
 $('brand').setAttribute('href', L.home);
 $('ctotal').textContent = AH.filter(function(h, j){ return L.allow(j); }).length;
