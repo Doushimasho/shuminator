@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&display=swap" rel="stylesheet">
 <script data-goatcounter="https://shuminator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(window.goatcounter=window.goatcounter||{}).path=function(){var m=location.search.match(/[?&]p=([\w-]+)/);return location.pathname+(m?'?p='+m[1]:'')}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#fff}
@@ -296,7 +297,7 @@ var L = {
   one:'1回まわす', oneSub:'このコインで', ten:'10連でまわす', tenSub:'激レア以上が1つ確定', againOne:'もう1回', againTen:'10連', sameCoin:'同じコインで', recoin:'コインを作り直す',
   tenTitle:'10連ガチャ', tenDone:function(n){ return n ? '新しい趣味が ' + n + ' 種！' : '10連の結果'; }, tenTap:'タップで、ぜんぶ開ける！', tenBack:'10連の結果にもどる', tenHint:'いちばん気になるのは？ タップして、はじめの一歩へ', shareImg:'画像でシェア',
   lucky:'🎁 今日の1回目は、レア以上が確定！', luckyNY:function(y){ return '🎍 ' + y + '年の初ガチャは、激レア以上が確定！'; },
-  nyTitle:function(y){ return y + '年の初ガチャ'; }, nyShare:function(y,r,n){ return y + '年の初ガチャは【' + r + '】「' + n + '」！ 今年はこれをやってみる。 #趣味ガチャ #シュミネーター'; },
+  nyTitle:function(y){ return y + '年の初ガチャ'; }, nyShare:function(y,r,n){ return y + '年の私の趣味は「' + n + '」に決まりました。【' + r + '】\n#' + y + '年の趣味 #趣味ガチャ'; },
   tenShare:function(n,best,name){ return '趣味ガチャを10連したら【' + best + '】「' + name + '」が出た！ #趣味ガチャ #シュミネーター'; },
   themeBtn:function(n, link){ return (link ? 'テーマガチャ「' : '今週のテーマガチャ「') + n + '」'; }, themeCoin:function(n){ return n + 'のコイン'; }, themes:{wa:'和の趣味', home:'おうち時間', food:'食の趣味', think:'頭を使う趣味', calm:'ほっとする趣味', make:'ものづくり', music:'音楽の趣味', free:'お金がかからない趣味', people:'人とつながる趣味', grow:'育てる趣味', nature:'自然の趣味', trip:'旅とまち歩き', art:'アートの趣味', move:'体を動かす趣味'},
   odds:'出やすさ', unseen:'まだ見ぬ趣味', showAll:'集めた趣味をぜんぶ見る', cardTitle:'趣味ガチャで出た趣味', soundOn:'音あり', soundOff:'音なし',
@@ -316,7 +317,7 @@ var L = {
     {k:'find', q:'うれしいのは？', a:[['🔍','新しい発見'],['📈','上達の手応え']]}],
   rar:['幻','激レア','レア','ふつう','定番'], star:['★★★★★','★★★★','★★★','★★','★'],
   vlabel:'まずは動画を見てみる', deepNote:'ガチャは運まかせの出会いです。本格診断なら、20問ほどの質問からあなたの好みと暮らしを読み取り、1060種の中から「本当に合う趣味」を高い精度で見抜きます。', deep:'本格診断で、自分に合う趣味を見抜いてもらう（無料・約3分）', deepUrl:'./?p=473', others:'ほかにも、こんな趣味があります', recent:'さいきん出た趣味', more:'この趣味の始め方を見る', amz:'道具をAmazonで見る', vid:'動画で見る', newt:'NEW',
-  share:'Xでシェア', shareText:function(r,n){ return '趣味ガチャを回したら【' + r + '】「' + n + '」が出た！ #趣味ガチャ #シュミネーター'; },
+  share:'Xでシェア', shareText:function(r,n){ return '私の次の趣味は「' + n + '」に決まりました。【' + r + '】\n#趣味ガチャ #シュミネーター'; },
   coll:function(n){ return 'あつめた趣味 ' + n + ' / 1060'; }, collNone:'まだ何もありません。ガチャをまわそう！',
   tiers:['ブロンズ','シルバー','ゴールド','コンプリート'], badgeGot:function(d,t){ return '「' + d + '」の' + t + 'バッジを手に入れた！'; },
   ranks:[[0,'趣味の見習い'],[10,'趣味さがし人'],[30,'趣味コレクター'],[100,'趣味マスター'],[300,'趣味博士'],[600,'趣味仙人'],[1000,'趣味の神']],

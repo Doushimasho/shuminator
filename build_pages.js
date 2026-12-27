@@ -2310,6 +2310,10 @@ function enTools(id) {
               : [[`${base} starter kit`, 'Everything you need to try it'], [`${base} for beginners book`, 'A friendly first guide']];
 }
 const enQuizCta = p => `<a class="qcta" href="${EN_SITE}/game.html?p=${p}" data-goatcounter-click="en-quiz-cta-${p}"><b>Not sure which hobby is yours?</b><span>Take the Hobby Quiz: yes/no questions, about 3 minutes, free →</span></a>` + `<a class="gcta" href="${EN_SITE}/gacha.html?p=${p}g" data-goatcounter-click="en-gacha-cta-${p}"><img src="${SITE}/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 Spin the Hobby Gacha</b><small>Make a coin, spin the machine, and a capsule pops out with a hobby</small></span></a>`;
+// 英語のまとめページの絵（Blenderで作った自作の絵。Pinterestの画像と同じもの）
+const EN_ART = { 'hobby-night-ideas': ['mahjong', 'Mahjong tiles piled in half of a red capsule'], 'new-year-hobbies': ['pile', 'A pile of toy capsules, one open with a slip that says 2027'], 'relaxing-hobbies': ['yarn', 'A ball of red yarn and a crochet hook in a white capsule'], 'craft-hobbies': ['spool', 'Spools of thread, a needle and buttons'], 'hobbies-for-introverts': ['moss', 'One small red chair in a moss garden inside a capsule'], 'hobbies-for-couples': ['two', 'Two small chairs and a tea table in a moss garden inside a capsule'], 'cheap-hobbies': ['crane', 'A paper crane folded from notebook paper'], 'japanese-hobbies': ['kintsugi', 'A blue bowl repaired with gold seams'] };
+const enArt = slug => EN_ART[slug] ? `\n<img class="enart" src="${SITE}/art-${EN_ART[slug][0]}.webp" width="1000" height="640" alt="${EN_ART[slug][1]}" style="display:block;width:100%;height:auto;border-radius:14px;margin:0 0 16px">` : '';
+const enArtHead = (html, slug) => EN_ART[slug] ? html.replace(`${SITE}/ogp.png?v=3`, `${SITE}/art-${EN_ART[slug][0]}-ogp.jpg`) : html;
 // 英語のまとめページ（日本語版の一覧と同じ選び方。日本でしかできないものは外す）
 const EN_ROUNDUPS = [
   {slug:'new-year-hobbies', ja:'shinnen-hobbies', short:`New hobbies to start in ${NY}`, title:`New Hobbies to Start in ${NY}: Easy Ideas and How to Stick With One`, h1:`new hobbies to start in ${NY}`,
@@ -2323,9 +2327,20 @@ const EN_ROUNDUPS = [
     ['Hobbies that put people in your week', `When a group expects you, you don't need willpower. In its 2027 forecast, Pinterest also sees craft, puzzle and board game nights at home growing.`, [57, 1054, 1046, 248, 192, 58]],
     ['Learn a craft from Japan', 'Hobbinator is made in Japan, so here are a few you may not see on other lists.', [47, 51, 56, 221, 546]]
    ]},
+  {slug:'hobby-night-ideas', ja:'friends-hobbies', short:'Hobby night ideas', title:'Hobby Night Ideas: Things to Make, Play and Cook With Friends at Home', h1:'hobby night ideas to try with friends at home',
+   lead:'Invite two or three people, pick one thing, and do it at the kitchen table.',
+   intro:`A hobby night is a night in with something to do. Pinterest put it on its list of trends for 2027 under the name "Hobby Hangs". You need <b>a table, one activity and snacks</b>.`,
+   extra:`<h2>How to run one</h2><ol style="padding-left:1.3em;font-size:14.5px;line-height:1.8"><li><b>Pick one thing, not three.</b> Two hours goes fast.</li><li><b>Choose something nobody is good at.</b> It's more fun when everyone is a beginner.</li><li><b>Split the cost.</b> One person buys the materials, everyone chips in.</li><li><b>Let someone else choose.</b> Can't agree? <a href="${EN_SITE}/gacha.html?p=hn">Spin the Hobby Gacha</a> and do what comes out next time.</li></ol><p style="font-size:14.5px">No materials? Try a <b>presentation night</b>: everyone gets five minutes to explain a hobby the others have never heard of.</p>`,
+   groups:[
+    ['Craft night', 'Everyone goes home with something they made.', [52, 1052, 55, 1049, 322, 473, 100, 45]],
+    ['Puzzle and game night', 'The easiest one to host. The box has the instructions.', [225, 57, 716, 1046, 146, 212]],
+    ['Cook it together', 'Dinner is the activity.', [74, 93, 578, 860, 929, 791]],
+    ['Low-effort and cozy', 'For the nights when nobody wants to clean up.', [1027, 97, 219, 224, 412, 72]]
+   ]},
   {slug:'hobbies-to-do-at-home', src:'indoor-list', short:'Hobbies to do at home', title:'Hobbies to do at home: ideas that need no going out', h1:'Hobbies to do at home',
    lead:'Rain, cold or just not in the mood to go out: these hobbies happen entirely inside your home.',
-   intro:'Home hobbies are the easiest to keep up. No travel, no weather, no schedule to match. You can start the moment you feel like it, and a few minutes a day adds up quickly.'},
+   intro:'Home hobbies are the easiest to keep up. No travel, no weather, no schedule to match. You can start the moment you feel like it, and a few minutes a day adds up quickly.',
+   groups:[["Make something", "Start with one small project and finish it.", [52, 45, 51, 321, 1049, 319, 49, 1051]], ["In the kitchen", "You eat the results, even the bad ones.", [65, 74, 861, 325, 549, 1056, 88]], ["Learn it slowly", "Ten minutes a day adds up faster than you think.", [102, 96, 95, 209, 237, 100]], ["On a screen, but making things", "Screen time that leaves something behind.", [107, 98, 631, 485, 690]], ["For your body and your room", "Good for the days you can’t go out.", [180, 190, 444, 1057, 2, 225]]]},
   {slug:'craft-hobbies', src:'making-hobbies', short:'Craft hobbies', title:'Craft hobbies: things to make with your hands', h1:'Craft hobbies to make with your hands',
    lead:'Wood, cloth, metal, paper, glass: every material opens a different world.',
    intro:'The best thing about making things is that <b>something is left at the end</b>. Your time turns into an object you can hold. And while your hands are busy, your mind gets quiet.'},
@@ -2334,16 +2349,20 @@ const EN_ROUNDUPS = [
    intro:'Creative hobbies reward you twice: once while you are absorbed in making, and again when you look back at what you made months later.'},
   {slug:'cheap-hobbies', src:'cheap-list', short:'Cheap hobbies', title:'Cheap hobbies you can start for almost nothing', h1:'Cheap hobbies you can start for almost nothing',
    lead:'No big purchases needed. These hobbies cost little or nothing to begin.',
-   intro:'Low cost is not just about money. When starting is cheap, <b>quitting is cheap too</b>, so you can try many things and keep the ones that fit.'},
-  {slug:'relaxing-hobbies', src:'stress-hobbies', short:'Relaxing hobbies', title:'Relaxing hobbies for stress relief', h1:'Relaxing hobbies that calm your mind',
+   intro:'Low cost is not just about money. When starting is cheap, <b>quitting is cheap too</b>, so you can try many things and keep the ones that fit.',
+   groups:[["Free, outside", "You already own everything you need: shoes.", [199, 23, 6, 7, 425, 29, 629, 402]], ["Free, at home", "A pen, a floor or a library card.", [190, 200, 354, 216, 994, 1010, 476]], ["One small purchase", "Buy one thing once, then it costs almost nothing.", [52, 188, 314, 551, 224, 56, 44, 225]], ["Free, with other people", "Showing up is the whole price.", [1054, 219, 248, 400, 987]]]},
+  {slug:'relaxing-hobbies', src:'stress-hobbies', short:'Relaxing hobbies', title:'Relaxing and Cozy Hobbies for Stress Relief', h1:'Relaxing, cozy hobbies that calm your mind',
    lead:'Hobbies that slow you down, empty your head and leave you lighter.',
-   intro:'Stress relief works best when your hands or body are busy enough that your thoughts can rest. These hobbies are chosen for that quiet focus.'},
+   intro:'Stress relief works best when your hands or body are busy enough that your thoughts can rest. These hobbies are chosen for that quiet focus.',
+   groups:[["Cozy things to do with your hands", "Small, repeated movements keep your hands busy and your head quiet.", [52, 827, 45, 321, 1047, 225, 224, 322, 558]], ["Slow pleasures at home", "A warm drink, a good book, nothing to finish.", [89, 1010, 704, 55, 273, 243, 1027, 65]], ["Something small and green", "A few minutes of care a day, and it grows.", [2, 12, 444, 295, 1057]], ["Loosen up your body", "Gentle movement, no sweat needed.", [351, 181, 283, 1013, 358]], ["Quiet time outside", "No gear, no goal, just air.", [199, 6, 353, 4, 308]]]},
   {slug:'hobbies-to-do-alone', src:'solo-list', short:'Hobbies to do alone', title:'Hobbies to do alone, at your own pace', h1:'Hobbies to enjoy alone',
    lead:'No one to invite, no one to wait for. Start and stop whenever you like.',
-   intro:'Solo hobbies run on your schedule alone. That freedom, including the freedom to quit quietly, is exactly what makes them easy to keep.'},
+   intro:'Solo hobbies run on your schedule alone. That freedom, including the freedom to quit quietly, is exactly what makes them easy to keep.',
+   groups:[["At home, at your own pace", "Start and stop whenever you like.", [52, 49, 102, 65, 100, 225, 354, 1010]], ["Outside, on your own", "Nobody to wait for at the trailhead.", [3, 4, 6, 199, 629, 5, 59]], ["Get good at something", "Progress you can feel, with no audience.", [188, 230, 95, 237, 176, 190, 207]], ["Play and collect", "Your taste, your rules.", [625, 124, 97, 272]]]},
   {slug:'hobbies-to-do-at-night', src:'night-hobbies', short:'Hobbies to do at night', title:'Hobbies to do at night after work', h1:'Hobbies to do at night',
    lead:'Quiet hobbies for the hours after work, when the house is still.',
-   intro:'Evening hobbies need to be calm, close at hand and easy to pause. These fit into an hour before bed and help you switch off from the day.'},
+   intro:'Evening hobbies need to be calm, close at hand and easy to pause. These fit into an hour before bed and help you switch off from the day.',
+   groups:[["Quiet hands", "Easy to put down when you get sleepy.", [52, 321, 224, 225, 51, 271]], ["Wind down", "Things that make tomorrow a little easier.", [1013, 351, 1010, 704, 1024, 1017]], ["Under the night sky", "Open a window or step outside.", [6, 615, 15, 33]], ["After-dinner play", "An hour is enough.", [57, 124, 235, 209, 1027, 95]], ["Make something at your desk", "Small sessions that pile up.", [107, 98, 49, 218, 56]]]},
   {slug:'outdoor-hobbies', src:'outdoor-list', short:'Outdoor hobbies', title:'Outdoor hobbies that give you a reason to go out', h1:'Outdoor hobbies',
    lead:'Want a reason to get outside? Hobbies with a purpose make going out fun.',
    intro:'Walking is nicer when you are looking for something. Outdoor hobbies give every trip a goal, and the seasons change the scenery for free.'},
@@ -2352,22 +2371,26 @@ const EN_ROUNDUPS = [
    intro:'The secret to staying active is to move for the fun of it, not for the workout. These hobbies get you moving because you want to.'},
   {slug:'hobbies-for-couples', src:'couple-hobbies', short:'Hobbies for couples', title:'Hobbies for couples to start together', h1:'Hobbies for couples',
    lead:'Something new to share, whether you have been together a year or forty.',
-   intro:'A shared hobby gives couples new things to talk about and new sides of each other to discover. The best ones let you both play different roles.'},
+   intro:'A shared hobby gives couples new things to talk about and new sides of each other to discover. The best ones let you both play different roles.',
+   groups:[["Date nights at home", "Dinner and a game beats scrolling side by side.", [74, 93, 81, 716, 57, 1027, 319, 225]], ["Learn something new together", "Being beginners at the same time is half the fun.", [187, 659, 46, 237, 577, 103]], ["Get out of the house", "Easy to repeat, and a little different every time.", [3, 250, 304, 176, 37, 574, 58, 4]], ["A project you share", "Something in the house that belongs to both of you.", [11, 14, 263, 842, 1051]]]},
   {slug:'hobbies-for-retirees', src:'senior-hobbies', short:'Hobbies for retirement', title:'Hobbies for retirees and people planning retirement', h1:'Hobbies for retirement',
    lead:'Time, friends, purpose: hobbies that fill the years after work.',
    intro:'A good retirement hobby gives you three things work used to: <b>people</b>, <b>a role</b> and <b>something to get better at</b>. Starting a few years before you retire makes the switch much easier.'},
   {slug:'lifelong-hobbies', src:'lifelong-hobbies', short:'Lifelong hobbies', title:'Lifelong hobbies you can enjoy for decades', h1:'Lifelong hobbies',
    lead:'Hobbies that keep getting deeper, at twenty and at eighty.',
-   intro:'Some hobbies are fun for a month. Others keep revealing new layers for a lifetime. These are the second kind.'},
+   intro:'Some hobbies are fun for a month. Others keep revealing new layers for a lifetime. These are the second kind.',
+   groups:[["Gets better with age", "Nobody finishes these.", [4, 17, 1, 276, 59, 100, 46]], ["Games people play for sixty years", "Easy rules, no bottom.", [209, 208, 926, 1046]], ["Music for life", "Slow progress is still progress.", [102, 103, 248, 243]], ["Keeps you moving at any age", "Kind to your joints, good for your week.", [181, 191, 3, 177, 187, 816]], ["Keeps you curious", "There’s always one more book.", [592, 690, 237, 1010, 6]]]},
   {slug:'unique-hobbies', src:'unique-hobbies', short:'Unique hobbies', title:'Unique hobbies: unusual things to try', h1:'Unique and unusual hobbies',
    lead:'Bored of the usual list? These are the hobbies people ask you about at parties.',
    intro:'An unusual hobby comes with a bonus: <b>very few people do it</b>, so you get good fast, find a small friendly community and always have a story to tell. Several come from Japan.'},
   {slug:'easy-hobbies-for-beginners', src:'beginner-hobbies', short:'Easy hobbies for beginners', title:'Easy hobbies for beginners to start this week', h1:'Easy hobbies for beginners',
    lead:'No talent, no big budget, no experience. Hobbies that are fun from the first day.',
-   intro:'The best first hobby is one where <b>day one already feels good</b>. These need little gear, forgive mistakes and show progress quickly.'},
+   intro:'The best first hobby is one where <b>day one already feels good</b>. These need little gear, forgive mistakes and show progress quickly.',
+   groups:[["You can start today", "Nothing to buy, nothing to book.", [199, 23, 200, 354, 6, 1010]], ["Fun from the first hour", "Hard to do wrong, and you end up with something.", [86, 224, 473, 225, 55, 45, 44, 444]], ["One small kit", "A beginner set and a video will take you far.", [52, 321, 96, 188, 1057, 49, 2]], ["Easy with other people", "No skill needed to join in.", [57, 304, 303, 186, 219, 1054]]]},
   {slug:'hobbies-for-introverts', src:'quiet-list', short:'Hobbies for introverts', title:'Hobbies for introverts: quiet ideas to recharge', h1:'Hobbies for introverts',
    lead:'Quiet, absorbing hobbies that give your energy back instead of draining it.',
-   intro:'Introverts recharge in calm, focused time. These hobbies can be done alone or quietly, and many have gentle online communities for when you do want company.'},
+   intro:'Introverts recharge in calm, focused time. These hobbies can be done alone or quietly, and many have gentle online communities for when you do want company.',
+   groups:[["Make things quietly", "Hours pass, and nobody needs an answer from you.", [52, 51, 53, 48, 100, 44, 2]], ["Read and write", "Company on your own terms.", [1010, 1060, 354, 217, 628, 235]], ["Brew and listen", "Small rituals for the end of a long social day.", [88, 75, 95, 243, 704]], ["Go out without small talk", "You can be outside and still be left alone.", [4, 6, 629, 7, 5, 342, 37]], ["Play alone", "Games that wait for you.", [625, 722, 124, 225]]]},
   {slug:'hobbies-that-make-you-smarter', src:'brain-hobbies', short:'Hobbies that make you smarter', title:'Hobbies that make you smarter and keep your brain sharp', h1:'Hobbies that exercise your brain',
    lead:'Puzzles, strategy, languages and more: hobbies that keep your mind working.',
    intro:'Thinking hard can be fun when it is a game. These hobbies give your brain a steady workout, and they tend to deepen for years.'},
@@ -2391,10 +2414,12 @@ const EN_ROUNDUPS = [
    intro:'Repetitive, careful work with your hands or breath has the same calming effect as meditation, without having to sit still and empty your mind.'},
   {slug:'weekend-hobbies', src:'weekend-hobbies', short:'Weekend hobbies', title:'Weekend hobbies to make your days off count', h1:'Weekend hobbies',
    lead:'Stop losing weekends to the couch. Hobbies worth looking forward to all week.',
-   intro:'A weekend hobby gives Monday to Friday something to look forward to. Many of these take half a day and leave you with a story or a photo.'},
+   intro:'A weekend hobby gives Monday to Friday something to look forward to. Many of these take half a day and leave you with a story or a photo.',
+   groups:[["One afternoon, one result", "Start after lunch, finish before dinner.", [65, 74, 46, 55, 257, 86, 733]], ["Get outside", "Far enough to feel like a break.", [3, 250, 5, 7, 8, 183, 574]], ["Something to try once", "A single session is enough to know.", [176, 58, 469, 206, 373, 320]], ["Projects that need a free day", "Too big for a weeknight.", [263, 14, 11, 111, 50, 262]], ["See and hear something", "Leave the house with no plan to be productive.", [37, 875, 567, 835]]]},
   {slug:'hobbies-for-adults', src:'midlife-hobbies', short:'Hobbies for adults in their 30s and 40s', title:'Hobbies for adults in their 30s and 40s', h1:'Hobbies for adults in their 30s and 40s',
    lead:'Busy with work and family? Hobbies that fit grown-up life and give you something of your own.',
-   intro:'Your thirties and forties are when time is shortest, which is exactly when a hobby of your own matters most. These fit short sessions and grow with you.'},
+   intro:'Your thirties and forties are when time is shortest, which is exactly when a hobby of your own matters most. These fit short sessions and grow with you.',
+   groups:[["After work, at home", "Use your hands after a day of using your head.", [52, 65, 43, 1056, 49, 319, 861]], ["The thing you always wanted to learn", "You choose the lesson now, and you can quit.", [102, 103, 237, 196, 46, 221]], ["Move, without the gym feeling", "Exercise that happens because it’s fun.", [304, 176, 3, 250, 191, 183]], ["Meet people who aren’t coworkers", "Same place, same faces, every week.", [57, 219, 248, 146, 987, 400]], ["Go deeper into something", "For the part of you that likes to know things.", [79, 690, 238, 6, 37]]]},
   {slug:'food-hobbies', src:'food-hobbies', short:'Food and cooking hobbies', title:'Food and cooking hobbies to try', h1:'Food and cooking hobbies',
    lead:'Make it, taste it, travel for it. Food is the easiest hobby to fall into.',
    intro:'Everyone eats every day, which is exactly why food hobbies change daily life so much. A little digging turns ordinary meals into experiments.'}
@@ -2402,6 +2427,7 @@ const EN_ROUNDUPS = [
 const EN_TL = [["Catching bugs",[0,0,0,0,0,0,0,3,0,0,0,0,0,2,0,0,0,0,0,0]],["Building secret hideouts",[0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2]],["Pressing flowers, collecting leaves and stones",[0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,1,0,0]],["Collecting stamps or coins",[0,0,0,0,0,0,0,0,1,0,0,0,0,3,0,0,0,0,0,0]],["Origami and paper folding",[1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0]],["Drawing and doodling",[0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["Getting lost in encyclopedias",[0,0,0,0,0,0,0,2,3,0,0,0,0,0,0,0,0,0,0,0]],["Looking at the stars",[0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0]],["Watching trains and big machines",[0,0,0,0,0,0,0,1,1,0,0,0,2,0,0,0,0,0,0,0]],["Helping cook or bake",[0,0,0,0,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0]],["Biking to unknown places",[0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,2,0]],["Pretend play (shop, house, heroes)",[0,0,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,2]],["Chess, checkers or Othello",[0,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["Practicing an instrument",[3,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["Reading stories late into the night",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3]],["Caring for pets or plants",[0,0,0,0,0,0,0,0,0,0,0,3,0,0,2,0,0,0,0,0]],["Making things from boxes and cardboard",[0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],["Playing in rivers and fishing",[0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,0]],["Keeping a diary",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,1,0,0]],["Riddles, quizzes and puzzles",[0,2,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]],["Learning dance moves",[0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,0,0,2,0]],["Knitting or friendship bracelets",[0,0,0,0,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0]],["Ball games and tag outside",[0,0,0,2,0,0,0,0,0,1,0,0,0,0,0,0,0,0,3,0]],["Ghost stories and mysteries",[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2]]];
 function headEn(title, desc, canonical, jaUrl, extra) {
   return head(title, desc, canonical, extra)
+    .replace('src="//gc.zgo.at/count.js"></script>', `src="//gc.zgo.at/count.js"></script>\n<script>(window.goatcounter=window.goatcounter||{}).path=function(){var m=location.search.match(/[?&]p=((?:pin|web)[\\w-]*)/);return location.pathname+(m?'?p='+m[1]:'')}</script>`)
     .replace('<html lang="ja">', '<html lang="en">')
     .replace('<meta property="og:site_name" content="シュミネーター">', '<meta property="og:site_name" content="Hobbinator">')
     .replace('<link rel="canonical"', (jaUrl ? `<link rel="alternate" hreflang="ja" href="${jaUrl}">\n<link rel="alternate" hreflang="en" href="${canonical}">\n` : '') + '<link rel="canonical"')
@@ -2494,7 +2520,7 @@ function enHomePage() {
 
 function enJapanesePage() {
   const url = `${EN_SITE}/japanese-hobbies.html`;
-  const n = EN_IDS.length;
+  const n = new Set(enListBody(true).match(/hobby\/\d+\.html/g) || []).size;
   const faq = [
     ['What are traditional Japanese hobbies?', `Popular ones include tea ceremony (chado), calligraphy (shodo), bonsai, ikebana, kintsugi pottery repair, sashiko stitching, origami, haiku and go. This guide covers ${n} hobbies, grouped by what you actually do.`],
     ['Can I try Japanese hobbies outside Japan?', 'Most of them, yes. Crafts, cooking, calligraphy, games and instruments only need tools you can buy online. A few, marked "best in Japan", such as temple seals, bathhouses or watching sumo live, are best enjoyed on a trip.'],
@@ -2503,7 +2529,8 @@ function enJapanesePage() {
   const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))})}</script>`;
   let s = headEn(`${n} Japanese hobbies to try: traditional crafts, tea, games and more｜Hobbinator`, `${n} Japanese hobbies, from kintsugi and sashiko to tea ceremony, shogi and sticker trading. What each one is, how to start, and how it deepens over time.`, url, `${SITE}/japanese-hobbies.html`, ld);
   s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › Japanese hobbies</p>`;
-  s += `\n<div class="card"><h1>${n} Japanese hobbies to try, and how each one deepens</h1><div class="rule"></div>`;
+  s = enArtHead(s, 'japanese-hobbies');
+  s += `\n<div class="card">` + enArt('japanese-hobbies') + `<h1>${n} Japanese hobbies to try, and how each one deepens</h1><div class="rule"></div>`;
   s += `\n<p class="desc">Japanese hobbies are having a moment. On Pinterest, searches for sashiko grew about sixteenfold in 2026, and quiet, hands-on crafts are spreading among younger people worldwide.</p>`;
   s += `\n<p style="font-size:14.5px">This guide comes from a Japanese database of over a thousand hobbies. For each one we show not just what it is, but <b>what it becomes if you keep going</b>, because whether a hobby sticks usually depends on how deep it gets, not on how it starts.</p>`;
   s += enListBody(true);
@@ -2904,7 +2931,8 @@ function enRoundupPage(cfg) {
   const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":cfg.title,"numberOfItems":n,"itemListElement":ids.map((id, k) => ({"@type":"ListItem","position":k + 1,"url":`${EN_SITE}/hobby/${id}.html`,"name":EN[id].n}))})}</script>`;
   let s = headEn(`${n} ${cfg.title}｜Hobbinator`, `${cfg.lead} ${n} ideas with what each costs, where you do it, and how to start. Not sure? Take the free Hobby Quiz.`, url, `${SITE}/${cfg.ja || cfg.src}.html`, ld);
   s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › ${esc(cfg.short)}</p>`;
-  s += `\n<div class="card"><h1>${n} ${esc(cfg.h1)}</h1><div class="rule"></div>`;
+  s = enArtHead(s, cfg.slug);
+  s += `\n<div class="card">` + enArt(cfg.slug) + `<h1>${n} ${esc(cfg.h1)}</h1><div class="rule"></div>`;
   s += `\n<p class="desc">${esc(cfg.lead)}</p>\n<p style="font-size:14.5px">${cfg.intro}</p>`;
   s += enQuizCta('er1') + (cfg.extra || '');
   const gHead = {}; if (cfg.groups) cfg.groups.forEach(g => { const f = g[2].find(id => EN[id]); if (f) gHead[f] = g; });

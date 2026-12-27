@@ -1490,7 +1490,7 @@ function downloadShareImage(){
   // スマホ（日本語版）：共有メニューを開き、画像つきでLINEやInstagramにも送れる。写真への保存もここから
   if(typeof shareAny!=="function" && shareBlob && window.File && navigator.canShare && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
     const f=new File([shareBlob],"shuminator.png",{type:"image/png"});
-    if(navigator.canShare({files:[f]})){ navigator.share({files:[f],text:"私に眠る趣味は【"+HOBBIES[resultIdx][0]+"】らしい。 #シュミネーター "+SITE_URL+"?p=sh"}).catch(()=>{}); return; }
+    if(navigator.canShare({files:[f]})){ navigator.share({files:[f],text:"私に眠る趣味は【"+HOBBIES[resultIdx][0]+"】らしい。 #私に眠る趣味 #シュミネーター "+SITE_URL+"?p=sh"}).catch(()=>{}); return; }
   }
   if(shareBlob){ saveBlob(shareBlob,`シュミネーター_${HOBBIES[resultIdx][0]}.png`); return; }
   getShareBlob(blob=>{ if(blob) saveBlob(blob,`シュミネーター_${HOBBIES[resultIdx][0]}.png`); else alert("画像の生成に失敗しました。更新して再度お試しください。"); });
@@ -1498,7 +1498,7 @@ function downloadShareImage(){
 function shareX(){
   track("share-x");
   const hobby=HOBBIES[resultIdx][0];
-  const text=`私に眠る趣味は【${hobby}】らしい。\n#シュミネーター #趣味診断`;
+  const text=`私に眠る趣味は【${hobby}】らしい。\n#私に眠る趣味 #シュミネーター`;
   // Xはカードを「共有URL単位」で数日キャッシュするため、日替わりの目印を付けて常に最新カードを取得させる
   const shareUrl=SITE_URL+"?d="+Math.floor(Date.now()/86400000);
   const url=`https://twitter.com/intent/tweet?text=${encodeURIComponent(text+"\n"+shareUrl)}`;
