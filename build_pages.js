@@ -2489,7 +2489,7 @@ function enListBody(withDeep) {
     ids.forEach(id => {
       const e = EN[id];
       s += withDeep
-        ? `<a class="litem" href="${EN_SITE}/hobby/${id}.html"><div class="lrow"><div class="lbody"><b>${esc(e.n)}</b>${e.jp ? '<span class="jpbadge">best in Japan</span>' : ''}<span class="ldesc">${esc(e.d)}</span></div></div><span class="ldeep">▸ ${esc(e.k[2])}</span></a>`
+        ? `<a class="litem" href="${EN_SITE}/hobby/${id}.html"><div class="lrow">${enVids(id)[0] ? `<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(enVids(id)[0].id)}/mqdefault.jpg" alt="">` : ''}<div class="lbody"><b>${esc(e.n)}</b>${e.jp ? '<span class="jpbadge">best in Japan</span>' : ''}<span class="ldesc">${esc(e.d)}</span></div></div><span class="ldeep">▸ ${esc(e.k[2])}</span></a>`
         : `<a class="encard" href="${EN_SITE}/hobby/${id}.html"><b>${esc(e.n)}</b><span>${esc(e.d.split('. ')[0].replace(/\.$/, ''))}.</span></a>`;
     });
     s += `</div></div>`;
@@ -2537,6 +2537,7 @@ function enJapanesePage() {
   if (VIATOR_PID) s += `\n<h2>Visiting Japan? Try one in person</h2><p style="font-size:14.5px">Classes and visits you can book ahead.</p><div class="tools">`
     + [47, 275, 221, 1, 152, 69, 440, 737].map(id => { const v = viatorFor(id); return `<a class="tool" href="${esc(v[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator-list" data-goatcounter-title="${esc(EN[id].n)}"><b>${esc(v[0])}</b><span>Opens Viator</span></a>`; }).join('')
     + `</div><p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
+  if (AMAZON_US_TAG) s += `\n<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>`;
   s += `\n<h2>Frequently asked questions</h2>\n<dl class="faq2">` + faq.map(q => `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join('') + `</dl>`;
   s += enSoon();
   s += `\n</div>` + enFooter() + `\n</div></body></html>`;
@@ -2614,7 +2615,7 @@ if (EN_IDS.length) {
     fs.writeFileSync(path.join('en', 'game.html'), gt); enUrls.push(`${EN_SITE}/game.html`);
     if (miss) console.warn('英語の本格診断：英訳のない質問', miss, '問（日本語のまま出ます）');
   } catch (e) { console.warn('英語の本格診断を作れませんでした:', e.message); }
-  fs.writeFileSync(path.join('en', 'japanese-hobbies.html'), enJapanesePage());
+  fs.writeFileSync(path.join('en', 'japanese-hobbies.html'), enrichList(enJapanesePage(), { en: true }));
   enUrls.unshift(`${EN_SITE}/`, `${EN_SITE}/japanese-hobbies.html`);
   console.log('英語版:', EN_IDS.length, '種 + トップ・一覧');
 }
