@@ -2285,6 +2285,7 @@ const EN_CSS = `.janame{font-size:13px;color:#9a8f86;margin-top:-6px;text-align:
 .qcta{display:block;background:linear-gradient(180deg,#3a2a5e,#2a1f45);border-radius:14px;padding:14px 16px;margin:16px 0;text-decoration:none;text-align:center}
 .qcta b{display:block;color:#ffd77a;font-size:15px}.qcta span{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff;font-weight:700;border-radius:10px;padding:9px 16px;font-size:15px}
 .lmeta{display:block;font-size:12px;color:#8a7d72;margin-top:4px}
+.lvin{display:block;background:#1f2a44;border-radius:12px;padding:14px 16px;margin:18px 0;text-decoration:none;color:#fff}.lvin b{display:block;font-size:13px;color:#f4c04e}.lvin span{font-size:16px;font-weight:700}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rgrid a{display:block;background:#f2ebda;border:1px solid #e5d9bd;border-radius:10px;padding:10px 12px;color:#453058;font-weight:700;font-size:14px;text-decoration:none}
 .bigcta{display:block;background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff;font-weight:800;font-size:18px;text-align:center;border-radius:14px;padding:16px;text-decoration:none;margin:14px 0 6px}`;
 
@@ -2437,6 +2438,116 @@ function headEn(title, desc, canonical, jaUrl, extra) {
 const enFooter = () => `\n<footer><a href="${EN_SITE}/">Hobbinator home</a> ・ <a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a> ・ <a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a> ・ <a href="${EN_SITE}/streamers.html">For streamers</a> ・ <a href="${SITE}/">日本語版</a><br>Hobbinator is the English edition of <a href="${SITE}/">Shuminator</a>, a Japanese hobby finder with ${HOBBIES.length.toLocaleString('en-US')} hobbies, supervised by a nationally certified career consultant in Japan.</footer>`;
 const enSoon = (p) => enQuizCta(p || 'e1');
 
+// ============================================================
+//  Level up（en/level-up.html）：続けている趣味を、もう一段深める道
+//  hobby＝関係する趣味の番号（その英語ページに入口が出る）　home＝今週ひとりでやること　near＝近くの教室・愛好会　jp＝日本での体験　also＝意外と合う趣味の番号
+//  体験は2026-12-31にViatorで掲載を確かめたもの。値段と口コミは変わるので書かない。無くなっていないか、ときどき見る
+// ============================================================
+const VT = 'https://www.viator.com/tours/';
+const LEVELUP = [
+  { k: 'cooking', n: 'Cooking', hobby: [684, 92, 251, 734, 577, 579], sign: 'You cook without a recipe, and friends ask you to host.', wall: 'New recipes no longer teach you much. Your tools might.',
+    home: ['Use one knife for a week', 'Sharpen it on a whetstone before and after. Slice a tomato both times and compare.', 'Knife sharpening whetstone'],
+    near: ['Forge a blade in Asheville, North Carolina', '3 hours at a historic Appalachian forge', VT + 'Asheville/Blacksmith-Your-Own-Blade-at-a-Historic-Appalachian-Forge/d22561-5649549P2'],
+    jp: ['Forge your own kitchen knife in Kyoto', 'About 3 hours with a knife maker. You forge, sharpen and polish it yourself.', VT + 'Kyoto/Authentic-knife-making-experience-at-a-blacksmith-in-Kyoto/d332-440826P4'], also: 47 },
+  { k: 'pottery', n: 'Pottery', hobby: [46, 47], sign: 'Your bowls stand up straight, and you own too many of them.', wall: 'You can make a bowl. You have not yet had to save one.',
+    home: ['Make the same small cup ten times', 'Same clay, same size. Line them up and keep only the best one.', 'Pottery trimming tool set'],
+    near: ['Work in a clay studio in Ojai, California', 'A 2-hour private workshop. Look at the kilns, then make three or four pieces.', VT + 'Santa-Barbara/Play-with-Clay-at-Firestick-Pottery/d4372-129276P1'],
+    jp: ['Repair a broken piece with kintsugi in Kyoto', 'About 90 minutes in Gion. The crack becomes the part you show people.', VT + 'Kyoto/Kyoto-Traditional-Kintsugi-Workshop-in-Gion-Gold-Repair-Art/d332-478764P28'], also: 275 },
+  { k: 'sewing', n: 'Sewing and embroidery', hobby: [51, 261, 824, 1047, 260], sign: 'You finish projects, and people ask if you sell them.', wall: 'You follow patterns well. The next step is stitching something that has to last.',
+    home: ['Mend one thing you already own', 'Do it with stitches you want people to see.', 'Beginner sashiko kit'],
+    near: ['Find an embroidery guild chapter near you', 'Embroiderers\' Guild of America. Chapters across the US, plus online classes.', 'https://egausa.org/join-us'],
+    jp: ['Stitch sashiko in a small group in Osaka', 'About 2 hours on the technique and where it came from.', VT + 'Osaka/Sashiko-Workshop-A-Deep-Dive-into-Japanese-Craftsmanship/d333-33348P34'], also: 726 },
+  { k: 'houseplants', n: 'Houseplants', hobby: [444, 1014, 1], sign: 'Your plants live. You have started giving away cuttings.', wall: 'Keeping a plant alive is solved. Deciding what it should look like is not.',
+    home: ['Prune one plant for shape, not size', 'Look at it from one side for five minutes before the first cut.', 'Bonsai shears'],
+    near: ['Find a bonsai club near you', 'Club list from the American Bonsai Society', 'https://www.absbonsai.org/clubs'],
+    jp: ['Walk the bonsai village in Omiya', 'About 4 hours with a guide, near Tokyo.', VT + 'Tokyo/Private-Omiya-Bonsai-Village-Tour-with-Licensed-Guide-Tokyo-Dep/d334-92136P357'], also: 295 },
+  { k: 'baking', n: 'Baking', hobby: [86, 929, 69, 944], sign: 'You bake for other people\'s birthdays.', wall: 'It tastes good every time. Now make it look like a season.',
+    home: ['Bake one recipe five times', 'Change exactly one thing each time, and write down what it did.', 'Digital kitchen scale 0.1g'],
+    near: ['Ask the bakery you like best', 'Many small bakeries teach a class now and then without advertising it. Ask at the counter on a quiet day.', ''],
+    jp: ['Shape seasonal sweets in Osaka', 'About an hour making nerikiri. You choose the colors and the shape, and take the recipes home.', VT + 'Osaka/Amazing-Japanese-Sweets-Making-Class/d333-65096P7'], also: 73 },
+  { k: 'journaling', n: 'Journaling and lettering', hobby: [354, 271, 322, 222, 221, 1060], sign: 'You have a favorite pen and opinions about paper.', wall: 'Your pages look nice. One single word could look better.',
+    home: ['Write one word thirty times', 'Use a brush pen. Circle the best one, then ask yourself why it won.', 'Japanese calligraphy set'],
+    near: ['Find a calligraphy guild near you', 'List of guilds in the US and Canada, from Friends of Calligraphy', 'https://friendsofcalligraphy.org/pages/resources.html'],
+    jp: ['Learn shodo with a brush in Tokyo', 'About 90 minutes of ink, posture and one good line.', VT + 'Tokyo/Calligraphy-Culture-SHODO-Experience-in-Tokyo/d334-418001P1'], also: 324 },
+  { k: 'tasting', n: 'Wine and beer tasting', hobby: [79, 80, 71, 572, 807], sign: 'You know what you like, and you can say why.', wall: 'You can describe the glass. Next, meet the people who made it.',
+    home: ['Taste two bottles blind', 'Write three words for each before you look at the label.', 'Wine tasting journal'],
+    near: ['Spend a day in Napa and Sonoma', 'Small-group tour from San Francisco', VT + 'San-Francisco/Napa-Valley-and-Sonoma-Wine-Tour-from-San-Francisco/d651-132218P707'],
+    jp: ['Taste sake with a sommelier in Kyoto', 'About 3 hours. Brewery tour, ten sakes and food pairings.', VT + 'Kyoto/Deep-Dive-into-the-Sake-World-in-Kyoto/d332-68250P1'], also: 73, age: 1 },
+  { k: 'photography', n: 'Photography', hobby: [59, 629, 340, 505, 906, 1006], sign: 'You notice the light before you notice the place.', wall: 'You have plenty of good single photos. You need a second pair of eyes.',
+    home: ['One street, one lens, one hour', 'Go back every week for a month. Keep one photo from each visit.', 'Photography composition book'],
+    near: ['Join a photo workshop in New York', '3 hours with a working photographer', VT + 'New-York-City/3-Hour-NYC-Photography-Workshop/d687-5537P18'],
+    jp: ['Shoot Tokyo after dark with a teacher', 'A 3-hour street photo workshop among the neon.', VT + 'Tokyo/Tokyo-Night-Photography-Tour/d334-6869TYONIGHT'], also: 26 },
+  { k: 'drawing', n: 'Drawing', hobby: [994, 829, 234, 223], sign: 'You fill sketchbooks, and some pages are for nobody.', wall: 'You can draw a thing. Can you make someone turn the page?',
+    home: ['Tell a story in four panels', 'No words allowed. Show it to someone and ask what happened.', 'Manga pen nib set'],
+    near: ['Sketch with other people', 'Urban Sketchers has volunteer-run chapters in many cities.', 'https://urbansketchers.org/chapters/'],
+    jp: ['Take a lesson from a manga artist in Tokyo', 'About 2 hours in Nakano. The teacher adjusts the lesson to your level.', VT + 'Tokyo/Manga-Lesson-with-a-Professional-Japanese-Manga-Artist/d334-34460P1'], also: 927 },
+  { k: 'jewelry', n: 'Jewelry making', hobby: [469, 899, 952], sign: 'You wear your own work and nobody guesses.', wall: 'You can make it neat. Now make it yours.',
+    home: ['Remake a piece nobody wears', 'Take one apart and build something you would put on tomorrow.', 'Jewelry making tool kit'],
+    near: ['Make silver stacking rings in Santa Fe', '3-hour workshop', VT + 'Santa-Fe/Jewelry-Making-Experience-Ring-Stack-Workshop/d22369-5593188P1'],
+    jp: ['Make kintsugi jewelry in Tokyo', 'About 90 minutes in Shibuya. You make a piece you can wear home.', VT + 'Tokyo/Wearable-Kintsugi-Make-Your-Own-Jewelry-Piece-in-Shibuya-Tokyo/d334-5686880P1'], also: 724 },
+];
+const levelupFor = id => LEVELUP.find(x => x.hobby.includes(id));
+const levelupLink = id => { const x = levelupFor(id); return x ? `\n<a class="lvin" href="${EN_SITE}/level-up.html#${x.k}" data-goatcounter-click="lvup-in"><b>Already into this?</b><span>Take ${esc(x.n.toLowerCase())} from level 10 to level 20 →</span></a>` : ''; };
+const LV_CSS = `<style>
+.lvhero{background:#1f2a44;border-radius:18px;padding:26px 20px 22px;color:#fff;margin:0 0 18px}.lvhero h1{color:#fff;margin:0 0 10px;font-size:27px;line-height:1.25;text-align:left}.lvhero p{margin:0;font-size:15.5px;line-height:1.6;color:#e3e8f4}
+.lvbar{display:flex;gap:3px;margin:18px 0 6px}.lvbar i{flex:1;height:12px;border-radius:2px;background:#46536f}.lvbar i.a{background:#f4c04e}.lvbar i.b{background:#e8552f}.lvcap{display:flex;justify-content:space-between;font-size:12.5px;color:#cfd7e8}
+.lvpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}.lvpick button{font:inherit;font-size:15px;font-weight:700;text-align:left;padding:13px 14px;border-radius:10px;border:2px solid #d9cdb0;background:#fffdf6;color:#2b2b33;cursor:pointer}.lvpick button[aria-pressed=true]{background:#1f2a44;border-color:#1f2a44;color:#fff}.lvpick button:focus-visible{outline:3px solid #e8552f;outline-offset:2px}
+.lvsec{margin:0 0 26px}.lvsec>h2{margin-top:0}.lvsign{font-size:16.5px;font-weight:700;margin:0 0 4px;color:#2b2b33}.lvwall{font-size:15px;margin:0 0 14px;color:#5b5348}
+.lvstep{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:15px 0;border-top:1px solid #e0d4b6}.lvn{font-weight:800;font-size:12px;color:#6b5f4c;line-height:1.1}.lvn b{display:block;font-size:29px;color:#1f2a44}.lvstep.top .lvn b{color:#c8401c}
+.lvstep h3{margin:0 0 3px;font-size:17px;color:#2b2b33;line-height:1.35}.lvstep p{margin:0 0 9px;font-size:14.5px;line-height:1.55;color:#4d463c}.lvwhere{display:block;font-size:12.5px;font-weight:700;color:#6b5f4c;margin-bottom:2px}
+.lvgo{display:inline-block;font-size:14.5px;font-weight:700;padding:10px 15px;border-radius:9px;text-decoration:none;border:2px solid #1f2a44;color:#1f2a44;background:#fff}.lvstep.top .lvgo{background:#c8401c;border-color:#c8401c;color:#fff}
+.lvalso{font-size:14.5px;margin:4px 0 14px}.lvask{background:#f3ecd9;border-radius:12px;padding:14px}.lvask p{margin:0 0 10px;font-size:14.5px;font-weight:700;color:#2b2b33}.lvask button{font:inherit;font-size:14px;font-weight:700;border-radius:9px;border:2px solid #1f2a44;background:#fff;color:#1f2a44;padding:9px 14px;margin:0 8px 0 0;cursor:pointer}.lvask output{font-size:14px;color:#2b2b33}
+.js .lvsec:not(.on){display:none}@media(min-width:620px){.lvpick{grid-template-columns:repeat(3,1fr)}.lvhero h1{font-size:33px}}</style>`;
+const LV_JS = `<script>(function(){var S=[].slice.call(document.querySelectorAll('.lvsec')),B=[].slice.call(document.querySelectorAll('.lvpick button'));document.documentElement.classList.add('js');
+function ev(p,t){try{goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+function show(k,go){if(!S.some(function(s){return s.id===k}))k=S[0].id;S.forEach(function(s){s.classList.toggle('on',s.id===k)});B.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k)});if(go){var h=document.querySelector('#'+k+' h2');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+B.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');history.replaceState(null,'','#'+k);show(k,true);ev('lvup-pick',b.textContent)})});
+addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
+document.addEventListener('click',function(e){var b=e.target.closest('.lvask button');if(!b)return;var w=b.closest('.lvask');ev('lvup-teach-'+b.getAttribute('data-a'),w.getAttribute('data-n'));w.querySelectorAll('button').forEach(function(x){x.remove()});w.querySelector('output').textContent='Thanks. That helps us decide what to build next.'});
+show(location.hash.slice(1),false)})()</script>`;
+function enLevelUpPage() {
+  const url = `${EN_SITE}/level-up.html`;
+  const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Next steps for a hobby you already have","itemListElement":LEVELUP.map((x, i) => ({"@type":"ListItem","position":i + 1,"name":x.n,"url":url + '#' + x.k}))})}</script>`;
+  const go = (href, label, ev, n, ad) => `<a class="lvgo" href="${esc(href)}" target="_blank" rel="noopener${ad ? ' nofollow sponsored' : ''}" data-goatcounter-click="${ev}" data-goatcounter-title="${esc(n)}">${label}</a>`;
+  let s = headEn('Stuck at Level 10 in Your Hobby? How to Reach Level 20｜Hobbinator', 'Not a beginner anymore, not sure what is next? Pick your hobby and get three next steps: one at home this week, one near you, and one in Japan.', url, null, ld).replace('</head>', () => LV_CSS + '</head>');
+  s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › Level up your hobby</p>\n<div class="card">`;
+  s += `\n<div class="lvhero"><h1>Your hobby is at level 10. What does level 20 look like?</h1><p>You are not a beginner anymore. Most guides stop before this part. Pick your hobby and see three next steps, from this week to a trip worth saving for.</p><div class="lvbar" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i < 10 ? 'a' : i === 19 ? 'b' : ''}"></i>`).join('')}</div><div class="lvcap" aria-hidden="true"><span>Level 1</span><span>You are here</span><span>Level 20</span></div></div>`;
+  s += `\n<h2>What do you already do?</h2><div class="lvpick">` + LEVELUP.map(x => `<button type="button" data-k="${x.k}" aria-pressed="false">${esc(x.n)}</button>`).join('') + `</div>`;
+  LEVELUP.forEach(x => {
+    const v = x.near[2].startsWith(VT);
+    s += `\n<section class="lvsec" id="${x.k}"><h2 tabindex="-1">${esc(x.n)}: from 10 to 20</h2><p class="lvsign">${esc(x.sign)}</p><p class="lvwall">${esc(x.wall)}</p>`
+      + `<div class="lvstep"><div class="lvn">LEVEL<b>12</b></div><div><span class="lvwhere">At home, this week</span><h3>${esc(x.home[0])}</h3><p>${esc(x.home[1])}</p>${go(amazonUS(x.home[2]), esc(x.home[2]) + ' on Amazon', 'lvup-home', x.n, 1)}</div></div>`
+      + `<div class="lvstep"><div class="lvn">LEVEL<b>15</b></div><div><span class="lvwhere">In the US, with other people</span><h3>${esc(x.near[0])}</h3><p>${esc(x.near[1])}</p>${x.near[2] ? go(v ? viatorTag(x.near[2]) : x.near[2], v ? 'See dates on Viator' : 'Open the site', 'lvup-near', x.n, v) : ''}</div></div>`
+      + `<div class="lvstep top"><div class="lvn">LEVEL<b>20</b></div><div><span class="lvwhere">In Japan, with someone who does it for a living</span><h3>${esc(x.jp[0])}</h3><p>${esc(x.jp[1])}</p>${go(viatorTag(x.jp[2]), 'See dates on Viator', 'lvup-japan', x.n, 1)}</div></div>`
+      + `<p class="lvalso">Many of these classes also welcome beginners. Tell the teacher what you already know when you book, and ask for the harder version.</p>`
+      + (x.age ? `<p class="adnote">Tastings are for people of legal drinking age.</p>` : '')
+      + (EN[x.also] ? `<p class="lvalso">A hobby that goes surprisingly well with it: <a href="${EN_SITE}/hobby/${x.also}.html">${esc(EN[x.also].n)}</a></p>` : '')
+      + `<div class="lvask" data-n="${esc(x.n)}"><p>Would you learn this online from a teacher in Japan?</p><button type="button" data-a="yes">Yes, I would</button><button type="button" data-a="no">Not for me</button><output></output></div></section>`;
+  });
+  s += `\n<p class="adnote">Viator and Amazon buttons are affiliate links: Hobbinator may earn a commission, at no extra cost to you. As an Amazon Associate, Hobbinator earns from qualifying purchases. Guild and club links are not paid. Classes were checked in December 2026, so please confirm details on the booking page.</p>`;
+  s += enQuizCta('lv');
+  s += `\n</div>` + enFooter() + LV_JS + `\n</div></body></html>`;
+  return s;
+}
+
+// 検索の入口：日本旅行を「家でしている趣味」から探す人向け（en/japan-by-hobby.html）。中身は LEVELUP の日本の分
+function enJapanByHobbyPage() {
+  const url = `${EN_SITE}/japan-by-hobby.html`;
+  const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Things to do in Japan, by hobby","itemListElement":LEVELUP.map((x, i) => ({"@type":"ListItem","position":i + 1,"name":`${x.n}: ${x.jp[0]}`,"url":url + '#' + x.k}))})}</script>`;
+  let s = headEn('Things to Do in Japan, Based on the Hobby You Already Have｜Hobbinator', 'Going to Japan and love cooking, pottery, sewing, plants, photography or drawing? One class to book for each hobby, and what to pick up again when you get home.', url, null, ld).replace('</head>', () => LV_CSS + '</head>');
+  s += `\n<p class="crumb"><a href="${EN_SITE}/">Hobbinator</a> › Japan by hobby</p>\n<div class="card"><h1>Things to do in Japan, based on the hobby you already have</h1><div class="rule"></div>`;
+  s += `\n<p class="desc">Most Japan guides ask which city you want to see. Start with what you do at home instead. Here is one class or tour for each of ${LEVELUP.length} hobbies, and a related Japanese hobby you can keep doing after the trip.</p>`;
+  s += `\n<div class="chips">` + LEVELUP.map(x => `<a class="chip" href="#${x.k}" style="text-decoration:none">${esc(x.n)}</a>`).join('') + `</div>`;
+  LEVELUP.forEach(x => {
+    s += `\n<section id="${x.k}"><h2>If you love ${esc(x.n.toLowerCase())}</h2><div class="lvstep" style="display:block;border:0;padding:0"><h3>${esc(x.jp[0])}</h3><p>${esc(x.jp[1])}</p><a class="lvgo" href="${esc(viatorTag(x.jp[2]))}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="jbh-japan" data-goatcounter-title="${esc(x.n)}">See dates on Viator</a></div>`
+      + `<p class="lvalso" style="margin-top:12px">Back home: try <a href="${EN_SITE}/hobby/${x.also}.html">${esc(EN[x.also].n)}</a>, or see <a href="${EN_SITE}/level-up.html#${x.k}">the next steps for ${esc(x.n.toLowerCase())}</a>.</p></section>`;
+  });
+  s += `\n<h2>Before you book</h2><p style="font-size:14.5px">Many classes are made for first-timers. If you already have the hobby, say so when you book and ask what they can do for you. Bring one photo of your own work. It explains your level faster than words.</p>`;
+  s += `\n<p class="adnote">Viator buttons are affiliate links: Hobbinator may earn a commission, at no extra cost to you. Classes were checked in December 2026, so please confirm details on the booking page. Tastings are for people of legal drinking age.</p>`;
+  s += `\n<p style="font-size:14.5px">No hobby yet? <a href="${EN_SITE}/japanese-hobbies.html">Browse Japanese hobbies</a>.</p>` + enQuizCta('jbh') + `\n</div>` + enFooter() + `\n</div></body></html>`;
+  return s;
+}
+
 function enHobbyPage(id) {
   const i = id - 1, h = HOBBIES[i], e = EN[id];
   const url = `${EN_SITE}/hobby/${id}.html`, ja = `${SITE}/hobby/${id}.html`;
@@ -2465,6 +2576,7 @@ function enHobbyPage(id) {
   if (via) s += `\n<h2>Try it in Japan</h2><p style="font-size:14.5px">Planning a trip? Try it once with a local teacher or guide.</p>`
     + `<div class="tools"><a class="tool" href="${esc(via[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator" data-goatcounter-title="${esc(e.n)}"><b>${esc(via[0])}</b><span>Opens Viator, a booking site for tours and classes</span></a></div>`
     + `<p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
+  s += levelupLink(id);
   s += `\n<h2>See more videos</h2>` + `<div class="exps" style="margin-top:10px"><a class="expbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n.replace(/\s*\(.*\)/, '') + ' for beginners')}" target="_blank" rel="noopener" data-goatcounter-click="en-youtube" data-goatcounter-title="${esc(e.n)}">Watch beginner videos on YouTube</a></div>`;
   // related: compatible hobbies that have English pages, then same group
   const rel = [];
@@ -2507,7 +2619,8 @@ function enHomePage() {
   s += `\n<a class="qlink" href="${EN_SITE}/quiz.html?p=e0" data-goatcounter-click="en-home-quiz" style="display:block;text-align:center;margin:4px 0 8px">or take the 1-minute quiz</a>`;
   s += `\n<a class="bigcta" href="${EN_SITE}/gacha.html?p=e0g" data-goatcounter-click="en-home-gacha" style="background:linear-gradient(180deg,#ffe36e,#f5b500);color:#5a3a00">🎰 Spin the Hobby Gacha</a>`;
   s += `\n<p style="font-size:13px;color:#7d726a;text-align:center;margin:0 0 6px">Tap what you've always loved and get three hobbies that fit you. Free, no sign-up.</p>`;
-  s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a><a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a></div>`;
+  s += `\n<a class="lvin" href="${EN_SITE}/level-up.html" data-goatcounter-click="lvup-home-in"><b>Already have a hobby?</b><span>Take it from level 10 to level 20 →</span></a>`;
+  s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a><a href="${EN_SITE}/japan-by-hobby.html">Japan trip by hobby</a><a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a></div>`;
   // よく知られた趣味をジャンルごとに1つずつ
   const seen = {}, pop = [];
   HOBBIES.map((h, i) => [h, i + 1]).filter(([h, id]) => h[10] >= 3 && !jpPlace(id) && h[1] !== 'ゲーム').forEach(([h, id]) => { if (pop.length < 12 && !seen[h[1]]) { seen[h[1]] = 1; pop.push(id); } });
@@ -2533,6 +2646,7 @@ function enJapanesePage() {
   s += `\n<div class="card">` + enArt('japanese-hobbies') + `<h1>${n} Japanese hobbies to try, and how each one deepens</h1><div class="rule"></div>`;
   s += `\n<p class="desc">Japanese hobbies are having a moment. On Pinterest, searches for sashiko grew about sixteenfold in 2026, and quiet, hands-on crafts are spreading among younger people worldwide.</p>`;
   s += `\n<p style="font-size:14.5px">This guide comes from a Japanese database of over a thousand hobbies. For each one we show not just what it is, but <b>what it becomes if you keep going</b>, because whether a hobby sticks usually depends on how deep it gets, not on how it starts.</p>`;
+  s += `\n<a class="lvin" href="${EN_SITE}/japan-by-hobby.html" data-goatcounter-click="jbh-in"><b>Going to Japan?</b><span>Find a class for the hobby you already have →</span></a>`;
   s += enListBody(true);
   if (VIATOR_PID) s += `\n<h2>Visiting Japan? Try one in person</h2><p style="font-size:14.5px">Classes and visits you can book ahead.</p><div class="tools">`
     + [47, 275, 221, 1, 152, 69, 440, 737].map(id => { const v = viatorFor(id); return `<a class="tool" href="${esc(v[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator-list" data-goatcounter-title="${esc(EN[id].n)}"><b>${esc(v[0])}</b><span>Opens Viator</span></a>`; }).join('')
@@ -2954,6 +3068,8 @@ function enRoundupPage(cfg) {
 if (EN_IDS.length) {
   EN_ROUNDUPS.forEach(cfg => { fs.writeFileSync(path.join('en', cfg.slug + '.html'), enrichList(enRoundupPage(cfg), { en: true, filter: !cfg.groups })); enUrls.push(`${EN_SITE}/${cfg.slug}.html`); });
   console.log('英語のまとめページ:', EN_ROUNDUPS.length, '枚');
+  fs.writeFileSync(path.join('en', 'level-up.html'), enLevelUpPage()); enUrls.push(`${EN_SITE}/level-up.html`);
+  fs.writeFileSync(path.join('en', 'japan-by-hobby.html'), enJapanByHobbyPage()); enUrls.push(`${EN_SITE}/japan-by-hobby.html`);
   fs.writeFileSync(path.join('en', 'no-hobbies.html'), enrichList(enNoHobbyPage(), { en: true })); enUrls.push(`${EN_SITE}/no-hobbies.html`);
   fs.writeFileSync(path.join('en', 'press.html'), pressPage(true));
   fs.writeFileSync(path.join('en', 'streamers.html'), enStreamerPage()); enUrls.push(`${EN_SITE}/streamers.html`);
