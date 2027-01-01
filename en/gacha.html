@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Hobby Gacha｜Make a coin, spin the machine, get a new hobby｜Hobbinator</title>
-<meta name="description" content="Answer 3 quick questions to make a coin, spin the gacha machine, and a capsule pops out with a hobby you might love. Collect over 1,000 hobbies, including rare ones. Free, no sign-up.">
+<title>Random Hobby Generator: Spin the Hobby Gacha (1,060 Hobbies)｜Hobbinator</title>
+<meta name="description" content="A random hobby generator that works like a Japanese capsule machine. Answer 3 quick questions, turn the handle, and get one of 1,060 hobbies with a first step to try. Free, no sign-up.">
 <link rel="canonical" href="https://doushimasho.github.io/shuminator/en/gacha.html">
 <link rel="alternate" hreflang="en" href="https://doushimasho.github.io/shuminator/en/gacha.html">
 <link rel="alternate" hreflang="ja" href="https://doushimasho.github.io/shuminator/gacha.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hobby Gacha: spin the machine, get a new hobby">
+<meta property="og:title" content="Random Hobby Generator: spin the Hobby Gacha">
 <meta property="og:description" content="Make a coin, spin, and collect hobbies from over 1,000.">
 <meta property="og:image" content="https://doushimasho.github.io/shuminator/gacha-ogp-en.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,7 +211,7 @@ h1{margin:0;font-size:0;line-height:0}
 .adlabel{font-size:11px;color:#a08a70;letter-spacing:.1em}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-size:44px;font-weight:900;color:#fff;text-shadow:0 4px 0 #b8327a,0 0 24px #ffe36e;opacity:0;pointer-events:none;transition:all .35s;z-index:9}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-</style>
+#mwrap{padding-top:182px!important}@media(min-width:700px){#mwrap{padding-top:200px!important}}.gh1{font-size:16px;line-height:1.3;color:#6b3f73;text-align:center;font-weight:800;margin:2px 0 0}#p-about .sheet{text-align:left;font-size:15px;line-height:1.6}#p-about h2{font-size:19px;margin:18px 0 4px}#p-about h2:first-child{margin-top:0}#p-about p{margin:0 0 8px}#p-about ul{margin:4px 0 8px;padding-left:1.2em}#p-about a{color:#6b3fb0;font-weight:700}#p-about .close{display:block;margin:14px auto 0}</style>
 </head>
 <body>
 <div id="stage"><div id="fcaps"></div>
@@ -232,17 +232,18 @@ h1{margin:0;font-size:0;line-height:0}
 <div id="coinget"><img id="cgimg" alt=""><div class="big" id="cgcoin"></div><div class="cname" id="cgname"></div></div>
 <div class="ui top">
   <a class="brand" href="./" id="brand">Hobbinator</a>
-  <h1 data-t="title">趣味ガチャ</h1><img class="logo" id="logo" alt="">
-  <p class="quote" data-t="quote">人生は、大いなる暇つぶし。<br>だから、とびきりの趣味を。</p>
-  <div class="top2"><button class="ibtn" id="snd" aria-label="sound">🔊</button></div>
-  <button class="coll" id="collbtn">📖 <span data-t="collection">コレクション</span> <span id="ccount">0</span> / <span id="ctotal">1060</span></button>
+  <img class="logo" id="logo" alt="Hobby Gacha">
+  <h1 class="gh1">Random hobby generator</h1>
+  <p class="quote" data-t="quote">Life is one long, glorious way to pass the time.<br>So make it a good hobby.</p>
+  <div class="top2" style="right:auto;left:12px"><button class="ibtn" id="aboutbtn" aria-label="How it works" style="font-weight:800;color:#7a3a72">?</button></div><div class="top2"><button class="ibtn" id="snd" aria-label="sound">🔊</button></div>
+  <button class="coll" id="collbtn">📖 <span data-t="collection">Collection</span> <span id="ccount">0</span> / <span id="ctotal">1060</span></button>
 </div>
 <div class="ui bottom">
   <div class="coinbox" id="coinbox" style="display:none"><span class="coin" id="coinicon">🪙</span><span id="coinname"></span></div>
   <div class="lucky" id="lucky"></div>
   <div class="spins" id="spins"><button class="btn gold" id="sp1"></button><button class="btn ten" id="sp10"></button></div>
-  <button class="btn" id="mainbtn">コインを作る</button>
-  <p class="hint" id="hint">3つの質問に答えて、あなたのコインを作ろう</p>
+  <button class="btn" id="mainbtn">Make a coin</button>
+  <p class="hint" id="hint">Answer 3 quick questions to make your coin</p>
   <button class="theme" id="theme"></button>
   <div class="recent" id="recent"></div>
 </div>
@@ -251,33 +252,41 @@ h1{margin:0;font-size:0;line-height:0}
 <div class="panel" id="p-coin"><div class="sheet">
   <svg id="cbuild" viewBox="0 0 120 120" width="120" height="120"></svg>
   <h2 id="qtitle"></h2>
-  <p class="sub" data-t="coinSub">コインの形が決まります</p>
+  <p class="sub" data-t="coinSub">Each answer adds a piece to your coin</p>
   <div class="opts" id="qopts"></div>
 </div></div>
 
 <div class="panel" id="p-res"><div class="sheet" id="ressheet" style="padding:14px 14px 0">
   <div class="card" id="rescard"></div>
   <div class="againbar"><div class="row"><button class="btn gold" id="again"></button><button class="btn ten" id="again10"></button></div>
-  <button class="lnk" id="recoin"></button><button class="close" id="rclose" data-t="back" style="margin-top:0">ガチャにもどる</button></div>
+  <button class="lnk" id="recoin"></button><button class="close" id="rclose" data-t="back" style="margin-top:0">Back to the machine</button></div>
 </div></div>
 
 <div id="ten"><h2 id="tttl"></h2><div id="tgrid"></div><div id="tbar"></div></div>
 
+<div class="panel" id="p-about"><div class="sheet">
+<h2>What is this?</h2><p>A random hobby generator, built like the capsule toy machines (gacha) you find all over Japan. You turn the handle, a capsule drops, and inside is one hobby out of 1,060.</p>
+<h2>How it works</h2><ul><li>Answer 3 quick questions. They make your coin and nudge the machine toward hobbies you might like.</li><li>Spin once, or spin 10 at a time.</li><li>Open the capsule. You get a short description, a video or a guide, and a first step.</li><li>Every hobby you find goes into your collection, which stays in your browser.</li></ul>
+<h2>Is it really random?</h2><p>Your coin tilts the odds, and luck does the rest. Rarity shows how unusual a hobby is, not how good it is. Classic capsules hold familiar hobbies like baking. Mythic ones hold <a href="https://doushimasho.github.io/shuminator/en/hobby/27.html">manhole cover hunting</a>, <a href="https://doushimasho.github.io/shuminator/en/hobby/335.html">slime mold hunting</a> and <a href="https://doushimasho.github.io/shuminator/en/hobby/341.html">watching tardigrades</a>.</p>
+<h2>I got something I would never do</h2><p>Good. Ask what part puts you off, then spin again. Knowing why you said no is the fastest way to find what you would say yes to.</p>
+<h2>Want a better match?</h2><p>The <a href="https://doushimasho.github.io/shuminator/en/game.html?p=gab">hobby quiz</a> asks yes/no questions and looks for the hobby that fits you. You can also browse <a href="https://doushimasho.github.io/shuminator/en/unique-hobbies.html">unusual hobbies</a>, <a href="https://doushimasho.github.io/shuminator/en/japanese-hobbies.html">Japanese hobbies</a> and <a href="https://doushimasho.github.io/shuminator/en/cheap-hobbies.html">cheap hobbies</a>.</p>
+<h2>Who made it?</h2><p>Doushima Sho, a nationally certified career consultant in Japan, for people who say "I have no hobbies." It is free and needs no sign-up. Some links earn a commission.</p>
+<button class="close" id="aboutclose">Back to the machine</button></div></div>
 <div class="panel" id="p-coll"><div class="sheet">
-  <h2>📖 <span data-t="collection">コレクション</span></h2>
+  <h2>📖 <span data-t="collection">Collection</span></h2>
   <div id="crank"></div>
   <p class="sub" id="ctext"></p>
   <div class="cbar"><i id="cbari" style="width:0"></i></div>
   <div class="rrow" id="crar"></div>
-  <button class="btn gold" id="cshot" style="min-width:0;width:100%;font-size:16px;padding:12px;margin:6px 0">📸 <span data-t="img">画像にして保存・シェア</span></button>
+  <button class="btn gold" id="cshot" style="min-width:0;width:100%;font-size:16px;padding:12px;margin:6px 0">📸 <span data-t="img">Save & share as an image</span></button>
   <img id="cimg" alt="">
-  <p class="small" id="cimghint" style="display:none" data-t="imgHint">画像を長押しでも保存できます</p>
+  <p class="small" id="cimghint" style="display:none" data-t="imgHint">You can also long-press the image to save it</p>
   <div id="cmy"></div>
   <p class="odds" id="codds"></p>
   <div id="cdai" style="margin-top:6px"></div>
   <button class="lnk" id="call" style="display:none"></button>
   <div class="cgrid" id="cgrid"></div>
-  <button class="close" id="cclose" data-t="close">とじる</button>
+  <button class="close" id="cclose" data-t="close">Close</button>
 </div></div>
 
 <script src="../asobi_data.js"></script>
@@ -843,6 +852,8 @@ $('cshot').addEventListener('click', function(){
   }, 'image/png');
 });
 $('collbtn').addEventListener('click', openColl);
+$('aboutbtn').addEventListener('click', function(){ $('p-about').classList.add('on'); track('gacha-about'); });
+$('aboutclose').addEventListener('click', function(){ $('p-about').classList.remove('on'); });
 $('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
 
 $('mainbtn').addEventListener('click', function(){ ac(); openCoin(); });
