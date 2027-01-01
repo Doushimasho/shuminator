@@ -2285,6 +2285,7 @@ const EN_CSS = `.janame{font-size:13px;color:#9a8f86;margin-top:-6px;text-align:
 .qcta{display:block;background:linear-gradient(180deg,#3a2a5e,#2a1f45);border-radius:14px;padding:14px 16px;margin:16px 0;text-decoration:none;text-align:center}
 .qcta b{display:block;color:#ffd77a;font-size:15px}.qcta span{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff;font-weight:700;border-radius:10px;padding:9px 16px;font-size:15px}
 .lmeta{display:block;font-size:12px;color:#8a7d72;margin-top:4px}
+.voice{border-left:4px solid #c8401c;padding:2px 0 2px 14px;margin:10px 0 18px}.voice .vh{display:block;font-size:16px;color:#2b2b33}.voice p{margin:2px 0 4px;font-size:15px;line-height:1.6}.voice a{font-size:13.5px;font-weight:700}
 .lvin{display:block;background:#1f2a44;border-radius:12px;padding:14px 16px;margin:18px 0;text-decoration:none;color:#fff}.lvin b{display:block;font-size:13px;color:#f4c04e}.lvin span{font-size:16px;font-weight:700}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rgrid a{display:block;background:#f2ebda;border:1px solid #e5d9bd;border-radius:10px;padding:10px 12px;color:#453058;font-weight:700;font-size:14px;text-decoration:none}
 .bigcta{display:block;background:linear-gradient(180deg,#ffb84d,#f08a1c);color:#fff;font-weight:800;font-size:18px;text-align:center;border-radius:14px;padding:16px;text-decoration:none;margin:14px 0 6px}`;
@@ -2548,6 +2549,28 @@ function enJapanByHobbyPage() {
   return s;
 }
 
+// 英語ガチャの説明の窓。検索から来た人と検索エンジンに、何をする物かを伝える（en/gacha.html）
+const gaLink = (id, t) => `<a href="${EN_SITE}/hobby/${id}.html">${t}</a>`;
+const GACHA_ABOUT = `<div class="panel" id="p-about"><div class="sheet">
+<h2>What is this?</h2><p>A random hobby generator, built like the capsule toy machines (gacha) you find all over Japan. You turn the handle, a capsule drops, and inside is one hobby out of 1,060.</p>
+<h2>How it works</h2><ul><li>Answer 3 quick questions. They make your coin and nudge the machine toward hobbies you might like.</li><li>Spin once, or spin 10 at a time.</li><li>Open the capsule. You get a short description, a video or a guide, and a first step.</li><li>Every hobby you find goes into your collection, which stays in your browser.</li></ul>
+<h2>Is it really random?</h2><p>Your coin tilts the odds, and luck does the rest. Rarity shows how unusual a hobby is, not how good it is. Classic capsules hold familiar hobbies like baking. Mythic ones hold ${gaLink(27, 'manhole cover hunting')}, ${gaLink(335, 'slime mold hunting')} and ${gaLink(341, 'watching tardigrades')}.</p>
+<h2>I got something I would never do</h2><p>Good. Ask what part puts you off, then spin again. Knowing why you said no is the fastest way to find what you would say yes to.</p>
+<h2>Want a better match?</h2><p>The <a href="${EN_SITE}/game.html?p=gab">hobby quiz</a> asks yes/no questions and looks for the hobby that fits you. You can also browse <a href="${EN_SITE}/unique-hobbies.html">unusual hobbies</a>, <a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a> and <a href="${EN_SITE}/cheap-hobbies.html">cheap hobbies</a>.</p>
+<h2>Who made it?</h2><p>Doushima Sho, a nationally certified career consultant in Japan, for people who say "I have no hobbies." It is free and needs no sign-up. Some links earn a commission.</p>
+<button class="close" id="aboutclose">Back to the machine</button></div></div>`;
+// 実際にやっている人の体験（番号→[書いた人, 要約, 元記事]）。文は写さず、要約して必ず元記事にリンクする。2027-01-01に元記事を読んで確認
+const EN_VOICES = {
+  KINTSUGI: ['Margie Yap, tea blogger', 'She taught herself. Her first kit, glue with fake gold powder, looked wrong to her, so she moved to real lacquer and built a humidity box to cure it. Mending a few cups took more than a year, and the lacquer gave her rashes.', 'https://issoantea.com/it-is-harder-than-it-looks/'],
+  SASHIKO: ['Shaina Scott, Yumi Yarns', 'The stitching was fine. Drawing the grid was the hard part. She erased it several times, then stopped copying the book and spaced the pattern to fit her own cloth. About halfway through, her hands found a rhythm.', 'https://www.yumiyarns.com/single-post/a-finished-sampler-and-what-i-learned-along-the-way'],
+  BONSAI: ['Chris, Japan Powered', 'About half of his trees die, and he says so openly. Too much water kills them and so does too little. His main lesson is to stop fussing and let the tree grow at its own speed.', 'https://www.japanpowered.com/philosophy/what-ive-learned-from-killing-bonsai-trees'],
+  TEA: ['Don Maybin, more than 40 years of lessons', 'He started because he wanted to speak more polite Japanese, and stayed because the tea itself pulled him in. He also writes about the public ceremony that went so badly he never did another one.', 'https://donmaybin.substack.com/p/the-japanese-public-tea-ceremony'],
+  SHOGI: ['A blogger from rural Ireland', 'New in Japan and teaching, this blogger told a class about wanting to learn shogi. A history teacher offered to help, and the two met for 40 minutes a week for almost five years. The verdict: better by far than chess, and still so much to learn.', 'https://thecraftyplayersdotcom.wordpress.com/2016/12/09/shogi-and-i/'],
+  GOSHUIN: ['Kay, 15 years in Japan', 'Of all the things she has collected, this is one that lasted. Her tips: carry cash, never photograph the person writing, and if you forget your book, ask for a loose sheet and glue it in later.', 'https://tinytotintokyo.com/guide-to-goshuin-shrine-and-temple-stamps-in-japan'],
+};
+const VOICE_IDS = { 47: 'KINTSUGI', 51: 'SASHIKO', 1: 'BONSAI', 275: 'TEA', 213: 'SHOGI', 26: 'GOSHUIN' };
+const voiceBox = (id, head) => { const v = EN_VOICES[VOICE_IDS[id]]; return v ? `<div class="voice">${head ? `<b class="vh">${esc(head)}</b>` : ''}<p>${esc(v[1])}</p><a href="${esc(v[2])}" target="_blank" rel="noopener" data-goatcounter-click="en-voice" data-goatcounter-title="${esc(VOICE_IDS[id])}">${esc(v[0])}: read the full story →</a></div>` : ''; };
+
 function enHobbyPage(id) {
   const i = id - 1, h = HOBBIES[i], e = EN[id];
   const url = `${EN_SITE}/hobby/${id}.html`, ja = `${SITE}/hobby/${id}.html`;
@@ -2569,6 +2592,7 @@ function enHobbyPage(id) {
     + `<dt>Learning curve</dt><dd>${CURVE_EN[h[13]]}</dd><dt>Indoors / outdoors</dt><dd>${meter(h[7], 5)} ${OUT_EN[h[7]]}</dd>`
     + `<dt>Cost to start</dt><dd>${meter(h[8], 5)} ${COST_EN[h[8]]}</dd><dt>Rarity</dt><dd>${meter(4 - h[10], 5)} ${RARE_EN[h[10]]}</dd></dl>`;
   if (e.k) s += `\n<h2>How it deepens</h2>\n<ol class="deep">` + e.k.map((d, k) => `<li><span class="dnum">${k + 1}</span><span class="dtxt">${esc(d)}</span></li>`).join('') + `</ol>`;
+  if (VOICE_IDS[id]) s += `\n<h2>What it is really like</h2>` + voiceBox(id);
   s += `\n<h2 id="start"><span class="stepn">Step ${ev3.length ? 2 : 1}</span>Get your first thing</h2>\n<div class="tools" data-fsid="${id}" data-fsn="${esc(e.n)}">`
     + enTools(id).map(t => `<a class="tool" data-fs="t" href="${amazonUS(t[0])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-shop-amazon" data-goatcounter-title="${esc(e.n)}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><em class="buy">See it on Amazon →</em></a>`).join('')
     + `</div>` + (AMAZON_US_TAG ? `<p class="adnote">As an Amazon Associate, Hobbinator earns from qualifying purchases.</p>` : '');
@@ -2620,7 +2644,7 @@ function enHomePage() {
   s += `\n<a class="bigcta" href="${EN_SITE}/gacha.html?p=e0g" data-goatcounter-click="en-home-gacha" style="background:linear-gradient(180deg,#ffe36e,#f5b500);color:#5a3a00">🎰 Spin the Hobby Gacha</a>`;
   s += `\n<p style="font-size:13px;color:#7d726a;text-align:center;margin:0 0 6px">Tap what you've always loved and get three hobbies that fit you. Free, no sign-up.</p>`;
   s += `\n<a class="lvin" href="${EN_SITE}/level-up.html" data-goatcounter-click="lvup-home-in"><b>Already have a hobby?</b><span>Take it from level 10 to level 20 →</span></a>`;
-  s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a><a href="${EN_SITE}/japan-by-hobby.html">Japan trip by hobby</a><a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a></div>`;
+  s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a><a href="${EN_SITE}/gacha.html">Random hobby generator</a><a href="${EN_SITE}/japan-by-hobby.html">Japan trip by hobby</a><a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a></div>`;
   // よく知られた趣味をジャンルごとに1つずつ
   const seen = {}, pop = [];
   HOBBIES.map((h, i) => [h, i + 1]).filter(([h, id]) => h[10] >= 3 && !jpPlace(id) && h[1] !== 'ゲーム').forEach(([h, id]) => { if (pop.length < 12 && !seen[h[1]]) { seen[h[1]] = 1; pop.push(id); } });
@@ -2646,6 +2670,7 @@ function enJapanesePage() {
   s += `\n<div class="card">` + enArt('japanese-hobbies') + `<h1>${n} Japanese hobbies to try, and how each one deepens</h1><div class="rule"></div>`;
   s += `\n<p class="desc">Japanese hobbies are having a moment. On Pinterest, searches for sashiko grew about sixteenfold in 2026, and quiet, hands-on crafts are spreading among younger people worldwide.</p>`;
   s += `\n<p style="font-size:14.5px">This guide comes from a Japanese database of over a thousand hobbies. For each one we show not just what it is, but <b>what it becomes if you keep going</b>, because whether a hobby sticks usually depends on how deep it gets, not on how it starts.</p>`;
+  s += `\n<h2>What it is really like: six people who do it</h2><p style="font-size:14.5px">Short summaries of what they wrote. The full stories are worth your time.</p>` + Object.keys(VOICE_IDS).map(id => voiceBox(id, EN[id].n)).join('');
   s += `\n<a class="lvin" href="${EN_SITE}/japan-by-hobby.html" data-goatcounter-click="jbh-in"><b>Going to Japan?</b><span>Find a class for the hobby you already have →</span></a>`;
   s += enListBody(true);
   if (VIATOR_PID) s += `\n<h2>Visiting Japan? Try one in person</h2><p style="font-size:14.5px">Classes and visits you can book ahead.</p><div class="tools">`
@@ -2679,13 +2704,13 @@ if (EN_IDS.length) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Hobby Gacha｜Make a coin, spin the machine, get a new hobby｜Hobbinator</title>
-<meta name="description" content="Answer 3 quick questions to make a coin, spin the gacha machine, and a capsule pops out with a hobby you might love. Collect over 1,000 hobbies, including rare ones. Free, no sign-up.">
+<title>Random Hobby Generator: Spin the Hobby Gacha (1,060 Hobbies)｜Hobbinator</title>
+<meta name="description" content="A random hobby generator that works like a Japanese capsule machine. Answer 3 quick questions, turn the handle, and get one of 1,060 hobbies with a first step to try. Free, no sign-up.">
 <link rel="canonical" href="${EN_SITE}/gacha.html">
 <link rel="alternate" hreflang="en" href="${EN_SITE}/gacha.html">
 <link rel="alternate" hreflang="ja" href="${SITE}/gacha.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hobby Gacha: spin the machine, get a new hobby">
+<meta property="og:title" content="Random Hobby Generator: spin the Hobby Gacha">
 <meta property="og:description" content="Make a coin, spin, and collect hobbies from over 1,000.">
 <meta property="og:image" content="${SITE}/gacha-ogp-en.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -2696,6 +2721,15 @@ if (EN_IDS.length) {
     g = g.replace('<script src="asobi_data.js"></script>\n<script src="en/gacha_data.js"></script>\n<script src="links.js"></script>',
       '<script src="../asobi_data.js"></script>\n<script src="en_data.js"></script>\n<script>var EN_AMZ_TAG = ' + JSON.stringify(AMAZON_US_TAG) + '; var EN_DAI = ' + JSON.stringify(DAI_EN) + ';</script>');
     g = g.replace('id="brand">シュミネーター</a>', 'id="brand">Hobbinator</a>');
+    // 読み込む前のページも英語にする（検索エンジンに中身が伝わるように）。見出しは表示し、説明の窓（?ボタン）を足す
+    const gT = new Function('EN_DAI', 'EN_H', enL.replace('/*L_START*/', '').replace('/*L_END*/', '') + ';return L;')({}, {});
+    g = g.replace(/<h1 data-t="title">[^<]*<\/h1>(<img class="logo" id="logo") alt="">/, '$1 alt="Hobby Gacha">\n  <h1 class="gh1">Random hobby generator</h1>');
+    g = g.replace(/(<[a-z0-9]+[^>]*data-t="(\w+)"[^>]*>)([\s\S]*?)(<\/(?:p|span|button|h2)>)/g, (m, a, k, b, c) => gT.t[k] ? a + gT.t[k] + c : m);
+    g = g.replace('id="mainbtn">コインを作る<', `id="mainbtn">${gT.make}<`).replace('id="hint">3つの質問に答えて、あなたのコインを作ろう<', `id="hint">${gT.makeHint}<`);
+    g = g.replace('<div class="top2">', '<div class="top2" style="right:auto;left:12px"><button class="ibtn" id="aboutbtn" aria-label="How it works" style="font-weight:800;color:#7a3a72">?</button></div><div class="top2">');
+    g = g.replace('</style>', `#mwrap{padding-top:182px!important}@media(min-width:700px){#mwrap{padding-top:200px!important}}.gh1{font-size:16px;line-height:1.3;color:#6b3f73;text-align:center;font-weight:800;margin:2px 0 0}#p-about .sheet{text-align:left;font-size:15px;line-height:1.6}#p-about h2{font-size:19px;margin:18px 0 4px}#p-about h2:first-child{margin-top:0}#p-about p{margin:0 0 8px}#p-about ul{margin:4px 0 8px;padding-left:1.2em}#p-about a{color:#6b3fb0;font-weight:700}#p-about .close{display:block;margin:14px auto 0}</style>`);
+    g = g.replace('<div class="panel" id="p-coll">', () => GACHA_ABOUT + '\n<div class="panel" id="p-coll">');
+    g = g.replace("$('collbtn').addEventListener('click', openColl);", "$('collbtn').addEventListener('click', openColl);\n$('aboutbtn').addEventListener('click', function(){ $('p-about').classList.add('on'); track('gacha-about'); });\n$('aboutclose').addEventListener('click', function(){ $('p-about').classList.remove('on'); });");
     fs.writeFileSync(path.join('en', 'gacha.html'), g); enUrls.push(`${EN_SITE}/gacha.html`);
   } catch (e) { console.warn('英語の趣味ガチャを作れませんでした:', e.message); }
   // ---- 英語の本格診断（en/game.html）：日本語の本家と同じ診断エンジンを、英語の文字とデータで動かす ----
