@@ -2,6 +2,7 @@
 var L = {
   t:{title:'Hobby Gacha', quote:'Life is one long, glorious way to pass the time.<br>So make it a good hobby.', collection:'Collection', coinSub:'Each answer adds a piece to your coin', cancel:'Cancel', back:'Back to the machine', close:'Close', adLabel:'Quick break · Sponsored', img:'Save & share as an image', imgHint:'You can also long-press the image to save it'},
   adWait:function(n){ return 'Wait <span id="adsec">' + n + '</span> s'; }, adDone:'Back to the machine', home:'./', img:'../gacha-', key:'hobby-gacha-coll-en',
+  wall:[["fzQqZIjYz10","2"],["Gl9qtBbKhEk",""],["Y-_QmBrakfg",""],["EFNM-Gsl8W8",""],["QgSnWy_a23s",""],["TA2PrnAZnrU","2"],["cuAqwgEaLD4","2"],["-T-ZpByNvGs","1"],["QFW2wnZwSyc",""],["MHAjyHtZQZQ",""],["hTE5550NU3k",""],["J19kTbIHGBM","2"],["FnH8U8E95vs","2"],["7v4twfXG2uY",""],["XlLqJwJHjp0",""],["HgKodiI2MMc","2"],["5UnC591-5uE","2"],["w58ADeS1a-k","1"],["drNY6DhqLbA",""],["ABbWmZOtmig","2"],["DC8tz_ED65s",""]], frames:['','2','3'],
   dai:function(d){ return (EN_DAI[d] || d); }, allow:function(j){ return !!EN_H[j]; }, ads:false, vids:function(j){ return (typeof EN_VID !== 'undefined' && EN_VID[j]) || null; },
   amzUrl:function(j){ return EN_P[j] ? 'https://www.amazon.com/s?k=' + encodeURIComponent(EN_P[j]) + (EN_AMZ_TAG ? '&tag=' + EN_AMZ_TAG : '') : ''; },
   tool:function(j){ var u = this.amzUrl(j); return u ? {t:EN_P[j], why:'', url:u} : null; },

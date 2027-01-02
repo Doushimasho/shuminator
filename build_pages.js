@@ -2729,6 +2729,8 @@ if (EN_IDS.length) {
 <meta property="og:image" content="${SITE}/gacha-ogp-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="${SITE}/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>:root{--ff:"Nunito"}</style>
 `;
     g = g.slice(0, g.indexOf('<html lang="ja">')) + head + g.slice(g.indexOf('<script data-goatcounter'));
     g = g.replace('<script src="first-step.js"></script>', '<script src="../first-step.js"></script>');
