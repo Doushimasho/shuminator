@@ -2311,7 +2311,10 @@ function enTools(id) {
   return look ? [[`${base} book`, 'A good first book to go deeper'], [`${base} beginner guide`, 'Guides and handy gear for getting started']]
               : [[`${base} starter kit`, 'Everything you need to try it'], [`${base} for beginners book`, 'A friendly first guide']];
 }
-const enQuizCta = p => `<a class="qcta" href="${EN_SITE}/game.html?p=${p}" data-goatcounter-click="en-quiz-cta-${p}"><b>Not sure which hobby is yours?</b><span>Take the Hobby Quiz: yes/no questions, about 3 minutes, free →</span></a>` + `<a class="gcta" href="${EN_SITE}/gacha.html?p=${p}g" data-goatcounter-click="en-gacha-cta-${p}"><img src="${SITE}/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 Spin the Hobby Gacha</b><small>Make a coin, spin the machine, and a capsule pops out with a hobby</small></span></a>`;
+const TH_EN = { home:'cozy at-home', food:'food', think:'brain game', calm:'calm', make:'making', free:'almost free', people:'people', nature:'nature', move:'active' };   // gacha.html の THEMES の鍵
+const enQuizCta = (p, slug) => enQuizCta0(p).replace(/gacha\.html\?p=(\w+)"/, (m, q) => TH_EN[THEME_OF[slug]] ? `gacha.html?p=${q}&t=${THEME_OF[slug]}"` : m)
+  .replace('<b>🎰 Spin the Hobby Gacha</b><small>Make a coin, spin the machine, and a capsule pops out with a hobby</small>', m => TH_EN[THEME_OF[slug]] ? `<b>Spin for one ${TH_EN[THEME_OF[slug]]} hobby</b><small>Your coin is ready. Turn the handle and see what drops out</small>` : m);
+const enQuizCta0 = p => `<a class="qcta" href="${EN_SITE}/game.html?p=${p}" data-goatcounter-click="en-quiz-cta-${p}"><b>Not sure which hobby is yours?</b><span>Take the Hobby Quiz: yes/no questions, about 3 minutes, free →</span></a>` + `<a class="gcta" href="${EN_SITE}/gacha.html?p=${p}g" data-goatcounter-click="en-gacha-cta-${p}"><img src="${SITE}/gacha-cap0.webp" alt="" width="44" height="44"><span><b>🎰 Spin the Hobby Gacha</b><small>Make a coin, spin the machine, and a capsule pops out with a hobby</small></span></a>`;
 // 英語のまとめページの絵（Blenderで作った自作の絵。Pinterestの画像と同じもの）
 const EN_ART = { 'hobby-night-ideas': ['mahjong', 'Mahjong tiles piled in half of a red capsule'], 'new-year-hobbies': ['pile', 'A pile of toy capsules, one open with a slip that says 2027'], 'relaxing-hobbies': ['yarn', 'A ball of red yarn and a crochet hook in a white capsule'], 'craft-hobbies': ['spool', 'Spools of thread, a needle and buttons'], 'hobbies-for-introverts': ['moss', 'One small red chair in a moss garden inside a capsule'], 'hobbies-for-couples': ['two', 'Two small chairs and a tea table in a moss garden inside a capsule'], 'cheap-hobbies': ['crane', 'A paper crane folded from notebook paper'], 'japanese-hobbies': ['kintsugi', 'A blue bowl repaired with gold seams'] };
 const enArt = slug => EN_ART[slug] ? `\n<img class="enart" src="${SITE}/art-${EN_ART[slug][0]}.webp" width="1000" height="640" alt="${EN_ART[slug][1]}" style="display:block;width:100%;height:auto;border-radius:14px;margin:0 0 16px">` : '';
@@ -2566,9 +2569,14 @@ const EN_VOICES = {
   BONSAI: ['Chris, Japan Powered', 'About half of his trees die, and he says so openly. Too much water kills them and so does too little. His main lesson is to stop fussing and let the tree grow at its own speed.', 'https://www.japanpowered.com/philosophy/what-ive-learned-from-killing-bonsai-trees'],
   TEA: ['Don Maybin, more than 40 years of lessons', 'He started because he wanted to speak more polite Japanese, and stayed because the tea itself pulled him in. He also writes about the public ceremony that went so badly he never did another one.', 'https://donmaybin.substack.com/p/the-japanese-public-tea-ceremony'],
   SHOGI: ['A blogger from rural Ireland', 'New in Japan and teaching, this blogger told a class about wanting to learn shogi. A history teacher offered to help, and the two met for 40 minutes a week for almost five years. The verdict: better by far than chess, and still so much to learn.', 'https://thecraftyplayersdotcom.wordpress.com/2016/12/09/shogi-and-i/'],
+  SHODO: ['J.D. Wisgo, five years in', 'Mostly self-taught, with a handful of lessons in Japan and the US. Five years and at least ten brushes later, several of them ruined, the gains are quicker cleaning, surer strokes and a better balanced page. There is still something to fix in every piece.', 'https://selftaughtjapanese.com/2025/09/15/five-years-into-japanese-calligraphy-photo-gallery/'],
+  KYUDO: ['Zacky Chan, two months in', 'By month two he could shoot alone and was almost certain the arrow would not clear the dojo roof. The release was the painful part: the string kept slapping his forearm and left welts. What puzzled him most was the idea of practicing one single shot forever.', 'https://gaijinexplorer.wordpress.com/2012/08/28/my-current-kyudo/'],
+  IKEBANA: ['Ilse Beunen, ikebana teacher', 'She took it up for pleasure and was sure she would never teach. After moving to Yokohama and finding a new teacher, she earned a certificate and started with friends in her living room. Teaching turned out to be what made her better.', 'https://www.ikebana.be/post/the-fear-of-teaching-and-why-i-did-it-anyway-4'],
+  MANHOLE: ['Cooper Komatsu, 534 covers in one summer', 'The rules: shoot from straight above, and keep your own shadow out of the picture. When Osaka started to repeat itself, the answer was to travel to places where several towns meet, because the designs change at the border.', 'https://cegu.uchicago.edu/?p=15340'],
+  GUNPLA: ['Will Peterman, new builder', 'A friend named Joey got him into it. The parts snap together without glue, a basic pair of nippers costs under $10, and whole afternoons vanish. The instructions for one kit were entirely in Japanese. He expects to spend too much money on this.', 'https://willsdumbbrain.substack.com/p/on-gunpla'],
   GOSHUIN: ['Kay, 15 years in Japan', 'Of all the things she has collected, this is one that lasted. Her tips: carry cash, never photograph the person writing, and if you forget your book, ask for a loose sheet and glue it in later.', 'https://tinytotintokyo.com/guide-to-goshuin-shrine-and-temple-stamps-in-japan'],
 };
-const VOICE_IDS = { 47: 'KINTSUGI', 51: 'SASHIKO', 1: 'BONSAI', 275: 'TEA', 213: 'SHOGI', 26: 'GOSHUIN' };
+const VOICE_IDS = { 47: 'KINTSUGI', 51: 'SASHIKO', 1: 'BONSAI', 275: 'TEA', 213: 'SHOGI', 26: 'GOSHUIN', 221: 'SHODO', 178: 'KYUDO', 276: 'IKEBANA', 27: 'MANHOLE', 49: 'GUNPLA' };
 const voiceBox = (id, head) => { const v = EN_VOICES[VOICE_IDS[id]]; return v ? `<div class="voice">${head ? `<b class="vh">${esc(head)}</b>` : ''}<p>${esc(v[1])}</p><a href="${esc(v[2])}" target="_blank" rel="noopener" data-goatcounter-click="en-voice" data-goatcounter-title="${esc(VOICE_IDS[id])}">${esc(v[0])}: read the full story →</a></div>` : ''; };
 
 function enHobbyPage(id) {
@@ -2616,7 +2624,7 @@ function enHobbyPage(id) {
   return s;
 }
 
-function enListBody(withDeep) {
+function enListBody(withDeep, opt) {
   let s = '';
   EN_GROUPS.forEach(([g, name, lead]) => {
     const ids = EN_IDS.filter(id => EN[id].g === g);
@@ -2628,7 +2636,7 @@ function enListBody(withDeep) {
         ? `<a class="litem" href="${EN_SITE}/hobby/${id}.html"><div class="lrow">${enVids(id)[0] ? `<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(enVids(id)[0].id)}/mqdefault.jpg" alt="">` : ''}<div class="lbody"><b>${esc(e.n)}</b>${e.jp ? '<span class="jpbadge">best in Japan</span>' : ''}<span class="ldesc">${esc(e.d)}</span></div></div><span class="ldeep">▸ ${esc(e.k[2])}</span></a>`
         : `<a class="encard" href="${EN_SITE}/hobby/${id}.html"><b>${esc(e.n)}</b><span>${esc(e.d.split('. ')[0].replace(/\.$/, ''))}.</span></a>`;
     });
-    s += `</div></div>`;
+    s += `</div>` + (opt && opt.after ? opt.after(g) : '') + `</div>`;
   });
   return s;
 }
@@ -2670,9 +2678,15 @@ function enJapanesePage() {
   s += `\n<div class="card">` + enArt('japanese-hobbies') + `<h1>${n} Japanese hobbies to try, and how each one deepens</h1><div class="rule"></div>`;
   s += `\n<p class="desc">Japanese hobbies are having a moment. On Pinterest, searches for sashiko grew about sixteenfold in 2026, and quiet, hands-on crafts are spreading among younger people worldwide.</p>`;
   s += `\n<p style="font-size:14.5px">This guide comes from a Japanese database of over a thousand hobbies. For each one we show not just what it is, but <b>what it becomes if you keep going</b>, because whether a hobby sticks usually depends on how deep it gets, not on how it starts.</p>`;
-  s += `\n<h2>What it is really like: six people who do it</h2><p style="font-size:14.5px">Short summaries of what they wrote. The full stories are worth your time.</p>` + Object.keys(VOICE_IDS).map(id => voiceBox(id, EN[id].n)).join('');
+  s += `\n<p style="font-size:14.5px">Along the way you will meet ${Object.keys(VOICE_IDS).length} people who really do these hobbies, in short summaries of what they wrote, with links to the full stories.</p>`;
+  const spin = (ev, a, b) => `\n<a class="lvin" href="${EN_SITE}/gacha.html?t=wa" data-goatcounter-click="${ev}"><b>${a}</b><span>${b} →</span></a>`;
+  s += spin('jh-gacha-top', 'Too many to choose from?', 'Let the capsule machine pick a Japanese hobby for you');
   s += `\n<a class="lvin" href="${EN_SITE}/japan-by-hobby.html" data-goatcounter-click="jbh-in"><b>Going to Japan?</b><span>Find a class for the hobby you already have →</span></a>`;
-  s += enListBody(true);
+  s += enListBody(true, {
+    after: g => Object.keys(VOICE_IDS).filter(id => EN[id].g === g).map(id => voiceBox(id, 'What it is really like: ' + EN[id].n)).join('')
+      + (g === 'still' ? `\n<a class="lvin" href="${EN_SITE}/game.html?p=jh" data-goatcounter-click="jh-quiz"><b>Halfway. Nothing has grabbed you yet?</b><span>Answer yes or no, and the hobby god will guess yours →</span></a>` : '')
+  });
+  s += `\n<h2>Three more people, three more hobbies</h2><p style="font-size:14.5px">Not in the list above, but very Japanese all the same.</p>` + Object.keys(VOICE_IDS).filter(id => !EN[id].g).map(id => voiceBox(id, EN[id].n) + `<p style="margin:-10px 0 18px 18px;font-size:13.5px"><a href="${EN_SITE}/hobby/${id}.html">How to start ${esc(EN[id].n)}</a></p>`).join('');
   if (VIATOR_PID) s += `\n<h2>Visiting Japan? Try one in person</h2><p style="font-size:14.5px">Classes and visits you can book ahead.</p><div class="tools">`
     + [47, 275, 221, 1, 152, 69, 440, 737].map(id => { const v = viatorFor(id); return `<a class="tool" href="${esc(v[1])}" target="_blank" rel="noopener nofollow sponsored" data-goatcounter-click="en-viator-list" data-goatcounter-title="${esc(EN[id].n)}"><b>${esc(v[0])}</b><span>Opens Viator</span></a>`; }).join('')
     + `</div><p class="adnote">Hobbinator may earn a commission from bookings.</p>`;
@@ -3091,7 +3105,7 @@ function enRoundupPage(cfg) {
     const h = HOBBIES[id - 1];
     const ev = enVids(id)[0];
     s += `<a class="litem" href="${EN_SITE}/hobby/${id}.html?p=er"><div class="lrow">` + (ev ? `<img class="lthumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(ev.id)}/mqdefault.jpg" alt="">` : '') + `<div class="lbody"><b>${k + 1}. ${esc(EN[id].n)}</b><span class="ldesc">${esc(EN[id].d)}</span><span class="lmeta">Cost: ${COST_EN[h[8]]} · ${OUT_EN[h[7]]} · ${CURVE_EN[h[13]]}</span></div></div></a>`;
-    if (k === (cfg.groups ? 13 : 9)) s += `</div>` + enQuizCta('er2') + `<div class="llist">`;
+    if (k === (cfg.groups ? 13 : 9)) s += `</div>` + enQuizCta('er2', cfg.slug) + `<div class="llist">`;
   });
   s += `</div>`;
   s += enQuizCta('er3');
