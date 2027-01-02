@@ -35,6 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="../rich.js"></script>
 <style>
 :root{
   --night:#171b33;       /* 夜空(背景) */
@@ -400,10 +401,36 @@ footer{color:#6a6290}
 #scr-start>.primary:after{content:attr(data-sub);display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;font-weight:700;letter-spacing:0;opacity:.92;margin-top:4px}
 .gachabtn{font-size:15.5px;padding:9px 10px;max-width:340px;border-radius:14px;margin-top:8px}
 .gachabtn small{font-size:11px}
+/* ===== 2027-01 写真でリッチに（部品は rich.js） ===== */
+#rwall{top:104px;height:500px;z-index:0}body[data-scr]:not([data-scr="scr-start"]) #rwall{display:none}
+#scr-start .god{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 12px 18px rgba(80,40,120,.35))}
+#scr-start .nameplate{position:relative;z-index:2;margin-bottom:6px}
+#scr-start .qcard{max-width:470px;padding:20px 18px 18px}#scr-start .qcard p{line-height:1.85!important}
+.logo{font-size:clamp(42px,11.5vw,66px)!important;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 3px rgba(90,40,10,.35))!important}
+body.playing .logo{font-size:24px!important}
+.gachabtn{display:flex;align-items:center;gap:12px;text-align:left;max-width:420px;min-height:84px;padding:8px 16px 8px 92px;position:relative;font-size:18px;border-radius:20px;background:linear-gradient(100deg,#ff8fb4,#ffc46b);color:#fff;text-shadow:0 1px 3px rgba(140,30,60,.45);box-shadow:0 6px 0 #d76a62,0 12px 22px rgba(200,80,100,.25);margin-top:22px;flex-wrap:wrap;align-content:center}
+.gachabtn .e3{display:none}.gachabtn small{flex-basis:100%;color:#fff;font-size:12px;line-height:1.45;margin-top:-8px}
+.gachabtn:before{content:"";position:absolute;left:12px;bottom:4px;width:72px;height:104px;background:url(../gacha-full_en.webp) bottom/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(120,20,40,.35))}
+.mgrid{gap:10px}.mitem{min-height:112px;border-radius:18px;background:#fff;border:0;box-shadow:0 5px 16px rgba(90,60,140,.14);transition:transform .15s}.mitem:hover{transform:translateY(-3px)}.mitem span{font-size:34px}.mitem b{font-size:15px;margin-top:2px}#nyitem b .e3{width:26px;height:26px;font-size:20px}
+.cand.cp{display:flex;align-items:center;gap:13px;padding:8px 12px 8px 8px;border-width:0;box-shadow:0 4px 14px rgba(90,60,40,.16);border-radius:16px;width:100%;transition:transform .15s}.cand.cp:hover{transform:translateY(-2px)}
+.cph{position:relative;flex:0 0 116px;height:78px;border-radius:11px;overflow:hidden;background:#d9cbe8}.cand.cp>span{min-width:0;display:block}.cand.cp small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rhero{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#6b3fb0,#2a1650);box-shadow:0 0 0 4px #fff,0 0 0 7px #f0b62e,0 12px 26px rgba(120,70,10,.3);margin:-6px 0 18px}
+.rh-art{position:relative;aspect-ratio:16/11;overflow:hidden}.rh-art>a{position:absolute;inset:0;display:block}.rh-art>a:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,4,24,.12),transparent 30%,transparent 42%,rgba(12,4,28,.92))}
+.rh-cap{position:absolute;left:18px;right:18px;bottom:15px;z-index:3;pointer-events:none;text-align:left;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.rh-cap p{color:#ffe28a!important;text-align:left!important;font-size:13.5px!important;margin:0 0 2px}.rh-cap .hobby-name,.rh-cap .guess-name{color:#fff;text-align:left;margin:0;font-size:clamp(28px,8vw,42px);line-height:1.22;word-break:auto-phrase;text-wrap:balance}
+.rh-art b.pl{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:3;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.4)}.rh-art b.pl:after{content:"";border-left:20px solid #e0254b;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.rhero:has(.fsplay) .rh-cap{position:static;padding:12px 16px 14px;text-shadow:none}.rhero:has(.fsplay) .rh-art{aspect-ratio:auto}.rh-art .fsplay{margin:0}
+#scr-guess .rh-art{animation:peek 1.5s cubic-bezier(.2,.8,.3,1)}#scr-guess .rh-cap{animation:capin .5s .9s backwards cubic-bezier(.2,1.5,.4,1)}#scr-guess .rhero{margin:12px 0 14px}
+@keyframes peek{0%{filter:blur(26px) brightness(1.7);transform:scale(1.25)}55%{filter:blur(14px) brightness(1.25)}100%{filter:none;transform:none}}@keyframes capin{from{opacity:0;transform:translateY(16px) scale(.9)}}
+#r-videos.rest .yt:first-child{grid-column:auto;font-size:12.5px}#r-videos .yt{border:0;box-shadow:0 3px 12px rgba(90,60,40,.14)}
+#scr-result .god{width:170px;height:202px;margin-bottom:-26px}
+.why h3 .e3{width:24px;height:24px}
+@media(max-width:480px){#rwall{top:76px;height:430px}#scr-start .god{width:176px;height:208px;margin-bottom:-46px}#scr-start .qcard p{font-size:16px!important;line-height:1.75!important}#scr-result .god{width:132px;height:157px;margin-bottom:-20px}}
 </style>
 </head>
 <body>
 <div class="stars" id="stars"></div>
+<div id="rwall" data-wall></div>
   <div class="halo"></div>
 
 <div class="wrap">
@@ -476,7 +503,7 @@ footer{color:#6a6290}
     <div class="god"></div>
     <div class="qcard center">
       <p style="font-size:17px;font-weight:700" id="guess-lead">I see it now. The hobby sleeping in you is…</p>
-      <span class="guess-name" id="guess-name"></span>
+      <div class="rhero"><div class="rh-art" id="g-art"></div><div class="rh-cap"><span class="guess-name" id="guess-name"></span></div></div>
       <p class="guess-desc" id="guess-desc"></p>
       <p style="font-size:16px;font-weight:700">…am I right?</p>
       <div class="choice">
@@ -559,8 +586,10 @@ footer{color:#6a6290}
   <section id="scr-result" class="stage hidden">
     <div class="god"></div>
     <div class="qcard">
+      <div class="rhero"><div class="rh-art" id="r-art"></div><div class="rh-cap">
       <p class="center" style="color:#b0691f;font-size:13px;font-weight:700" id="r-label">The hobby sleeping in you</p>
       <h2 class="hobby-name" id="r-name"></h2>
+      </div></div>
       <div class="core-wrap" id="r-core"></div>
       <p class="hobby-desc" id="r-desc"></p>
       <div id="r-why"></div>
@@ -1017,6 +1046,7 @@ function makeGuess(){
     : "I see it now. The hobby sleeping in you is…";
   document.getElementById("guess-name").textContent=HOBBIES[top][0];
   document.getElementById("guess-desc").textContent=HOBBIES[top][5];
+  { const o=document.getElementById("g-art"), a=o.cloneNode(false), v=vidH(top); a.innerHTML=window.RICH&&v?"<a>"+RICH.img(v,true)+"</a>":""; o.replaceWith(a); if(window.RICH) RICH.flip(a.firstChild,v); }   // 置きかえて、現れる動きを毎回見せる
   show("scr-guess"); setGod("idea");
 }
 
@@ -1093,7 +1123,7 @@ function showRelated(baseIdx){
     b.className="cand";
     const tag=isNiche(i)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
     b.innerHTML="<b>"+HOBBIES[i][0]+tag+"</b><small>"+HOBBIES[i][5]+"</small>";
-    b.onclick=()=>showResult(i);
+    candP(b,i); b.onclick=()=>showResult(i);
     list.appendChild(b);
   });
   show("scr-related"); setGod("idea");
@@ -1109,7 +1139,7 @@ function showCandidates(){
     b.className="cand";
     const tag=isNiche(i)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
     b.innerHTML="<b>"+HOBBIES[i][0]+tag+"</b><small>"+HOBBIES[i][5]+"</small>";
-    b.onclick=()=>showResult(i);
+    candP(b,i); b.onclick=()=>showResult(i);
     list.appendChild(b);
   });
   show("scr-cands"); setGod("serious");
@@ -1123,7 +1153,7 @@ function giveUp(){
     b.className="cand";
     const tag=isNiche(i)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
     b.innerHTML="<b>"+HOBBIES[i][0]+tag+"</b><small>"+HOBBIES[i][5]+"</small>";
-    b.onclick=()=>showResult(i);
+    candP(b,i); b.onclick=()=>showResult(i);
     list.appendChild(b);
   });
   show("scr-giveup"); setGod("gyafun");
@@ -1150,8 +1180,9 @@ async function renderVideos(h){
   // 焼き込み済みデータ(videos.js:GitHub Actionsで自動更新)があればサムネイル表示
   const bk=(typeof BAKED_VIDEOS!=="undefined")&&BAKED_VIDEOS[h[0]];
   const bkArr=bk?(Array.isArray(bk)?bk:bk.v):null;
+  box.classList.toggle("rest",!!(bkArr&&bkArr.length>2));
   if(bkArr&&bkArr.length){
-    box.innerHTML=bkArr.slice(0,3).map(v=>`<a class="yt" data-fsv="${v.id}" data-fsid="${resultIdx+1}" data-fsn="${esc(h[0])}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
+    box.innerHTML=(window.RICH&&bkArr.length>1?bkArr.slice(1,3):bkArr.slice(0,3)).map(v=>`<a class="yt" data-fsv="${v.id}" data-fsid="${resultIdx+1}" data-fsn="${esc(h[0])}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span>▶ ${esc(v.t||h[0])}</span></a>`).join("");
     return;
   }
   const themes=ytThemes(h);
@@ -1178,6 +1209,9 @@ async function renderVideos(h){
   }catch(e){ /* 失敗時は検索リンクのまま(静かに劣化) */ }
 }
 
+/* この趣味の動画（1本目）と、写真つきの候補の行 */
+function vidH(i){ const bk=(typeof BAKED_VIDEOS!=="undefined")&&BAKED_VIDEOS[HOBBIES[i][0]], a=bk?(Array.isArray(bk)?bk:bk.v):null; return a&&a[0]?a[0].id:""; }
+function candP(b,i){ const v=vidH(i); if(!v||!window.RICH) return; b.classList.add("cp"); b.innerHTML='<i class="cph">'+RICH.img(v)+"</i><span>"+b.innerHTML+"</span>"; }
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function ytThemes(h){ return [[h[0]+" how to start","How to start"],[h[0]+" for beginners","For beginners"],[h[0]+" why I love it","Why people love it"]]; }
 
@@ -1281,6 +1315,7 @@ function showResult(i){
     [].forEach.call(document.querySelectorAll("#r-kit a[class^=kit]"),a=>a.setAttribute("data-fs","t"));
     const fb=document.getElementById("r-fsbar"); if(window.FS){ fb.innerHTML=FS.bar(); FS.refresh(); } }
   renderWhy(i);
+  { const v=vidH(i), a=document.getElementById("r-art"); a.innerHTML=window.RICH&&v?`<a data-fsv="${v}" data-fsid="${i+1}" data-fsn="${esc(h[0])}" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="YouTube">${RICH.img(v,true)}<b class="pl"></b></a>`:""; if(window.RICH) RICH.flip(a.firstChild,v); }
   renderVideos(h);
   renderMates(i);
   shareBlob=null; getShareBlob(b=>{ shareBlob=b; });   // 先読みしてキャッシュ
@@ -1326,7 +1361,7 @@ function renderMates(ri){
     b.className="cand";
     const tag=isNiche(j)?" <span style='color:#d99a2e;font-size:11px;font-weight:800'>◆Rare</span>":"";
     b.innerHTML="<b>"+HOBBIES[j][0]+tag+"</b><small>"+HOBBIES[j][5]+"</small>";
-    b.onclick=()=>showResult(j);
+    candP(b,j); b.onclick=()=>showResult(j);
     box.appendChild(b);
   });
 }
@@ -1513,6 +1548,7 @@ function roundRect(x,px,py,w,h,r){
 
 /* ===== 画面・キャラ ===== */
 function show(id){
+  document.body.setAttribute("data-scr",id);
   ["scr-start","scr-profile","scr-q","scr-guess","scr-continue","scr-cands","scr-giveup","scr-act2","scr-core","scr-related","scr-result"]
     .forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));
   window.scrollTo({top:0});

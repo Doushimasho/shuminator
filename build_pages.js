@@ -51,6 +51,11 @@ const HOBBIES = loadHobbies();
 const VIDEOS = loadVideos();
 // 英語の動画（bake_videos_en.js が作る videos_en.js、キー=番号）。無ければ英語ページは検索ボタンだけ
 const VIDEOS_EN = (() => { try { const t = fs.readFileSync('videos_en.js', 'utf8'); return eval('(' + t.slice(t.indexOf('{', t.indexOf('BAKED_VIDEOS_EN')), t.lastIndexOf('}') + 1) + ')') || {}; } catch (e) { return {}; } })();
+// 手で選んだ動画（videos_en_pick.js）を、自動で集めた動画より優先する
+(() => { try {
+  const t = fs.readFileSync('videos_en_pick.js', 'utf8'), seen = {};
+  t.slice(t.indexOf('`') + 1, t.lastIndexOf('`')).split('\n').forEach(l => { const m = l.trim().match(/^(\d+)\|([\w-]*)\|(.*)$/); if (!m) return; if (!seen[m[1]]) { seen[m[1]] = 1; VIDEOS_EN[m[1]] = { u: 0, v: [] }; } if (m[2]) VIDEOS_EN[m[1]].v.push({ id: m[2], t: m[3] }); });
+} catch (e) { console.warn('videos_en_pick.js がありません'); } })();
 const enVids = id => (VIDEOS_EN[id] && VIDEOS_EN[id].v) || [];
 // つなぎ先（教室・講座・体験予約）。links.js に ASP のリンクを貼ると「最初の一歩」に出る
 function loadLinks() {
@@ -2641,23 +2646,56 @@ function enListBody(withDeep, opt) {
   return s;
 }
 
+// 英語トップ：テーマごとの写真（実物を見て選んだ [動画, 場面]。場面なし＝表紙）
+const EN_THEME_PIC = { 'new-year-hobbies': ['e9JjO06JMxs',''], 'hobby-night-ideas': ['e9JjO06JMxs','2'], 'hobbies-to-do-at-home': ['DC8tz_ED65s','1'], 'craft-hobbies': ['5E7DOT8mQ9o','2'], 'creative-hobbies': ['cuAqwgEaLD4','2'], 'cheap-hobbies': ['Gl9qtBbKhEk',''], 'relaxing-hobbies': ['fzQqZIjYz10','2'], 'hobbies-to-do-alone': ['o97e_mGejiw','1'], 'hobbies-to-do-at-night': ['MHAjyHtZQZQ',''], 'outdoor-hobbies': ['tDQzCsaYau4','2'], 'active-hobbies': ['PBmijBB57Go','2'], 'hobbies-for-couples': ['HgKodiI2MMc','2'], 'hobbies-for-retirees': ['ER-8hZHdcms','1'], 'lifelong-hobbies': ['NJrIlBvbO7I',''], 'unique-hobbies': ['hTE5550NU3k','1'], 'easy-hobbies-for-beginners': ['2dTYfNP7zC0','2'], 'hobbies-for-introverts': ['zSg_O46kHXc','2'], 'hobbies-that-make-you-smarter': ['oZTdT8MQexk','1'], 'hobbies-to-make-friends': ['w58ADeS1a-k','1'], 'skill-based-hobbies': ['nk7vu2RYxvI','1'], 'screen-free-hobbies': ['kUsxMXwCW8A','2'], 'rainy-day-hobbies': ['Y-_QmBrakfg',''], 'collecting-hobbies': ['TarqjBtjmhI',''], 'mindful-hobbies': ['_yeR8UAC-go','1'], 'weekend-hobbies': ['QFW2wnZwSyc',''], 'hobbies-for-adults': ['4SXQ_wlbWog','2'], 'food-hobbies': ['DMDFyykOQXM',''] };
+const EN_JP_PIC = [[47, 'Y-_QmBrakfg', ''], [51, '5E7DOT8mQ9o', '2'], [1, '_yeR8UAC-go', '1'], [221, 'Er0_DUuXmms', ''], [26, 'TarqjBtjmhI', ''], [27, 'fHpPHl-6pno', '1'], [275, 'NJrIlBvbO7I', ''], [737, 'w58ADeS1a-k', '1'], [276, 'FJK-fzYLYzM', '2'], [178, '3iIP0JJB7v0', ''], [69, 'VPVI5_lC8Sw', ''], [213, '0ABrpbjoHCk', '']];
+const EN_HOME_CSS = `<style>
+.wrap{max-width:1040px;position:relative}.brand{font-size:clamp(28px,7vw,40px);position:relative;z-index:2;margin-bottom:6px}
+#ewall{top:0;height:600px;z-index:0;left:calc(50% - 50vw)!important;right:calc(50% - 50vw)!important}
+.eh{position:relative;z-index:1;text-align:center;padding:0 0 26px}
+.eh:before{content:"";position:absolute;z-index:-1;left:50%;top:-70px;width:min(100vw,920px);height:330px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(232,226,255,.97) 30%,rgba(232,226,255,0))}
+.eh h1{font-size:clamp(32px,8.4vw,62px);line-height:1.12;max-width:13em;margin:0 auto 8px;color:#3b2157;text-wrap:balance;text-shadow:0 0 10px #fff,0 0 10px #fff,0 0 20px #fff,0 0 30px #fff}
+.eh>p{display:inline-block;margin:0 auto 18px;font-weight:700;font-size:clamp(14px,3.8vw,17px);line-height:1.5;color:#4a3a66;background:rgba(255,255,255,.88);border-radius:999px;padding:5px 18px}
+.ehg{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:0 auto}
+.ehc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(318px,84vw,400px);border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;text-align:left;padding:16px;box-shadow:0 0 0 5px #fff,0 16px 34px rgba(70,30,110,.3);transition:transform .18s}
+.ehc:hover{transform:translateY(-5px)}.ehc:active{transform:scale(.98)}
+.ehc.a{background:radial-gradient(circle at 50% 36%,#ffe7a0,#ff9a4a 46%,#e4572e)}.ehc.b{background:radial-gradient(circle at 50% 36%,#fff,#ffb3d0 46%,#d8459a)}
+.ehc:before{content:"";position:absolute;left:50%;top:38%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,255,255,.22) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000,transparent 66%);mask:radial-gradient(circle,#000,transparent 66%)}
+.ehc img{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 10px 12px rgba(80,20,40,.35))}
+.ehc.a img{top:3%;height:60%;width:auto;max-width:none}.ehc.b img{top:4%;height:55%;width:auto;max-width:none}
+.ehc:after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(transparent,rgba(60,10,40,.86) 52%)}
+.ehc b,.ehc span,.ehc i{position:relative;z-index:1}.ehc b{font-family:"RocknRoll One",sans-serif;font-weight:400;font-size:clamp(18px,4.9vw,28px);line-height:1.2;text-shadow:0 2px 6px rgba(60,10,30,.5)}
+.ehc span{font-size:clamp(12px,3.2vw,14.5px);line-height:1.45;margin:5px 0 11px;opacity:.96}.ehc i{align-self:stretch;text-align:center;font-style:normal;font-weight:700;background:#fff;color:#b0306a;border-radius:999px;padding:9px 6px;font-size:clamp(14px,3.9vw,17px);line-height:1.3}.ehc.a i{color:#c8430f}
+.ehq{display:inline-block;margin-top:16px;color:#5b2f7c!important;font-weight:700;font-size:15px;background:rgba(255,255,255,.85);border-radius:999px;padding:4px 16px}
+.card{position:relative;z-index:1}.card h2{font-size:clamp(20px,5.2vw,27px);letter-spacing:0;border:0;padding:0;margin:34px 0 12px;color:#3b2157;font-family:"RocknRoll One",sans-serif;font-weight:400;line-height:1.3}
+.card>h2:first-of-type{margin-top:6px}.esub{font-size:14.5px;margin:-6px 0 12px;color:#6a5c70}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}@media(min-width:760px){.pgrid{grid-template-columns:repeat(4,1fr);gap:14px}.pgrid.p3{grid-template-columns:repeat(3,1fr)}}
+.pt{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#7a4fc0,#2f1859);text-decoration:none;box-shadow:0 6px 16px rgba(70,40,110,.2);transition:transform .18s}.pt:hover{transform:translateY(-4px)}
+.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.pt:hover img{transform:scale(1.06)}
+.pt:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,rgba(20,6,40,.9))}.pt b{position:absolute;left:12px;right:10px;bottom:10px;z-index:1;color:#fff;font-size:15px;line-height:1.28;text-shadow:0 1px 5px rgba(0,0,0,.6);text-wrap:balance}.pt b small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;line-height:1.4;opacity:.92;margin-top:3px}
+.pstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -4px}.pstrip .pt{flex:0 0 min(62vw,236px);scroll-snap-align:start}
+.emore{display:inline-block;margin-top:12px;font-weight:700}.emini{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.emini a{background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;color:#5b2f7c;text-decoration:none;box-shadow:0 2px 8px rgba(80,40,120,.14)}
+.card .lvin{border-radius:18px}
+</style>`;
 function enHomePage() {
   const url = `${EN_SITE}/`, N = HOBBIES.length.toLocaleString('en-US');
   const ld = `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"WebSite","name":"Hobbinator","url":url,"inLanguage":"en","description":"Find a hobby you didn't know existed: a 1-minute hobby quiz and an encyclopedia of over 1,000 hobbies from Japan."})}</script>`;
   let s = headEn(`Hobbinator｜Find a hobby you didn't know existed`, `What hobby should I try? Take a free 1-minute hobby quiz and explore ${N} hobbies, from crafts and cooking to Japanese traditions, with how to start each one.`, url, `${SITE}/`, ld);
-  s += `\n<div class="card"><h1>Find a hobby you didn't know existed</h1><div class="rule"></div>`;
-  s += `\n<p class="desc">Most people can name twenty or thirty hobbies. There are well over a thousand. Hobbinator comes from Japan's hobby finder <b>Shuminator</b>, with ${N} hobbies and how each one deepens if you keep going.</p>`;
-  s += `\n<a class="bigcta" href="${EN_SITE}/game.html?p=e0" data-goatcounter-click="en-home-game">🔮 Find the hobby hiding in you →<small style="display:block;font-size:13px;font-weight:600;opacity:.9">Yes/no questions · about 3 minutes · over 1,000 hobbies</small></a>`;
-  s += `\n<a class="qlink" href="${EN_SITE}/quiz.html?p=e0" data-goatcounter-click="en-home-quiz" style="display:block;text-align:center;margin:4px 0 8px">or take the 1-minute quiz</a>`;
-  s += `\n<a class="bigcta" href="${EN_SITE}/gacha.html?p=e0g" data-goatcounter-click="en-home-gacha" style="background:linear-gradient(180deg,#ffe36e,#f5b500);color:#5a3a00">🎰 Spin the Hobby Gacha</a>`;
-  s += `\n<p style="font-size:13px;color:#7d726a;text-align:center;margin:0 0 6px">Tap what you've always loved and get three hobbies that fit you. Free, no sign-up.</p>`;
+  s = s.replace('</head>', `<script src="${SITE}/rich.js"></script>\n${EN_HOME_CSS}\n</head>`).replace('<a class="brand"', '<div id="ewall" data-wall></div>\n<a class="brand"');
+  const pic = (id, f) => { const v = typeof id === 'string' ? { id } : enVids(id)[0]; return v ? `<img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/${f ? 'mq' + f : 'mqdefault'}.jpg" alt="">` : ''; };
+  const tile = (href, name, id, f, sub, ev) => `<a class="pt" href="${href}"${ev ? ` data-goatcounter-click="${ev}"` : ''}>${pic(id, f)}<b>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</b></a>`;
+  const hob = id => tile(`${EN_SITE}/hobby/${id}.html`, EN[id].n.replace(/\s*\(.*\)/, ''), id, 0, EN[id].d);
+  s += `\n<section class="eh"><h1>Find a hobby you didn't know existed</h1><p>${N} hobbies from Japan's hobby finder. Free, no sign-up.</p>
+<div class="ehg"><a class="ehc a" href="${EN_SITE}/game.html?p=e0" data-goatcounter-click="en-home-game"><img src="${SITE}/happy.webp" alt="The hobby god Doushimasho"><b>Ask the hobby god</b><span>He guesses yours from yes or no answers</span><i>Read my mind</i></a>
+<a class="ehc b" href="${EN_SITE}/gacha.html?p=e0g" data-goatcounter-click="en-home-gacha"><img src="${SITE}/gacha-full_en.webp" alt="Hobby Gacha capsule machine"><b>Spin the Hobby Gacha</b><span>Open a capsule, meet a new hobby</span><i>Spin</i></a></div>
+<a class="ehq" href="${EN_SITE}/quiz.html?p=e0" data-goatcounter-click="en-home-quiz">In a hurry? Take the 1-minute quiz</a></section>`;
+  s += `\n<div class="card"><h2>Hobbies from Japan</h2><p class="esub">Broken bowls mended with gold, tiny trees, and the seals you collect at temples.</p><div class="pstrip">` + EN_JP_PIC.map(x => tile(`${EN_SITE}/hobby/${x[0]}.html`, EN[x[0]].n.replace(/\s*\(.*\)/, ''), x[1], x[2], EN[x[0]].d)).join('') + `</div><a class="emore" href="${EN_SITE}/japanese-hobbies.html">See all ${EN_IDS.filter(id => EN[id].g).length} Japanese hobbies →</a>`;
   s += `\n<a class="lvin" href="${EN_SITE}/level-up.html" data-goatcounter-click="lvup-home-in"><b>Already have a hobby?</b><span>Take it from level 10 to level 20 →</span></a>`;
-  s += `\n<h2>Hobby ideas by theme</h2><div class="rgrid">` + EN_ROUNDUPS.map(r => `<a href="${EN_SITE}/${r.slug}.html">${esc(r.short)}</a>`).join('') + `<a href="${EN_SITE}/japanese-hobbies.html">Japanese hobbies</a><a href="${EN_SITE}/gacha.html">Random hobby generator</a><a href="${EN_SITE}/japan-by-hobby.html">Japan trip by hobby</a><a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a></div>`;
+  s += `\n<h2>What kind of hobby are you after?</h2><div class="pgrid p3">` + EN_ROUNDUPS.map(r => { const p = EN_THEME_PIC[r.slug] || [0]; return tile(`${EN_SITE}/${r.slug}.html`, r.short, p[0], p[1]); }).join('') + `</div><div class="emini"><a href="${EN_SITE}/gacha.html">Random hobby generator</a><a href="${EN_SITE}/japan-by-hobby.html">Japan trip by hobby</a><a href="${EN_SITE}/no-hobbies.html">I have no hobbies</a></div>`;
   // よく知られた趣味をジャンルごとに1つずつ
   const seen = {}, pop = [];
-  HOBBIES.map((h, i) => [h, i + 1]).filter(([h, id]) => h[10] >= 3 && !jpPlace(id) && h[1] !== 'ゲーム').forEach(([h, id]) => { if (pop.length < 12 && !seen[h[1]]) { seen[h[1]] = 1; pop.push(id); } });
-  s += `\n<h2>Popular hobbies to start with</h2><div class="engrid">` + pop.map(id => `<a class="encard" href="${EN_SITE}/hobby/${id}.html"><b>${esc(EN[id].n)}</b><span>${esc(EN[id].d)}</span></a>`).join('') + `</div>`;
-  s += `\n<h2>Hobbies from Japan</h2><p style="font-size:14.5px">Kintsugi, sashiko, bonsai, tea ceremony and what young people in Japan are into right now. <a href="${EN_SITE}/japanese-hobbies.html">See ${EN_IDS.filter(id => EN[id].g).length} Japanese hobbies →</a></p>`;
+  HOBBIES.map((h, i) => [h, i + 1]).filter(([h, id]) => h[10] >= 3 && !jpPlace(id) && h[1] !== 'ゲーム' && enVids(id).length).forEach(([h, id]) => { if (pop.length < 12 && !seen[h[1]]) { seen[h[1]] = 1; pop.push(id); } });
+  s += `\n<h2>Popular hobbies to start with</h2><div class="pgrid">` + pop.map(hob).join('') + `</div>`;
   s += enQuizCta('e0b');
   s += `\n</div>` + enFooter() + `\n</div></body></html>`;
   return s;
